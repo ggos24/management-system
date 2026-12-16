@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Check, X, Clock, CheckCircle2, History } from './icons';
 import { Absence, Member } from '../types';
-import { Avatar } from './Avatar';
+import { Avatar } from './ui/Avatar';
 import { Badge, Input } from './ui';
 import { calculateAbsenceStats, formatDateEU } from '../lib/utils';
 
@@ -101,13 +101,13 @@ export const AbsenceApprovalQueue: React.FC<AbsenceApprovalQueueProps> = ({
     <div className="space-y-6">
       {/* Pending section */}
       {pendingAbsences.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-12 text-zinc-400">
+        <div className="flex flex-col items-center justify-center py-12 text-fg-subtle">
           <CheckCircle2 size={36} className="mb-3 text-emerald-400" />
-          <p className="text-sm font-medium text-zinc-600 dark:text-zinc-300">All caught up!</p>
+          <p className="text-sm font-medium text-fg-secondary">All caught up!</p>
           <p className="text-xs mt-1">No pending absence requests.</p>
         </div>
       ) : (
-        <div className="border border-zinc-200 dark:border-zinc-700 rounded-lg divide-y divide-zinc-100 dark:divide-zinc-800">
+        <div className="border border-line-control rounded-lg divide-y divide-line-subtle">
           {pendingAbsences.map((absence) => {
             const member = members.find((m) => m.id === absence.memberId);
             const isDeclineMode = decliningId === absence.id;
@@ -116,34 +116,32 @@ export const AbsenceApprovalQueue: React.FC<AbsenceApprovalQueueProps> = ({
             const remainingAfter = absence.type === 'holiday' && stats ? stats.remaining - days : null;
 
             return (
-              <div key={absence.id} className="px-4 py-3 hover:bg-zinc-50 dark:hover:bg-zinc-800/30 transition-colors">
+              <div key={absence.id} className="px-4 py-3 hover:bg-surface-hover transition-colors">
                 <div className="flex items-center gap-3">
                   <Avatar src={member?.avatar} alt={member?.name} size="md" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-zinc-900 dark:text-white truncate">
-                        {member?.name || 'Unknown'}
-                      </span>
+                      <span className="text-sm font-medium text-fg truncate">{member?.name || 'Unknown'}</span>
                       {member?.jobTitle && (
-                        <span className="text-xs text-zinc-400 truncate hidden sm:inline">{member.jobTitle}</span>
+                        <span className="text-xs text-fg-subtle truncate hidden sm:inline">{member.jobTitle}</span>
                       )}
                     </div>
-                    <div className="flex items-center gap-2 mt-0.5 text-xs text-zinc-500">
-                      <span className="font-medium text-zinc-700 dark:text-zinc-300">
+                    <div className="flex items-center gap-2 mt-0.5 text-xs text-fg-muted">
+                      <span className="font-medium text-fg-secondary">
                         {formatDateRange(absence.startDate, absence.endDate)}
                       </span>
-                      <span className="text-zinc-400">
+                      <span className="text-fg-subtle">
                         {days} day{days !== 1 ? 's' : ''}
                       </span>
                       {remainingAfter !== null && (
                         <span
-                          className={`font-medium ${remainingAfter < 0 ? 'text-red-500' : remainingAfter <= 3 ? 'text-amber-500' : 'text-zinc-400'}`}
+                          className={`font-medium ${remainingAfter < 0 ? 'text-red-500' : remainingAfter <= 3 ? 'text-amber-500' : 'text-fg-subtle'}`}
                         >
                           {stats!.remaining}/{TOTAL_HOLIDAY_ALLOWANCE} left
                           {remainingAfter !== stats!.remaining ? ` (${remainingAfter} after)` : ''}
                         </span>
                       )}
-                      <span className="flex items-center gap-1 text-zinc-400">
+                      <span className="flex items-center gap-1 text-fg-subtle">
                         <Clock size={10} />
                         {formatRelativeTime(absence.startDate)}
                       </span>
@@ -158,14 +156,14 @@ export const AbsenceApprovalQueue: React.FC<AbsenceApprovalQueueProps> = ({
                     <div className="flex items-center gap-1 flex-shrink-0">
                       <button
                         onClick={() => onApprove(absence.id)}
-                        className="p-1.5 rounded-md text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors"
+                        className="p-1.5 rounded-md text-emerald-600 hover:bg-success-soft transition-colors"
                         title="Approve"
                       >
                         <Check size={16} strokeWidth={2.5} />
                       </button>
                       <button
                         onClick={() => setDecliningId(absence.id)}
-                        className="p-1.5 rounded-md text-zinc-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                        className="p-1.5 rounded-md text-fg-subtle hover:text-red-500 hover:bg-danger-soft transition-colors"
                         title="Decline"
                       >
                         <X size={16} strokeWidth={2.5} />
@@ -201,7 +199,7 @@ export const AbsenceApprovalQueue: React.FC<AbsenceApprovalQueueProps> = ({
                         setDecliningId(null);
                         setDeclineReason('');
                       }}
-                      className="px-2.5 py-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors"
+                      className="px-2.5 py-1.5 text-xs font-medium text-fg-muted hover:text-fg transition-colors"
                     >
                       Cancel
                     </button>
@@ -217,10 +215,10 @@ export const AbsenceApprovalQueue: React.FC<AbsenceApprovalQueueProps> = ({
       {sortedDecided.length > 0 && (
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <History size={14} className="text-zinc-400" />
-            <h3 className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">History</h3>
+            <History size={14} className="text-fg-subtle" />
+            <h3 className="text-xs font-medium text-fg-muted uppercase tracking-wider">History</h3>
           </div>
-          <div className="border border-zinc-200 dark:border-zinc-700 rounded-lg divide-y divide-zinc-100 dark:divide-zinc-800">
+          <div className="border border-line-control rounded-lg divide-y divide-line-subtle">
             {sortedDecided.map((absence) => {
               const member = members.find((m) => m.id === absence.memberId);
               const decider = absence.decidedBy ? members.find((m) => m.id === absence.decidedBy) : null;
@@ -233,15 +231,13 @@ export const AbsenceApprovalQueue: React.FC<AbsenceApprovalQueueProps> = ({
                     <Avatar src={member?.avatar} alt={member?.name} size="sm" />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium text-zinc-900 dark:text-white truncate">
-                          {member?.name || 'Unknown'}
-                        </span>
-                        <span className="text-xs text-zinc-400">
+                        <span className="text-sm font-medium text-fg truncate">{member?.name || 'Unknown'}</span>
+                        <span className="text-xs text-fg-subtle">
                           {formatDateRange(absence.startDate, absence.endDate)}
                         </span>
-                        <span className="text-xs text-zinc-400">{days}d</span>
+                        <span className="text-xs text-fg-subtle">{days}d</span>
                       </div>
-                      <div className="flex items-center gap-1.5 mt-0.5 text-[0.6875rem] text-zinc-400">
+                      <div className="flex items-center gap-1.5 mt-0.5 text-caption text-fg-subtle">
                         {isApproved ? (
                           <Check size={10} className="text-emerald-500" />
                         ) : (
@@ -252,9 +248,7 @@ export const AbsenceApprovalQueue: React.FC<AbsenceApprovalQueueProps> = ({
                         </span>
                         {absence.decidedAt && <span>· {formatRelativeTime(absence.decidedAt)}</span>}
                         {!isApproved && absence.declineReason && (
-                          <span className="text-zinc-500 dark:text-zinc-400 italic truncate">
-                            — "{absence.declineReason}"
-                          </span>
+                          <span className="text-fg-muted italic truncate">— "{absence.declineReason}"</span>
                         )}
                       </div>
                     </div>

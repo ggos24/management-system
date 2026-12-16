@@ -39,6 +39,7 @@ const ToolsView = React.lazy(() => import('./components/ToolsView'));
 const EmailTemplateGenerator = React.lazy(() => import('./components/EmailTemplateGenerator'));
 const AccreditationsTool = React.lazy(() => import('./components/AccreditationsTool'));
 const SubscriptionsTool = React.lazy(() => import('./components/SubscriptionsTool'));
+const DesignSystemShowcase = React.lazy(() => import('./components/DesignSystemShowcase'));
 
 // Outlet context type used by route wrappers
 interface LayoutContext {
@@ -455,6 +456,19 @@ export const LoginRoute: React.FC = () => {
 };
 
 export const router = createBrowserRouter([
+  // Design-system reference, local development only (npm run dev → /dev/ui).
+  ...(import.meta.env.DEV
+    ? [
+        {
+          path: '/dev/ui',
+          element: (
+            <React.Suspense fallback={null}>
+              <DesignSystemShowcase />
+            </React.Suspense>
+          ),
+        },
+      ]
+    : []),
   {
     path: '/login',
     element: <LoginRoute />,

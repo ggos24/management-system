@@ -27,13 +27,13 @@ export class ErrorBoundary extends React.Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-black p-4">
+        <div className="min-h-screen flex items-center justify-center bg-surface-muted p-4">
           <div className="text-center max-w-md">
             <div className="w-12 h-12 bg-red-500 rounded-lg mx-auto mb-4 flex items-center justify-center">
               <span className="text-white font-bold text-xl">!</span>
             </div>
-            <h1 className="text-xl font-semibold text-zinc-900 dark:text-white mb-2">Something went wrong</h1>
-            <p className="text-sm text-zinc-500 mb-4">{this.state.error?.message || 'An unexpected error occurred.'}</p>
+            <h1 className="text-xl font-semibold text-fg mb-2">Something went wrong</h1>
+            <p className="text-sm text-fg-muted mb-4">{this.state.error?.message || 'An unexpected error occurred.'}</p>
             <Button onClick={() => window.location.reload()} className="px-4">
               Reload Page
             </Button>

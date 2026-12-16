@@ -105,7 +105,7 @@ export const TaskSubtasksSection: React.FC<Props> = ({
     <section className="space-y-3" aria-label="Subtasks">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Subtasks</h3>
+          <h3 className="text-sm font-semibold text-fg">Subtasks</h3>
           <SubtaskSummaryBar subtasks={subtasks} className="mt-1" />
         </div>
         {canEdit && (
@@ -114,16 +114,13 @@ export const TaskSubtasksSection: React.FC<Props> = ({
           </Button>
         )}
       </div>
-      {!subtasks.length && <p className="text-sm text-zinc-400">No subtasks yet</p>}
+      {!subtasks.length && <p className="text-sm text-fg-subtle">No subtasks yet</p>}
       <ul className="space-y-2">
         {subtasks.map((item) => {
           const assignee = members.find((member) => member.id === item.assigneeId);
           const canToggle = !deleted && (!readOnly || item.assigneeId === currentUserId);
           return (
-            <li
-              key={item.id}
-              className="flex items-start gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 p-2.5"
-            >
+            <li key={item.id} className="flex items-start gap-2 rounded-lg border border-line p-2.5">
               <button
                 type="button"
                 role="checkbox"
@@ -137,11 +134,11 @@ export const TaskSubtasksSection: React.FC<Props> = ({
               </button>
               <div className="min-w-0 flex-1">
                 <p
-                  className={`text-sm break-words text-zinc-800 dark:text-zinc-200 ${item.completed ? 'line-through text-zinc-400' : ''}`}
+                  className={`text-sm break-words text-fg-secondary ${item.completed ? 'line-through text-fg-subtle' : ''}`}
                 >
                   {item.title}
                 </p>
-                <div className="mt-1 flex flex-wrap gap-x-3 text-[0.6875rem] text-zinc-500 dark:text-zinc-400">
+                <div className="mt-1 flex flex-wrap gap-x-3 text-caption text-fg-muted">
                   {assignee && <span>{assignee.name}</span>}
                   <span>Created {formatDateEU(item.createdAt)}</span>
                   {item.startDate && <span>Start {formatDateEU(item.startDate)}</span>}
@@ -154,7 +151,7 @@ export const TaskSubtasksSection: React.FC<Props> = ({
                     type="button"
                     aria-label={`Edit ${item.title}`}
                     onClick={() => setForm(item)}
-                    className="rounded p-1 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    className="rounded p-1 text-fg-muted hover:bg-surface-strong"
                   >
                     <Edit2 size={14} />
                   </button>
@@ -173,8 +170,8 @@ export const TaskSubtasksSection: React.FC<Props> = ({
         })}
       </ul>
       {canEdit && form && (
-        <div key={form.id} className="space-y-3 rounded-lg border border-zinc-200 dark:border-zinc-800 p-3">
-          <label className="block text-xs font-medium text-zinc-600 dark:text-zinc-300">
+        <div key={form.id} className="space-y-3 rounded-lg border border-line p-3">
+          <label className="block text-xs font-medium text-fg-secondary">
             Title
             <Input
               value={form.title}
@@ -199,7 +196,7 @@ export const TaskSubtasksSection: React.FC<Props> = ({
               highlightValue={currentUserId}
             />
             <div className="space-y-1">
-              <label className="flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              <label className="flex items-center gap-1.5 text-xs font-medium text-fg-muted">
                 <Calendar size={12} /> Start date
               </label>
               <SimpleDatePicker
@@ -209,7 +206,7 @@ export const TaskSubtasksSection: React.FC<Props> = ({
               />
             </div>
             <div className="space-y-1">
-              <label className="flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              <label className="flex items-center gap-1.5 text-xs font-medium text-fg-muted">
                 <Calendar size={12} /> Due date
               </label>
               <SimpleDatePicker

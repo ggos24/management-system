@@ -65,15 +65,15 @@ import {
   Link2,
   Inbox,
 } from './icons';
-import { Modal } from './Modal';
+import { Modal } from './ui/Modal';
 import { MultiSelect } from './MultiSelect';
 import { CustomSelect } from './CustomSelect';
 import { TagSelect } from './TagSelect';
 import { SimpleDatePicker } from './SimpleDatePicker';
-import { Avatar } from './Avatar';
+import { Avatar } from './ui/Avatar';
 import { SubtaskCheckbox, SubtaskList, SubtaskProgress } from './SubtaskProgress';
 import { SUBTASKS_ENABLED } from '../lib/features';
-import { Button, Divider } from './ui';
+import { Button, Divider, SegmentedControl } from './ui';
 import { useAuthStore } from '../stores/authStore';
 import { useDataStore } from '../stores/dataStore';
 
@@ -136,8 +136,8 @@ function getDeadlineVisualState(
     return {
       label: '',
       progress: 100,
-      textClass: 'text-zinc-400 dark:text-zinc-500',
-      barClass: 'bg-zinc-200 dark:bg-zinc-700',
+      textClass: 'text-fg-subtle',
+      barClass: 'bg-surface-stronger',
       showMarker: false,
     };
   }
@@ -156,7 +156,7 @@ function getDeadlineVisualState(
         return {
           label: `${delta}d late`,
           progress: 100,
-          textClass: 'text-amber-600 dark:text-amber-400',
+          textClass: 'text-warning',
           barClass: 'bg-emerald-500/70',
           showMarker: false,
         };
@@ -165,7 +165,7 @@ function getDeadlineVisualState(
         return {
           label: `${Math.abs(delta)}d early`,
           progress: 100,
-          textClass: 'text-emerald-600 dark:text-emerald-400',
+          textClass: 'text-success',
           barClass: 'bg-emerald-500',
           showMarker: false,
         };
@@ -173,7 +173,7 @@ function getDeadlineVisualState(
       return {
         label: 'On time',
         progress: 100,
-        textClass: 'text-emerald-600 dark:text-emerald-400',
+        textClass: 'text-success',
         barClass: 'bg-emerald-500',
         showMarker: false,
       };
@@ -193,7 +193,7 @@ function getDeadlineVisualState(
     return {
       label: '',
       progress: 0,
-      textClass: 'text-zinc-500 dark:text-zinc-400',
+      textClass: 'text-fg-muted',
       barClass: 'bg-zinc-300 dark:bg-zinc-600',
       showMarker: false,
     };
@@ -215,7 +215,7 @@ function getDeadlineVisualState(
     return {
       label: `${daysText} late`,
       progress: 100,
-      textClass: 'text-red-600 dark:text-red-400',
+      textClass: 'text-danger',
       barClass: 'bg-red-500',
       showMarker: false,
     };
@@ -225,7 +225,7 @@ function getDeadlineVisualState(
     return {
       label: 'Today',
       progress: 100,
-      textClass: 'text-red-600 dark:text-red-400',
+      textClass: 'text-danger',
       barClass: 'bg-red-500',
       showMarker: false,
     };
@@ -235,7 +235,7 @@ function getDeadlineVisualState(
     return {
       label: `${daysText} left`,
       progress: urgencyProgress,
-      textClass: 'text-amber-600 dark:text-amber-400',
+      textClass: 'text-warning',
       barClass: 'bg-amber-500',
       showMarker: true,
     };
@@ -244,7 +244,7 @@ function getDeadlineVisualState(
   return {
     label: `${daysText} left`,
     progress: urgencyProgress,
-    textClass: 'text-emerald-600 dark:text-emerald-400',
+    textClass: 'text-success',
     barClass: 'bg-emerald-500',
     showMarker: true,
   };
@@ -266,9 +266,9 @@ const DeadlineDateTrigger: React.FC<{
       <button
         type="button"
         onClick={onClick}
-        className="flex w-[7.25rem] items-center gap-1 rounded-md px-1 py-0.5 text-left text-[0.6875rem] text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+        className="flex w-[7.25rem] items-center gap-1 rounded-md px-1 py-0.5 text-left text-caption text-fg-muted transition-colors hover:bg-surface-strong hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
       >
-        <CalendarIcon size={12} className="text-zinc-400" />
+        <CalendarIcon size={12} className="text-fg-subtle" />
         {placeholder}
       </button>
     );
@@ -284,17 +284,13 @@ const DeadlineDateTrigger: React.FC<{
       {...(readOnly ? {} : { type: 'button' as const, onClick })}
       title={`Due date ${formatDateEU(dateOnly)} · ${visual.label}`}
       aria-label={`Due date ${formatDateEU(dateOnly)}, ${visual.label}`}
-      className={`flex w-[7.25rem] flex-col gap-0.5 rounded-md px-1 py-0.5 text-left ${readOnly ? '' : 'transition-colors hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:hover:bg-zinc-800'}`}
+      className={`flex w-[7.25rem] flex-col gap-0.5 rounded-md px-1 py-0.5 text-left ${readOnly ? '' : 'transition-colors hover:bg-surface-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus'}`}
     >
       <span className="flex items-center justify-between gap-1.5">
-        <span className={`text-[0.6875rem] font-semibold tabular-nums ${visual.textClass}`}>
-          {formatDateEU(dateOnly)}
-        </span>
-        <span className="whitespace-nowrap text-[0.625rem] font-semibold text-zinc-500 dark:text-zinc-400">
-          {visual.label}
-        </span>
+        <span className={`text-caption font-semibold tabular-nums ${visual.textClass}`}>{formatDateEU(dateOnly)}</span>
+        <span className="whitespace-nowrap text-micro font-semibold text-fg-muted">{visual.label}</span>
       </span>
-      <span className="relative h-1 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+      <span className="relative h-1 w-full overflow-hidden rounded-full bg-surface-strong">
         <span className={`block h-full rounded-full ${visual.barClass}`} style={{ width: `${visual.progress}%` }} />
         {visual.showMarker && (
           <span
@@ -370,24 +366,21 @@ const ColumnMenu: React.FC<{
     <div
       ref={menuRef}
       style={{ position: 'fixed', top: pos.top, left: pos.left }}
-      className="w-48 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl z-[10000] py-1 flex flex-col text-xs"
+      className="w-48 bg-surface border border-line rounded-lg shadow-xl z-popover py-1 flex flex-col text-xs"
       onClick={(e) => e.stopPropagation()}
     >
-      <button
-        onClick={onRename}
-        className="text-left px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2"
-      >
+      <button onClick={onRename} className="text-left px-3 py-2 hover:bg-surface-strong flex items-center gap-2">
         <Edit2 size={12} /> Rename
       </button>
       <button
         onClick={onDuplicateEmpty}
-        className="text-left px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2"
+        className="text-left px-3 py-2 hover:bg-surface-strong flex items-center gap-2"
       >
         <Copy size={12} /> Duplicate (Empty)
       </button>
       <button
         onClick={onDuplicateWithData}
-        className="text-left px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2"
+        className="text-left px-3 py-2 hover:bg-surface-strong flex items-center gap-2"
       >
         <Copy size={12} /> Duplicate (With Data)
       </button>
@@ -396,19 +389,19 @@ const ColumnMenu: React.FC<{
           <Divider className="my-1" />
           <button
             onClick={onToggleDone}
-            className={`text-left px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 ${isDone ? 'text-emerald-600 dark:text-emerald-400' : ''}`}
+            className={`text-left px-3 py-2 hover:bg-surface-strong flex items-center gap-2 ${isDone ? 'text-success' : ''}`}
           >
             <CheckCircle size={12} /> {isDone ? 'Unmark as Done' : 'Mark as Done'}
           </button>
           <button
             onClick={onToggleBacklog}
-            className={`text-left px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 ${isBacklog ? 'text-blue-600 dark:text-blue-400' : ''}`}
+            className={`text-left px-3 py-2 hover:bg-surface-strong flex items-center gap-2 ${isBacklog ? 'text-info' : ''}`}
           >
             <Inbox size={12} /> {isBacklog ? 'Unmark as Backlog' : 'Mark as Backlog'}
           </button>
           <button
             onClick={onToggleArchiveCategory}
-            className={`text-left px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 ${isArchiveCategory ? 'text-zinc-500 dark:text-zinc-400' : ''}`}
+            className={`text-left px-3 py-2 hover:bg-surface-strong flex items-center gap-2 ${isArchiveCategory ? 'text-fg-muted' : ''}`}
           >
             <Archive size={12} /> {isArchiveCategory ? 'Unmark as Archive' : 'Mark as Archive'}
           </button>
@@ -416,7 +409,7 @@ const ColumnMenu: React.FC<{
       )}
       <button
         onClick={onDelete}
-        className="text-left px-3 py-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 text-red-600"
+        className="text-left px-3 py-2 hover:bg-surface-strong flex items-center gap-2 text-red-600"
       >
         <Trash2 size={12} /> Delete
       </button>
@@ -582,14 +575,11 @@ const Workspace: React.FC<WorkspaceProps> = ({
     const dateCell = (key: string, value: string | null | undefined, prefix: string) => (
       <td key={key} className="px-3 py-1.5">
         {value ? (
-          <span
-            className="text-xs tabular-nums text-zinc-500 dark:text-zinc-400"
-            title={`${prefix} ${formatDateEU(value)}`}
-          >
+          <span className="text-xs tabular-nums text-fg-muted" title={`${prefix} ${formatDateEU(value)}`}>
             {formatDateEU(value)}
           </span>
         ) : (
-          <span className="text-xs text-zinc-300 dark:text-zinc-600">—</span>
+          <span className="text-xs text-fg-faint">—</span>
         )}
       </td>
     );
@@ -611,11 +601,11 @@ const Workspace: React.FC<WorkspaceProps> = ({
               return (
                 <td key={tc.key} className="max-w-[280px] px-3 py-1.5">
                   <div className="flex min-w-0 items-center gap-1.5 pl-3">
-                    <span aria-hidden className="flex-shrink-0 text-zinc-300 dark:text-zinc-600">
+                    <span aria-hidden className="flex-shrink-0 text-fg-faint">
                       └
                     </span>
                     <span
-                      className={`truncate text-xs ${subtask.completed ? 'text-zinc-400 line-through dark:text-zinc-500' : 'text-zinc-700 dark:text-zinc-300'}`}
+                      className={`truncate text-xs ${subtask.completed ? 'text-fg-subtle line-through' : 'text-fg-secondary'}`}
                       title={subtask.title}
                     >
                       {subtask.title}
@@ -634,10 +624,10 @@ const Workspace: React.FC<WorkspaceProps> = ({
                   {assignee ? (
                     <div className="flex items-center gap-1.5">
                       <Avatar src={assignee.avatar} alt={assignee.name} size="xs" className="flex-shrink-0" />
-                      <span className="truncate text-xs text-zinc-600 dark:text-zinc-400">{assignee.name}</span>
+                      <span className="truncate text-xs text-fg-muted">{assignee.name}</span>
                     </div>
                   ) : (
-                    <span className="text-xs text-zinc-300 dark:text-zinc-600">—</span>
+                    <span className="text-xs text-fg-faint">—</span>
                   )}
                 </td>
               );
@@ -1647,34 +1637,25 @@ const Workspace: React.FC<WorkspaceProps> = ({
   }, []);
 
   return (
-    <div className="h-full flex flex-col p-3 md:p-6 overflow-hidden bg-white dark:bg-black">
+    <div className="h-full flex flex-col p-3 md:p-6 overflow-hidden bg-canvas">
       {/* Header */}
       <div className="flex flex-col gap-6 mb-6 flex-shrink-0">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2 md:gap-4 flex-wrap">
-            <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">{teamName}</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-fg">{teamName}</h2>
             <Divider orientation="vertical" className="h-6" />
             {/* View Switcher */}
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => setViewMode('table')}
-                className={`flex items-center gap-1.5 px-2 py-1 rounded-md transition-all text-xs font-medium focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${viewMode === 'table' ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white' : 'text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-900'}`}
-              >
-                <List size={14} /> Table
-              </button>
-              <button
-                onClick={() => setViewMode('board')}
-                className={`flex items-center gap-1.5 px-2 py-1 rounded-md transition-all text-xs font-medium focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${viewMode === 'board' ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white' : 'text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-900'}`}
-              >
-                <LayoutGrid size={14} /> Board
-              </button>
-              <button
-                onClick={() => setViewMode('calendar')}
-                className={`flex items-center gap-1.5 px-2 py-1 rounded-md transition-all text-xs font-medium focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${viewMode === 'calendar' ? 'bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white' : 'text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-900'}`}
-              >
-                <CalendarIcon size={14} /> Calendar
-              </button>
-            </div>
+            <SegmentedControl
+              variant="ghost"
+              options={[
+                { value: 'table', label: 'Table', icon: <List size={14} /> },
+                { value: 'board', label: 'Board', icon: <LayoutGrid size={14} /> },
+                { value: 'calendar', label: 'Calendar', icon: <CalendarIcon size={14} /> },
+              ]}
+              value={viewMode}
+              onChange={setViewMode}
+              aria-label="View"
+            />
           </div>
 
           {/* Desktop New button (mobile uses a floating action button) */}
@@ -1690,7 +1671,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
 
         {/* Filters Bar — grid on mobile so all filters fit on one row */}
         <div
-          className={`grid gap-2 md:flex md:flex-wrap md:gap-3 md:items-center border-b border-zinc-100 dark:border-zinc-800 pb-3 ${isMyWorkspace ? 'grid-cols-2' : 'grid-cols-3'}`}
+          className={`grid gap-2 md:flex md:flex-wrap md:gap-3 md:items-center border-b border-line-subtle pb-3 ${isMyWorkspace ? 'grid-cols-2' : 'grid-cols-3'}`}
         >
           {/* Person Filter - Hidden for My Work */}
           {!isRelatedOnly && teamFilter !== 'my-work' && (
@@ -1739,18 +1720,18 @@ const Workspace: React.FC<WorkspaceProps> = ({
       {/* Content Area */}
       <div className="flex-1 overflow-hidden h-full flex flex-col relative">
         {displayColumns.length === 0 && searchQuery && (
-          <div className="flex flex-col items-center justify-center h-full text-zinc-400">
+          <div className="flex flex-col items-center justify-center h-full text-fg-subtle">
             <p>No tasks found for "{searchQuery}"</p>
           </div>
         )}
 
         {viewMode === 'board' && filteredTasks.length === 0 && (
           <div className="flex flex-col items-center justify-center flex-1 text-center">
-            <div className="text-zinc-300 dark:text-zinc-600 mb-3">
+            <div className="text-fg-faint mb-3">
               <CheckCircle size={40} strokeWidth={1.5} />
             </div>
-            <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">No tasks yet</p>
-            <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-1">Tasks assigned to you will appear here</p>
+            <p className="text-sm font-medium text-fg-muted">No tasks yet</p>
+            <p className="text-xs text-fg-subtle mt-1">Tasks assigned to you will appear here</p>
           </div>
         )}
         {viewMode === 'board' &&
@@ -1763,15 +1744,15 @@ const Workspace: React.FC<WorkspaceProps> = ({
                 return (
                   <div key={group.teamId}>
                     <div
-                      className="flex items-center gap-2 py-2 px-1 cursor-pointer select-none border-b border-zinc-200 dark:border-zinc-800 mb-3"
+                      className="flex items-center gap-2 py-2 px-1 cursor-pointer select-none border-b border-line mb-3"
                       onClick={() => toggleSection(`team::${group.teamId}`)}
                     >
                       <ChevronRight
                         size={16}
-                        className={`text-zinc-400 transition-transform ${isTeamCollapsed ? '' : 'rotate-90'}`}
+                        className={`text-fg-subtle transition-transform ${isTeamCollapsed ? '' : 'rotate-90'}`}
                       />
-                      <span className="text-base font-bold text-zinc-900 dark:text-white">{group.teamName}</span>
-                      <span className="text-xs px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 font-medium">
+                      <span className="text-base font-bold text-fg">{group.teamName}</span>
+                      <span className="text-xs px-2 py-0.5 rounded bg-surface-strong text-fg-muted font-medium">
                         {group.tasks.length}
                       </span>
                     </div>
@@ -1794,32 +1775,32 @@ const Workspace: React.FC<WorkspaceProps> = ({
                               <div className="flex items-center justify-between px-1 mb-3 pb-2 group/header">
                                 {isCollapsed ? (
                                   <div
-                                    className="flex flex-col items-center gap-4 h-full py-4 cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded"
+                                    className="flex flex-col items-center gap-4 h-full py-4 cursor-pointer hover:bg-surface-strong rounded"
                                     onClick={() => toggleSection(statusCollapseKey)}
                                   >
                                     <span
-                                      className={`text-[0.625rem] font-semibold px-1.5 rounded ${isDoneStatus ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400' : isBacklogStatus ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : isIgnoredStatus ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500'}`}
+                                      className={`text-micro font-semibold px-1.5 rounded ${isDoneStatus ? 'bg-success-soft text-success' : isBacklogStatus ? 'bg-info-soft text-info' : isIgnoredStatus ? 'bg-warning-soft text-warning' : 'bg-surface-strong text-fg-muted'}`}
                                     >
                                       {colTasks.length}
                                     </span>
                                     <div
-                                      className={`writing-mode-vertical text-xs font-semibold tracking-wider whitespace-nowrap rotate-180 ${isDoneStatus ? 'text-emerald-600 dark:text-emerald-400' : isBacklogStatus ? 'text-blue-600 dark:text-blue-400' : isIgnoredStatus ? 'text-zinc-400 dark:text-zinc-500' : 'text-zinc-500'}`}
+                                      className={`writing-mode-vertical text-xs font-semibold tracking-wider whitespace-nowrap rotate-180 ${isDoneStatus ? 'text-success' : isBacklogStatus ? 'text-info' : isIgnoredStatus ? 'text-fg-subtle' : 'text-fg-muted'}`}
                                       style={{ writingMode: 'vertical-rl' }}
                                     >
                                       {col.label}
                                     </div>
-                                    <ChevronDown size={14} className="text-zinc-400" />
+                                    <ChevronDown size={14} className="text-fg-subtle" />
                                   </div>
                                 ) : (
                                   <div className="flex-1">
                                     <div className="flex items-center gap-2">
                                       <span
-                                        className={`text-[0.625rem] px-1.5 py-0.5 rounded font-medium ${isIgnoredStatus ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400' : isDoneStatus ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400' : isBacklogStatus ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500'}`}
+                                        className={`text-micro px-1.5 py-0.5 rounded font-medium ${isIgnoredStatus ? 'bg-warning-soft text-warning' : isDoneStatus ? 'bg-success-soft text-success' : isBacklogStatus ? 'bg-info-soft text-info' : 'bg-surface-strong text-fg-muted'}`}
                                       >
                                         {colTasks.length}
                                       </span>
                                       <span
-                                        className={`font-semibold text-xs flex items-center gap-1 ${isIgnoredStatus ? 'text-amber-600 dark:text-amber-400' : isDoneStatus ? 'text-emerald-600 dark:text-emerald-400' : isBacklogStatus ? 'text-blue-600 dark:text-blue-400' : 'text-zinc-900 dark:text-white'}`}
+                                        className={`font-semibold text-xs flex items-center gap-1 ${isIgnoredStatus ? 'text-warning' : isDoneStatus ? 'text-success' : isBacklogStatus ? 'text-info' : 'text-fg'}`}
                                       >
                                         {isIgnoredStatus && <Archive size={12} />}
                                         {isDoneStatus && <CheckCircle size={12} />}
@@ -1831,7 +1812,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                           e.stopPropagation();
                                           toggleSection(statusCollapseKey);
                                         }}
-                                        className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
+                                        className="text-fg-subtle hover:text-fg-secondary"
                                       >
                                         {collapsedSections[statusCollapseKey] ? (
                                           <EyeOff size={14} />
@@ -1858,17 +1839,17 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                             onDragStart={
                                               isRelatedOnly ? undefined : (e) => handleDragStart(e, task.id, col.id)
                                             }
-                                            className={`bg-white dark:bg-zinc-900 p-3 rounded shadow-sm border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors group relative ${isRelatedOnly ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'}`}
+                                            className={`bg-surface p-3 rounded shadow-sm border border-line hover:border-line-strong transition-colors group relative ${isRelatedOnly ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'}`}
                                           >
                                             <div className="flex justify-between items-start mb-2">
                                               <div className="flex gap-1 flex-wrap">
                                                 {task.contentInfo?.type && (
-                                                  <span className="text-[0.625rem] font-medium text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 px-1.5 py-0.5 rounded">
+                                                  <span className="text-micro font-medium text-fg-secondary bg-surface-strong border border-line-control px-1.5 py-0.5 rounded">
                                                     {task.contentInfo.type}
                                                   </span>
                                                 )}
                                                 <span
-                                                  className={`inline-flex items-center gap-1 text-[0.625rem] font-medium capitalize px-1.5 py-0.5 rounded ${PRIORITY_COLORS[task.priority] || ''}`}
+                                                  className={`inline-flex items-center gap-1 text-micro font-medium capitalize px-1.5 py-0.5 rounded ${PRIORITY_COLORS[task.priority] || ''}`}
                                                 >
                                                   <span
                                                     className={`w-1.5 h-1.5 rounded-full ${PRIORITY_DOT[task.priority] || 'bg-zinc-400'}`}
@@ -1877,12 +1858,12 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                                 </span>
                                               </div>
                                               {!isRelatedOnly && (
-                                                <div className="text-zinc-300 group-hover:text-black dark:group-hover:text-white transition-colors">
+                                                <div className="text-zinc-300 group-hover:text-fg transition-colors">
                                                   <GripVertical size={14} />
                                                 </div>
                                               )}
                                             </div>
-                                            <h3 className="text-sm font-medium text-zinc-900 dark:text-zinc-100 mb-2 leading-snug wrap-anywhere overflow-hidden flex items-center gap-1.5">
+                                            <h3 className="text-sm font-medium text-fg mb-2 leading-snug wrap-anywhere overflow-hidden flex items-center gap-1.5">
                                               {isLinkedCopy(task) && (
                                                 <Link2 size={12} className="text-blue-500 flex-shrink-0" />
                                               )}
@@ -1892,13 +1873,13 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                               {task.placements.slice(0, 2).map((placement) => (
                                                 <span
                                                   key={placement}
-                                                  className="text-[0.625rem] font-medium text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 px-1.5 py-0.5 rounded"
+                                                  className="text-micro font-medium text-fg-secondary bg-surface-strong border border-line-control px-1.5 py-0.5 rounded"
                                                 >
                                                   {placement}
                                                 </span>
                                               ))}
                                               {task.placements.length > 2 && (
-                                                <span className="text-[0.625rem] font-medium text-zinc-400 px-1">
+                                                <span className="text-micro font-medium text-fg-subtle px-1">
                                                   +{task.placements.length - 2}
                                                 </span>
                                               )}
@@ -1920,12 +1901,12 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                                       />
                                                     ))
                                                 ) : (
-                                                  <div className="w-5 h-5 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-400">
+                                                  <div className="w-5 h-5 rounded-full bg-surface-strong flex items-center justify-center text-fg-subtle">
                                                     <User size={10} />
                                                   </div>
                                                 )}
                                                 {assignees.length > 3 && (
-                                                  <div className="w-5 h-5 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-400 text-[0.625rem] border border-white dark:border-zinc-900">
+                                                  <div className="w-5 h-5 rounded-full bg-surface-strong flex items-center justify-center text-fg-subtle text-micro border border-white dark:border-zinc-900">
                                                     +{assignees.length - 3}
                                                   </div>
                                                 )}
@@ -1968,21 +1949,21 @@ const Workspace: React.FC<WorkspaceProps> = ({
                     <div className="flex items-center justify-between px-1 mb-3 pb-2 group/header">
                       {isCollapsed ? (
                         <div
-                          className="flex flex-col items-center gap-4 h-full py-4 cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded"
+                          className="flex flex-col items-center gap-4 h-full py-4 cursor-pointer hover:bg-surface-strong rounded"
                           onClick={() => toggleSection(col.id)}
                         >
                           <span
-                            className={`text-[0.625rem] font-semibold px-1.5 rounded ${isDoneStatus ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400' : isBacklogStatus ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : isIgnoredStatus ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500'}`}
+                            className={`text-micro font-semibold px-1.5 rounded ${isDoneStatus ? 'bg-success-soft text-success' : isBacklogStatus ? 'bg-info-soft text-info' : isIgnoredStatus ? 'bg-warning-soft text-warning' : 'bg-surface-strong text-fg-muted'}`}
                           >
                             {filteredTasks.filter((t) => getTaskStatusInTeam(t) === col.id).length}
                           </span>
                           <div
-                            className={`writing-mode-vertical text-xs font-semibold tracking-wider whitespace-nowrap rotate-180 ${isDoneStatus ? 'text-emerald-600 dark:text-emerald-400' : isBacklogStatus ? 'text-blue-600 dark:text-blue-400' : isIgnoredStatus ? 'text-zinc-400 dark:text-zinc-500' : 'text-zinc-500'}`}
+                            className={`writing-mode-vertical text-xs font-semibold tracking-wider whitespace-nowrap rotate-180 ${isDoneStatus ? 'text-success' : isBacklogStatus ? 'text-info' : isIgnoredStatus ? 'text-fg-subtle' : 'text-fg-muted'}`}
                             style={{ writingMode: 'vertical-rl' }}
                           >
                             {col.label}
                           </div>
-                          <ChevronDown size={14} className="text-zinc-400" />
+                          <ChevronDown size={14} className="text-fg-subtle" />
                         </div>
                       ) : (
                         <>
@@ -1990,7 +1971,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                             {editingColumnId === col.id ? (
                               <input
                                 autoFocus
-                                className="bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1.5 py-0.5 text-xs font-semibold w-full outline-none"
+                                className="bg-surface-raised border border-line-strong rounded px-1.5 py-0.5 text-xs font-semibold w-full outline-none"
                                 value={tempColumnName}
                                 onChange={(e) => setTempColumnName(e.target.value)}
                                 onBlur={handleSaveRename}
@@ -2005,7 +1986,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                         e.stopPropagation();
                                         handleMoveStatus(col.id, 'up');
                                       }}
-                                      className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
+                                      className="text-fg-subtle hover:text-fg-secondary"
                                       title="Move left"
                                     >
                                       <ChevronLeft size={14} />
@@ -2015,7 +1996,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                         e.stopPropagation();
                                         handleMoveStatus(col.id, 'down');
                                       }}
-                                      className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
+                                      className="text-fg-subtle hover:text-fg-secondary"
                                       title="Move right"
                                     >
                                       <ChevronRight size={14} />
@@ -2023,13 +2004,13 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                   </>
                                 )}
                                 <span
-                                  className={`text-[0.625rem] px-1.5 py-0.5 rounded font-medium ${isIgnoredStatus ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400' : isDoneStatus ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400' : isBacklogStatus ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500'}`}
+                                  className={`text-micro px-1.5 py-0.5 rounded font-medium ${isIgnoredStatus ? 'bg-warning-soft text-warning' : isDoneStatus ? 'bg-success-soft text-success' : isBacklogStatus ? 'bg-info-soft text-info' : 'bg-surface-strong text-fg-muted'}`}
                                 >
                                   {filteredTasks.filter((t) => getTaskStatusInTeam(t) === col.id).length}
                                 </span>
                                 <span
                                   onClick={() => handleStartRename(col.id, col.label)}
-                                  className={`font-semibold text-xs flex items-center gap-1 ${isIgnoredStatus ? 'text-amber-600 dark:text-amber-400' : isDoneStatus ? 'text-emerald-600 dark:text-emerald-400' : isBacklogStatus ? 'text-blue-600 dark:text-blue-400' : 'text-zinc-900 dark:text-white'} ${teamFilter !== 'my-work' ? 'hover:underline decoration-zinc-400 decoration-dashed underline-offset-4' : ''}`}
+                                  className={`font-semibold text-xs flex items-center gap-1 ${isIgnoredStatus ? 'text-warning' : isDoneStatus ? 'text-success' : isBacklogStatus ? 'text-info' : 'text-fg'} ${teamFilter !== 'my-work' ? 'hover:underline decoration-zinc-400 decoration-dashed underline-offset-4' : ''}`}
                                 >
                                   {isIgnoredStatus && <Archive size={12} />}
                                   {isDoneStatus && <CheckCircle size={12} />}
@@ -2044,7 +2025,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                       .map((id) => allTeams.find((t) => t.id === id)?.name)
                                       .filter(Boolean);
                                     return teamNames.length > 0 ? (
-                                      <span className="text-[0.625rem] font-normal text-zinc-400 dark:text-zinc-500">
+                                      <span className="text-micro font-normal text-fg-subtle">
                                         {teamNames.join(', ')}
                                       </span>
                                     ) : null;
@@ -2054,7 +2035,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                     e.stopPropagation();
                                     toggleSection(col.id);
                                   }}
-                                  className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
+                                  className="text-fg-subtle hover:text-fg-secondary"
                                 >
                                   {collapsedSections[col.id] ? <EyeOff size={14} /> : <Eye size={14} />}
                                 </button>
@@ -2073,7 +2054,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                     e.stopPropagation();
                                     setActiveColumnMenu(activeColumnMenu === col.id ? null : col.id);
                                   }}
-                                  className="opacity-100 md:opacity-0 md:group-hover/header:opacity-100 transition-opacity text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 p-1"
+                                  className="opacity-100 md:opacity-0 md:group-hover/header:opacity-100 transition-opacity text-fg-subtle hover:text-fg p-1"
                                 >
                                   <MoreHorizontal size={14} />
                                 </button>
@@ -2083,7 +2064,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                     onClick={() => onAddTask({ statusId: col.id })}
                                     title="Add task"
                                     aria-label="Add task"
-                                    className="rounded-md p-1 text-zinc-500 transition-colors hover:bg-zinc-200 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+                                    className="rounded-md p-1 text-fg-muted transition-colors hover:bg-zinc-200 hover:text-fg dark:hover:bg-zinc-800"
                                   >
                                     <Plus size={16} />
                                   </button>
@@ -2153,17 +2134,17 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                   onClick={() => openTask(task)}
                                   draggable={!isRelatedOnly}
                                   onDragStart={isRelatedOnly ? undefined : (e) => handleDragStart(e, task.id, col.id)}
-                                  className={`bg-white dark:bg-zinc-900 p-3 rounded shadow-sm border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors group relative ${isRelatedOnly ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'}`}
+                                  className={`bg-surface p-3 rounded shadow-sm border border-line hover:border-line-strong transition-colors group relative ${isRelatedOnly ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'}`}
                                 >
                                   <div className="flex justify-between items-start mb-2">
                                     <div className="flex gap-1 flex-wrap">
                                       {task.contentInfo?.type && (
-                                        <span className="text-[0.625rem] font-medium text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 px-1.5 py-0.5 rounded">
+                                        <span className="text-micro font-medium text-fg-secondary bg-surface-strong border border-line-control px-1.5 py-0.5 rounded">
                                           {task.contentInfo.type}
                                         </span>
                                       )}
                                       <span
-                                        className={`inline-flex items-center gap-1 text-[0.625rem] font-medium capitalize px-1.5 py-0.5 rounded ${PRIORITY_COLORS[task.priority] || ''}`}
+                                        className={`inline-flex items-center gap-1 text-micro font-medium capitalize px-1.5 py-0.5 rounded ${PRIORITY_COLORS[task.priority] || ''}`}
                                       >
                                         <span
                                           className={`w-1.5 h-1.5 rounded-full ${PRIORITY_DOT[task.priority] || 'bg-zinc-400'}`}
@@ -2172,12 +2153,12 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                       </span>
                                     </div>
                                     {!isRelatedOnly && (
-                                      <div className="text-zinc-300 group-hover:text-black dark:group-hover:text-white transition-colors">
+                                      <div className="text-zinc-300 group-hover:text-fg transition-colors">
                                         <GripVertical size={14} />
                                       </div>
                                     )}
                                   </div>
-                                  <h3 className="text-sm font-medium text-zinc-900 dark:text-zinc-100 mb-2 leading-snug wrap-anywhere overflow-hidden flex items-center gap-1.5">
+                                  <h3 className="text-sm font-medium text-fg mb-2 leading-snug wrap-anywhere overflow-hidden flex items-center gap-1.5">
                                     {isLinkedCopy(task) && <Link2 size={12} className="text-blue-500 flex-shrink-0" />}
                                     <span>{task.title}</span>
                                   </h3>
@@ -2186,13 +2167,13 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                     {task.placements.slice(0, 2).map((placement) => (
                                       <span
                                         key={placement}
-                                        className="text-[0.625rem] font-medium text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 px-1.5 py-0.5 rounded"
+                                        className="text-micro font-medium text-fg-secondary bg-surface-strong border border-line-control px-1.5 py-0.5 rounded"
                                       >
                                         {placement}
                                       </span>
                                     ))}
                                     {task.placements.length > 2 && (
-                                      <span className="text-[0.625rem] font-medium text-zinc-400 px-1">
+                                      <span className="text-micro font-medium text-fg-subtle px-1">
                                         +{task.placements.length - 2}
                                       </span>
                                     )}
@@ -2215,12 +2196,12 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                             />
                                           ))
                                       ) : (
-                                        <div className="w-5 h-5 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-400">
+                                        <div className="w-5 h-5 rounded-full bg-surface-strong flex items-center justify-center text-fg-subtle">
                                           <User size={10} />
                                         </div>
                                       )}
                                       {assignees.length > 3 && (
-                                        <div className="w-5 h-5 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-400 text-[0.625rem] border border-white dark:border-zinc-900">
+                                        <div className="w-5 h-5 rounded-full bg-surface-strong flex items-center justify-center text-fg-subtle text-micro border border-white dark:border-zinc-900">
                                           +{assignees.length - 3}
                                         </div>
                                       )}
@@ -2238,7 +2219,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                             <button
                               type="button"
                               onClick={() => onAddTask({ statusId: col.id })}
-                              className="w-full flex items-center gap-1.5 rounded-md border border-dashed border-zinc-300 px-3 py-2 text-xs font-medium text-zinc-500 transition-colors hover:border-zinc-400 hover:bg-white hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:border-zinc-700 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+                              className="w-full flex items-center gap-1.5 rounded-md border border-dashed border-line-strong px-3 py-2 text-xs font-medium text-fg-muted transition-colors hover:border-zinc-400 hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus dark:hover:border-zinc-600"
                             >
                               <Plus size={14} /> Add task
                             </button>
@@ -2254,7 +2235,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                 <div className="min-w-[300px]">
                   <button
                     onClick={handleAddColumn}
-                    className="w-full h-12 flex items-center justify-center gap-2 border-2 border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
+                    className="w-full h-12 flex items-center justify-center gap-2 border-2 border-dashed border-line rounded-lg text-fg-subtle hover:text-zinc-600 dark:hover:text-zinc-200 hover:border-line-strong transition-colors"
                   >
                     <Plus size={16} /> Add Status
                   </button>
@@ -2267,11 +2248,11 @@ const Workspace: React.FC<WorkspaceProps> = ({
           <div className="h-full overflow-auto custom-scrollbar space-y-8 pb-10">
             {filteredTasks.length === 0 && (
               <div className="flex flex-col items-center justify-center h-full text-center">
-                <div className="text-zinc-300 dark:text-zinc-600 mb-3">
+                <div className="text-fg-faint mb-3">
                   <CheckCircle size={40} strokeWidth={1.5} />
                 </div>
-                <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">No tasks yet</p>
-                <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-1">Tasks assigned to you will appear here</p>
+                <p className="text-sm font-medium text-fg-muted">No tasks yet</p>
+                <p className="text-xs text-fg-subtle mt-1">Tasks assigned to you will appear here</p>
               </div>
             )}
             {/* Table status sections — renders for all teamFilters */}
@@ -2313,15 +2294,15 @@ const Workspace: React.FC<WorkspaceProps> = ({
                 return (
                   <div
                     key={item.key}
-                    className="flex items-center gap-2 sticky top-0 bg-white dark:bg-black z-20 py-2 cursor-pointer select-none border-b border-zinc-200 dark:border-zinc-800"
+                    className="flex items-center gap-2 sticky top-0 bg-canvas z-20 py-2 cursor-pointer select-none border-b border-line"
                     onClick={() => toggleSection(`team::${item.group.teamId}`)}
                   >
                     <ChevronRight
                       size={16}
-                      className={`text-zinc-400 transition-transform ${item.isTeamCollapsed ? '' : 'rotate-90'}`}
+                      className={`text-fg-subtle transition-transform ${item.isTeamCollapsed ? '' : 'rotate-90'}`}
                     />
-                    <span className="text-base font-bold text-zinc-900 dark:text-white">{item.group.teamName}</span>
-                    <span className="text-xs px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 font-medium">
+                    <span className="text-base font-bold text-fg">{item.group.teamName}</span>
+                    <span className="text-xs px-2 py-0.5 rounded bg-surface-strong text-fg-muted font-medium">
                       {item.group.tasks.length}
                     </span>
                   </div>
@@ -2358,7 +2339,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                   onDrop={isRelatedOnly || indent ? undefined : (e) => handleDropStatus(e, col.id)}
                   onDragOver={isRelatedOnly || indent ? undefined : handleDragOver}
                 >
-                  <div className="flex items-center gap-2 sticky top-0 bg-white dark:bg-black z-10 py-2 group/header">
+                  <div className="flex items-center gap-2 sticky top-0 bg-canvas z-10 py-2 group/header">
                     {!statusSort &&
                       isStatusEditable &&
                       (() => {
@@ -2368,14 +2349,14 @@ const Workspace: React.FC<WorkspaceProps> = ({
                           <div className="flex flex-col">
                             <button
                               onClick={() => handleMoveStatus(col.id, 'up')}
-                              className="text-zinc-400 hover:text-zinc-900 dark:hover:text-white p-0 leading-none disabled:opacity-30 disabled:cursor-not-allowed"
+                              className="text-fg-subtle hover:text-fg p-0 leading-none disabled:opacity-30 disabled:cursor-not-allowed"
                               disabled={idxInTeam <= 0}
                             >
                               <ChevronUp size={14} />
                             </button>
                             <button
                               onClick={() => handleMoveStatus(col.id, 'down')}
-                              className="text-zinc-400 hover:text-zinc-900 dark:hover:text-white p-0 leading-none disabled:opacity-30 disabled:cursor-not-allowed"
+                              className="text-fg-subtle hover:text-fg p-0 leading-none disabled:opacity-30 disabled:cursor-not-allowed"
                               disabled={idxInTeam < 0 || idxInTeam === list.length - 1}
                             >
                               <ChevronDown size={14} />
@@ -2384,7 +2365,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                         );
                       })()}
                     <span
-                      className={`text-xs px-2 py-0.5 rounded font-medium ${isIgnoredTable ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400' : isDoneTable ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400' : isBacklogTable ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'}`}
+                      className={`text-xs px-2 py-0.5 rounded font-medium ${isIgnoredTable ? 'bg-warning-soft text-warning' : isDoneTable ? 'bg-success-soft text-success' : isBacklogTable ? 'bg-info-soft text-info' : 'bg-surface-strong text-fg-muted'}`}
                     >
                       {colTasks.length}
                     </span>
@@ -2392,7 +2373,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                     {editingColumnId === col.id ? (
                       <input
                         autoFocus
-                        className="bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1.5 py-0.5 text-sm font-semibold w-64 outline-none"
+                        className="bg-surface-raised border border-line-strong rounded px-1.5 py-0.5 text-sm font-semibold w-64 outline-none"
                         value={tempColumnName}
                         onChange={(e) => setTempColumnName(e.target.value)}
                         onBlur={handleSaveRename}
@@ -2402,7 +2383,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                       <>
                         <h3
                           onClick={() => handleStartRename(col.id, col.label)}
-                          className={`text-sm font-semibold flex items-center gap-1.5 ${isIgnoredTable ? 'text-amber-600 dark:text-amber-400' : isDoneTable ? 'text-emerald-600 dark:text-emerald-400' : isBacklogTable ? 'text-blue-600 dark:text-blue-400' : 'text-zinc-900 dark:text-white'} ${teamFilter !== 'my-work' ? 'cursor-pointer hover:underline decoration-zinc-400 decoration-dashed underline-offset-4' : ''}`}
+                          className={`text-sm font-semibold flex items-center gap-1.5 ${isIgnoredTable ? 'text-warning' : isDoneTable ? 'text-success' : isBacklogTable ? 'text-info' : 'text-fg'} ${teamFilter !== 'my-work' ? 'cursor-pointer hover:underline decoration-zinc-400 decoration-dashed underline-offset-4' : ''}`}
                         >
                           {isIgnoredTable && <Archive size={14} />}
                           {isDoneTable && <CheckCircle size={14} />}
@@ -2417,16 +2398,14 @@ const Workspace: React.FC<WorkspaceProps> = ({
                               .map((id) => allTeams.find((t) => t.id === id)?.name)
                               .filter(Boolean);
                             return teamNames.length > 0 ? (
-                              <span className="text-[0.6875rem] font-normal text-zinc-400 dark:text-zinc-500">
-                                {teamNames.join(', ')}
-                              </span>
+                              <span className="text-caption font-normal text-fg-subtle">{teamNames.join(', ')}</span>
                             ) : null;
                           })()}
                       </>
                     )}
                     <button
                       onClick={() => toggleSection(colKey)}
-                      className="p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-zinc-600 transition-all"
+                      className="p-1 rounded hover:bg-surface-strong text-fg-subtle hover:text-zinc-600 transition-all"
                       title={isCollapsed ? 'Show section' : 'Hide section'}
                     >
                       {isCollapsed ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -2442,7 +2421,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                             e.stopPropagation();
                             setActiveColumnMenu(activeColumnMenu === col.id ? null : col.id);
                           }}
-                          className="opacity-100 md:opacity-0 md:group-hover/header:opacity-100 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 p-1 transition-opacity"
+                          className="opacity-100 md:opacity-0 md:group-hover/header:opacity-100 text-fg-subtle hover:text-fg p-1 transition-opacity"
                         >
                           <MoreHorizontal size={14} />
                         </button>
@@ -2495,17 +2474,15 @@ const Workspace: React.FC<WorkspaceProps> = ({
                               <React.Fragment key={getTaskRenderKey(task)}>
                                 <div
                                   onClick={() => openTask(task)}
-                                  className={`border border-zinc-200 dark:border-zinc-800 rounded-lg p-3 bg-white dark:bg-zinc-900/40 active:bg-zinc-50 dark:active:bg-zinc-800/50 transition-colors cursor-pointer ${selectedTaskIds.has(task.id) ? 'ring-1 ring-blue-500 bg-blue-50/50 dark:bg-blue-950/30' : ''}`}
+                                  className={`border border-line rounded-lg p-3 bg-white dark:bg-zinc-900/40 active:bg-surface-hover transition-colors cursor-pointer ${selectedTaskIds.has(task.id) ? 'ring-1 ring-focus bg-blue-50/50 dark:bg-blue-950/30' : ''}`}
                                 >
                                   <div className="flex items-center gap-2 min-w-0">
                                     <span
                                       className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${PRIORITY_DOT[task.priority] || 'bg-zinc-400'}`}
                                     />
-                                    <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
-                                      {task.title}
-                                    </span>
+                                    <span className="text-sm font-medium text-fg truncate">{task.title}</span>
                                   </div>
-                                  <div className="flex items-center gap-3 mt-1.5 ml-3.5 text-xs text-zinc-500 dark:text-zinc-400">
+                                  <div className="flex items-center gap-3 mt-1.5 ml-3.5 text-xs text-fg-muted">
                                     {assignees.length > 0 && (
                                       <div className="flex items-center -space-x-1">
                                         {assignees.slice(0, 3).map((m) => (
@@ -2518,12 +2495,12 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                           />
                                         ))}
                                         {assignees.length > 3 && (
-                                          <span className="ml-1.5 text-[0.625rem]">+{assignees.length - 3}</span>
+                                          <span className="ml-1.5 text-micro">+{assignees.length - 3}</span>
                                         )}
                                       </div>
                                     )}
                                     {task.contentInfo?.type && (
-                                      <span className="text-[0.625rem] font-medium text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 px-1.5 py-0.5 rounded truncate max-w-[80px]">
+                                      <span className="text-micro font-medium text-fg-secondary bg-surface-strong border border-line-control px-1.5 py-0.5 rounded truncate max-w-[80px]">
                                         {task.contentInfo.type}
                                       </span>
                                     )}
@@ -2543,12 +2520,12 @@ const Workspace: React.FC<WorkspaceProps> = ({
                             );
                           })
                         ) : (
-                          <p className="p-3 text-center text-xs text-zinc-400 italic">No tasks in this step</p>
+                          <p className="p-3 text-center text-xs text-fg-subtle italic">No tasks in this step</p>
                         )}
                         {!isRelatedOnly && !searchQuery && teamFilter !== 'my-work' && (
                           <button
                             onClick={() => onAddTask({ statusId: col.id })}
-                            className="w-full p-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 text-xs font-medium flex items-center gap-2"
+                            className="w-full p-2 text-fg-subtle hover:text-fg-secondary text-xs font-medium flex items-center gap-2"
                           >
                             <Plus size={14} /> Add Task
                           </button>
@@ -2557,11 +2534,11 @@ const Workspace: React.FC<WorkspaceProps> = ({
 
                       {/* Desktop table */}
                       <div
-                        className={`hidden md:block rounded-lg cursor-default overflow-x-auto ${isIgnoredTable ? 'border border-dashed border-amber-300 dark:border-amber-800 bg-amber-50/30 dark:bg-amber-950/10' : isDoneTable ? 'border border-dashed border-emerald-300 dark:border-emerald-800 bg-emerald-50/30 dark:bg-emerald-950/10' : isBacklogTable ? 'border border-dashed border-blue-300 dark:border-blue-800 bg-blue-50/30 dark:bg-blue-950/10' : 'border border-zinc-200 dark:border-zinc-800'}`}
+                        className={`hidden md:block rounded-lg cursor-default overflow-x-auto ${isIgnoredTable ? 'border border-dashed border-amber-300 dark:border-amber-800 bg-amber-50/30 dark:bg-amber-950/10' : isDoneTable ? 'border border-dashed border-emerald-300 dark:border-emerald-800 bg-emerald-50/30 dark:bg-emerald-950/10' : isBacklogTable ? 'border border-dashed border-blue-300 dark:border-blue-800 bg-blue-50/30 dark:bg-blue-950/10' : 'border border-line'}`}
                       >
                         <table className="w-full text-left text-sm border-collapse min-w-[1100px] table-fixed">
                           <thead
-                            className={`border-b ${isIgnoredTable ? 'bg-amber-50/50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800/40' : isDoneTable ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/40' : isBacklogTable ? 'bg-blue-50/50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-800/40' : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800'}`}
+                            className={`border-b ${isIgnoredTable ? 'bg-amber-50/50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800/40' : isDoneTable ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/40' : isBacklogTable ? 'bg-blue-50/50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-800/40' : 'bg-surface-muted border-line'}`}
                           >
                             <tr>
                               {!isRelatedOnly && !indent && (
@@ -2578,7 +2555,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                     }}
                                     checked={colTasks.length > 0 && colTasks.every((t) => selectedTaskIds.has(t.id))}
                                     onChange={() => toggleGroupSelection(col.id)}
-                                    className="rounded border-zinc-300 dark:border-zinc-600 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                                    className="rounded border-line-strong text-blue-600 focus:ring-focus cursor-pointer"
                                     onClick={(e) => e.stopPropagation()}
                                   />
                                 </th>
@@ -2590,13 +2567,13 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                 return (
                                   <th
                                     key={tc.key}
-                                    className={`p-3 font-medium text-xs ${tc.className} cursor-pointer select-none transition-colors ${isProp ? 'group/prop relative' : ''} ${isIgnoredTable ? 'text-amber-500 dark:text-amber-500 hover:text-amber-700 dark:hover:text-amber-300' : isDoneTable ? 'text-emerald-500 dark:text-emerald-500 hover:text-emerald-700 dark:hover:text-emerald-300' : isBacklogTable ? 'text-blue-500 dark:text-blue-500 hover:text-blue-700 dark:hover:text-blue-300' : 'text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300'}`}
+                                    className={`p-3 font-medium text-xs ${tc.className} cursor-pointer select-none transition-colors ${isProp ? 'group/prop relative' : ''} ${isIgnoredTable ? 'text-amber-500 dark:text-amber-500 hover:text-warning-strong' : isDoneTable ? 'text-emerald-500 dark:text-emerald-500 hover:text-success-strong' : isBacklogTable ? 'text-blue-500 dark:text-blue-500 hover:text-info-strong' : 'text-fg-subtle hover:text-fg-secondary'}`}
                                     onClick={() => handleHeaderSort(tc.key)}
                                   >
                                     {!isRelatedOnly && isProp && editingColumnId === prop?.id ? (
                                       <input
                                         autoFocus
-                                        className="bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1 py-0.5 text-xs font-semibold w-full outline-none"
+                                        className="bg-surface-raised border border-line-strong rounded px-1 py-0.5 text-xs font-semibold w-full outline-none"
                                         value={tempColumnName}
                                         onChange={(e) => setTempColumnName(e.target.value)}
                                         onBlur={handleSaveRename}
@@ -2606,16 +2583,12 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                     ) : (
                                       <div className="flex items-center justify-between">
                                         <span className="inline-flex items-center gap-1">
-                                          <span
-                                            className={sortColumn === tc.key ? 'text-zinc-900 dark:text-white' : ''}
-                                          >
-                                            {tc.label}
-                                          </span>
+                                          <span className={sortColumn === tc.key ? 'text-fg' : ''}>{tc.label}</span>
                                           {sortColumn === tc.key &&
                                             (sortDirection === 'asc' ? (
-                                              <ChevronUp size={12} className="text-zinc-900 dark:text-white" />
+                                              <ChevronUp size={12} className="text-fg" />
                                             ) : (
-                                              <ChevronDown size={12} className="text-zinc-900 dark:text-white" />
+                                              <ChevronDown size={12} className="text-fg" />
                                             ))}
                                         </span>
                                         {!isRelatedOnly && isProp && prop && (
@@ -2625,7 +2598,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                               const key = `${col.id}:${prop.id}`;
                                               setActivePropertyMenu(activePropertyMenu === key ? null : key);
                                             }}
-                                            className="opacity-100 md:opacity-0 md:group-hover/prop:opacity-100 hover:text-zinc-900 dark:hover:text-white"
+                                            className="opacity-100 md:opacity-0 md:group-hover/prop:opacity-100 hover:text-fg"
                                           >
                                             <MoreHorizontal size={12} />
                                           </button>
@@ -2646,7 +2619,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                           setIsReorderColumnsOpen(null);
                                           setIsAddPropertyOpen(null);
                                         }}
-                                        className="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
+                                        className="p-1 hover:bg-surface-strong rounded text-fg-subtle hover:text-fg-secondary"
                                         title="Show/hide columns"
                                       >
                                         <Eye size={14} />
@@ -2659,7 +2632,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                         setIsAddPropertyOpen(null);
                                         setIsColumnVisibilityOpen(null);
                                       }}
-                                      className="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
+                                      className="p-1 hover:bg-surface-strong rounded text-fg-subtle hover:text-fg-secondary"
                                       title="Reorder columns"
                                     >
                                       <ArrowLeftRight size={14} />
@@ -2671,7 +2644,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                         setIsReorderColumnsOpen(null);
                                         setIsColumnVisibilityOpen(null);
                                       }}
-                                      className="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded text-zinc-400"
+                                      className="p-1 hover:bg-surface-strong rounded text-fg-subtle"
                                     >
                                       <Plus size={14} />
                                     </button>
@@ -2680,7 +2653,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                               </th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800 bg-white dark:bg-zinc-900/40">
+                          <tbody className="divide-y divide-line-subtle bg-white dark:bg-zinc-900/40">
                             {colTasks.length > 0 ? (
                               sortTasks(colTasks).map((task) => {
                                 const isDragOver = dragOverTaskId === task.id;
@@ -2726,7 +2699,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                                 e.nativeEvent instanceof MouseEvent && e.nativeEvent.shiftKey,
                                               )
                                             }
-                                            className="rounded border-zinc-300 dark:border-zinc-600 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                                            className="rounded border-line-strong text-blue-600 focus:ring-focus cursor-pointer"
                                           />
                                         </td>
                                       )}
@@ -2742,7 +2715,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                             return (
                                               <td
                                                 key={tc.key}
-                                                className="p-3 font-medium text-zinc-900 dark:text-zinc-100 border-r border-transparent group-hover:border-zinc-100 dark:group-hover:border-zinc-800 max-w-[280px]"
+                                                className="p-3 font-medium text-fg border-r border-transparent group-hover:border-line-subtle max-w-[280px]"
                                               >
                                                 <div className="flex items-center gap-2 overflow-hidden">
                                                   {!isRelatedOnly && !indent && !sortColumn && (
@@ -2762,11 +2735,11 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                             return (
                                               <td key={tc.key} className="p-3">
                                                 {task.contentInfo?.type ? (
-                                                  <span className="text-[0.625rem] font-medium text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 px-1.5 py-0.5 rounded w-fit">
+                                                  <span className="text-micro font-medium text-fg-secondary bg-surface-strong border border-line-control px-1.5 py-0.5 rounded w-fit">
                                                     {task.contentInfo.type}
                                                   </span>
                                                 ) : (
-                                                  <span className="text-zinc-300 dark:text-zinc-600 text-sm">—</span>
+                                                  <span className="text-fg-faint text-sm">—</span>
                                                 )}
                                               </td>
                                             );
@@ -2817,14 +2790,14 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                                             size="sm"
                                                             className="flex-shrink-0"
                                                           />
-                                                          <span className="text-xs text-zinc-700 dark:text-zinc-300 truncate">
+                                                          <span className="text-xs text-fg-secondary truncate">
                                                             {person.name}
                                                           </span>
                                                         </div>
                                                       ))}
                                                     </div>
                                                   ) : (
-                                                    <span className="text-xs text-zinc-400">—</span>
+                                                    <span className="text-xs text-fg-subtle">—</span>
                                                   )}
                                                 </td>
                                               );
@@ -2847,7 +2820,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                                     return (
                                                       <div
                                                         onClick={onClick}
-                                                        className="flex flex-col gap-1 cursor-pointer rounded px-1 py-0.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors min-h-[1.5rem]"
+                                                        className="flex flex-col gap-1 cursor-pointer rounded px-1 py-0.5 hover:bg-surface-strong transition-colors min-h-[1.5rem]"
                                                       >
                                                         {people.length > 0 ? (
                                                           people.map((p) => (
@@ -2858,13 +2831,13 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                                                 size="sm"
                                                                 className="flex-shrink-0"
                                                               />
-                                                              <span className="text-xs text-zinc-700 dark:text-zinc-300 truncate">
+                                                              <span className="text-xs text-fg-secondary truncate">
                                                                 {p.name}
                                                               </span>
                                                             </div>
                                                           ))
                                                         ) : (
-                                                          <span className="text-xs text-zinc-400">—</span>
+                                                          <span className="text-xs text-fg-subtle">—</span>
                                                         )}
                                                       </div>
                                                     );
@@ -2927,7 +2900,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                               >
                                                 <div className="flex items-center gap-1">
                                                   {isRelatedOnly ? (
-                                                    <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                                                    <span className="text-xs text-fg-muted">
                                                       {task.dueDate ? formatDateEU(toDateOnly(task.dueDate)) : '—'}
                                                     </span>
                                                   ) : (
@@ -2955,7 +2928,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                             return (
                                               <td key={tc.key} className="p-3" onClick={(e) => e.stopPropagation()}>
                                                 {isRelatedOnly ? (
-                                                  <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                                                  <span className="text-xs text-fg-muted">
                                                     {task.startDate ? formatDateEU(toDateOnly(task.startDate)) : '—'}
                                                   </span>
                                                 ) : (
@@ -2967,7 +2940,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                                       <button
                                                         type="button"
                                                         onClick={onClick}
-                                                        className="rounded px-1.5 py-0.5 text-xs text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                                                        className="rounded px-1.5 py-0.5 text-xs text-fg-muted transition-colors hover:bg-surface-strong hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                                                       >
                                                         {value ? formatDateEU(value) : 'Set date'}
                                                       </button>
@@ -2984,13 +2957,13 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                               <td key={tc.key} className="p-3">
                                                 {createdValid ? (
                                                   <span
-                                                    className="text-xs text-zinc-500 dark:text-zinc-400"
+                                                    className="text-xs text-fg-muted"
                                                     title={created.toLocaleString()}
                                                   >
                                                     {formatDateEU(task.createdAt)}
                                                   </span>
                                                 ) : (
-                                                  <span className="text-zinc-300 dark:text-zinc-600 text-sm">—</span>
+                                                  <span className="text-fg-faint text-sm">—</span>
                                                 )}
                                               </td>
                                             );
@@ -3015,7 +2988,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                                           rel="noopener noreferrer"
                                                           onClick={(e) => e.stopPropagation()}
                                                           title={link.title || link.url}
-                                                          className="flex-shrink-0 w-6 h-6 rounded bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 flex items-center justify-center transition-colors"
+                                                          className="flex-shrink-0 w-6 h-6 rounded bg-surface-strong hover:bg-surface-stronger flex items-center justify-center transition-colors"
                                                         >
                                                           <img
                                                             src={
@@ -3027,20 +3000,20 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                                               const img = e.target as HTMLImageElement;
                                                               img.style.display = 'none';
                                                               img.parentElement!.innerHTML =
-                                                                '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-400"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+                                                                '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-fg-subtle"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
                                                             }}
                                                           />
                                                         </a>
                                                       );
                                                     })}
                                                     {task.links.length > 3 && (
-                                                      <span className="text-[0.6875rem] text-zinc-400 flex-shrink-0">
+                                                      <span className="text-caption text-fg-subtle flex-shrink-0">
                                                         +{task.links.length - 3}
                                                       </span>
                                                     )}
                                                   </div>
                                                 ) : (
-                                                  <span className="text-zinc-300 dark:text-zinc-600 text-sm">—</span>
+                                                  <span className="text-fg-faint text-sm">—</span>
                                                 )}
                                               </td>
                                             );
@@ -3052,19 +3025,19 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                                     {task.placements.slice(0, 2).map((p, i) => (
                                                       <span
                                                         key={`${p}-${i}`}
-                                                        className="text-[0.625rem] font-medium text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 px-1.5 py-0.5 rounded w-fit"
+                                                        className="text-micro font-medium text-fg-secondary bg-surface-strong border border-line-control px-1.5 py-0.5 rounded w-fit"
                                                       >
                                                         {p}
                                                       </span>
                                                     ))}
                                                     {task.placements.length > 2 && (
-                                                      <span className="text-[0.6875rem] text-zinc-400">
+                                                      <span className="text-caption text-fg-subtle">
                                                         +{task.placements.length - 2}
                                                       </span>
                                                     )}
                                                   </div>
                                                 ) : (
-                                                  <span className="text-zinc-300 dark:text-zinc-600 text-sm">—</span>
+                                                  <span className="text-fg-faint text-sm">—</span>
                                                 )}
                                               </td>
                                             );
@@ -3090,14 +3063,14 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                                               size="sm"
                                                               className="flex-shrink-0"
                                                             />
-                                                            <span className="text-xs text-zinc-700 dark:text-zinc-300 truncate">
+                                                            <span className="text-xs text-fg-secondary truncate">
                                                               {p.name}
                                                             </span>
                                                           </div>
                                                         ))}
                                                       </div>
                                                     ) : (
-                                                      <span className="text-xs text-zinc-400">-</span>
+                                                      <span className="text-xs text-fg-subtle">-</span>
                                                     )}
                                                   </td>
                                                 );
@@ -3112,14 +3085,14 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                                           {tagVals.slice(0, 3).map((tag) => (
                                                             <span
                                                               key={tag}
-                                                              className="text-[0.625rem] font-medium text-zinc-600 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 px-1.5 py-0.5 rounded"
+                                                              className="text-micro font-medium text-fg-secondary bg-surface-strong border border-line-control px-1.5 py-0.5 rounded"
                                                             >
                                                               {tag}
                                                             </span>
                                                           ))}
                                                         </div>
                                                       ) : (
-                                                        <span className="text-xs text-zinc-400">—</span>
+                                                        <span className="text-xs text-fg-subtle">—</span>
                                                       )}
                                                     </td>
                                                   );
@@ -3146,10 +3119,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                                 );
                                               }
                                               return (
-                                                <td
-                                                  key={tc.key}
-                                                  className="p-3 text-xs text-zinc-600 dark:text-zinc-400 truncate"
-                                                >
+                                                <td key={tc.key} className="p-3 text-xs text-fg-muted truncate">
                                                   {val ? String(val) : '-'}
                                                 </td>
                                               );
@@ -3175,7 +3145,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                     (isRelatedOnly || indent ? 1 : 2) +
                                     Number(SUBTASKS_ENABLED)
                                   }
-                                  className="p-4 text-center text-xs text-zinc-400 italic"
+                                  className="p-4 text-center text-xs text-fg-subtle italic"
                                 >
                                   No tasks in this step
                                 </td>
@@ -3184,7 +3154,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                             {/* Add Task Row */}
                             {!isRelatedOnly && !searchQuery && teamFilter !== 'my-work' && (
                               <tr
-                                className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors cursor-pointer"
+                                className="hover:bg-surface-hover transition-colors cursor-pointer"
                                 onClick={() => onAddTask({ statusId: col.id })}
                               >
                                 <td
@@ -3193,7 +3163,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                     (isRelatedOnly || indent ? 1 : 2) +
                                     Number(SUBTASKS_ENABLED)
                                   }
-                                  className="p-2 pl-3 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 text-xs font-medium"
+                                  className="p-2 pl-3 text-fg-subtle hover:text-fg-secondary text-xs font-medium"
                                 >
                                   <span className="flex items-center gap-2">
                                     <Plus size={14} /> Add Task
@@ -3212,7 +3182,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                           if (!prop) return null;
                           return (
                             <div
-                              className="absolute right-12 top-10 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl z-50 py-1 w-44"
+                              className="absolute right-12 top-10 bg-surface border border-line rounded-lg shadow-xl z-50 py-1 w-44"
                               onClick={(e) => e.stopPropagation()}
                             >
                               <button
@@ -3220,14 +3190,12 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                   handleStartRename(prop.id, prop.name);
                                   setActivePropertyMenu(null);
                                 }}
-                                className="w-full text-left px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 text-xs"
+                                className="w-full text-left px-3 py-1.5 hover:bg-surface-strong flex items-center gap-2 text-xs"
                               >
                                 <Edit2 size={12} /> Rename
                               </button>
                               <Divider className="my-1" />
-                              <p className="px-3 py-1 text-[0.625rem] font-semibold text-zinc-400 uppercase">
-                                Change Type
-                              </p>
+                              <p className="px-3 py-1 text-micro font-semibold text-fg-subtle uppercase">Change Type</p>
                               {[
                                 { type: 'text' as const, icon: Type, label: 'Text' },
                                 { type: 'select' as const, icon: ListIcon, label: 'Select' },
@@ -3243,7 +3211,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                     }
                                     setActivePropertyMenu(null);
                                   }}
-                                  className={`w-full text-left px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 text-xs ${prop.type === type ? 'text-black dark:text-white font-medium' : ''}`}
+                                  className={`w-full text-left px-3 py-1.5 hover:bg-surface-strong flex items-center gap-2 text-xs ${prop.type === type ? 'text-fg font-medium' : ''}`}
                                 >
                                   <Icon size={12} /> {label} {prop.type === type && '(current)'}
                                 </button>
@@ -3251,7 +3219,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                               <Divider className="my-1" />
                               <button
                                 onClick={() => handleDeleteProperty(prop.id)}
-                                className="w-full text-left px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 text-xs text-red-500"
+                                className="w-full text-left px-3 py-1.5 hover:bg-surface-strong flex items-center gap-2 text-xs text-red-500"
                               >
                                 <Trash2 size={12} /> Delete
                               </button>
@@ -3260,12 +3228,12 @@ const Workspace: React.FC<WorkspaceProps> = ({
                         })()}
                       {!isRelatedOnly && isAddPropertyOpen === col.id && (
                         <div
-                          className="absolute right-0 top-10 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl z-50 p-3 w-56 text-left"
+                          className="absolute right-0 top-10 bg-surface border border-line rounded-lg shadow-xl z-50 p-3 w-56 text-left"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <h4 className="text-xs font-semibold text-zinc-900 dark:text-white mb-2">New Property</h4>
+                          <h4 className="text-xs font-semibold text-fg mb-2">New Property</h4>
                           <input
-                            className="w-full p-2 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs outline-none focus:ring-1 focus:ring-zinc-400 mb-2"
+                            className="w-full p-2 bg-surface-muted border border-line-control rounded-lg text-xs outline-none focus:ring-1 focus:ring-focus mb-2"
                             placeholder="Property Name"
                             value={newPropName}
                             onChange={(e) => setNewPropName(e.target.value)}
@@ -3274,31 +3242,31 @@ const Workspace: React.FC<WorkspaceProps> = ({
                           <div className="space-y-1 mb-3">
                             <button
                               onClick={() => setNewPropType('text')}
-                              className={`w-full text-left px-2 py-1.5 rounded text-xs flex items-center gap-2 ${newPropType === 'text' ? 'bg-zinc-100 dark:bg-zinc-800 font-medium' : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/50'}`}
+                              className={`w-full text-left px-2 py-1.5 rounded text-xs flex items-center gap-2 ${newPropType === 'text' ? 'bg-surface-strong font-medium' : 'hover:bg-surface-hover'}`}
                             >
                               <Type size={12} /> Text
                             </button>
                             <button
                               onClick={() => setNewPropType('select')}
-                              className={`w-full text-left px-2 py-1.5 rounded text-xs flex items-center gap-2 ${newPropType === 'select' ? 'bg-zinc-100 dark:bg-zinc-800 font-medium' : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/50'}`}
+                              className={`w-full text-left px-2 py-1.5 rounded text-xs flex items-center gap-2 ${newPropType === 'select' ? 'bg-surface-strong font-medium' : 'hover:bg-surface-hover'}`}
                             >
                               <ListIcon size={12} /> Select
                             </button>
                             <button
                               onClick={() => setNewPropType('tags')}
-                              className={`w-full text-left px-2 py-1.5 rounded text-xs flex items-center gap-2 ${newPropType === 'tags' ? 'bg-zinc-100 dark:bg-zinc-800 font-medium' : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/50'}`}
+                              className={`w-full text-left px-2 py-1.5 rounded text-xs flex items-center gap-2 ${newPropType === 'tags' ? 'bg-surface-strong font-medium' : 'hover:bg-surface-hover'}`}
                             >
                               <TagsIcon size={12} /> Tags
                             </button>
                             <button
                               onClick={() => setNewPropType('date')}
-                              className={`w-full text-left px-2 py-1.5 rounded text-xs flex items-center gap-2 ${newPropType === 'date' ? 'bg-zinc-100 dark:bg-zinc-800 font-medium' : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/50'}`}
+                              className={`w-full text-left px-2 py-1.5 rounded text-xs flex items-center gap-2 ${newPropType === 'date' ? 'bg-surface-strong font-medium' : 'hover:bg-surface-hover'}`}
                             >
                               <CalendarIcon size={12} /> Date
                             </button>
                             <button
                               onClick={() => setNewPropType('person')}
-                              className={`w-full text-left px-2 py-1.5 rounded text-xs flex items-center gap-2 ${newPropType === 'person' ? 'bg-zinc-100 dark:bg-zinc-800 font-medium' : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/50'}`}
+                              className={`w-full text-left px-2 py-1.5 rounded text-xs flex items-center gap-2 ${newPropType === 'person' ? 'bg-surface-strong font-medium' : 'hover:bg-surface-hover'}`}
                             >
                               <Users size={12} /> Person
                             </button>
@@ -3310,14 +3278,14 @@ const Workspace: React.FC<WorkspaceProps> = ({
                       )}
                       {!isRelatedOnly && isReorderColumnsOpen === col.id && (
                         <div
-                          className="absolute right-0 top-10 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl z-50 p-3 w-56 text-left max-h-[400px] overflow-y-auto custom-scrollbar"
+                          className="absolute right-0 top-10 bg-surface border border-line rounded-lg shadow-xl z-50 p-3 w-56 text-left max-h-[400px] overflow-y-auto custom-scrollbar"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <div className="flex items-center justify-between mb-2">
-                            <h4 className="text-xs font-semibold text-zinc-900 dark:text-white">Reorder Columns</h4>
+                            <h4 className="text-xs font-semibold text-fg">Reorder Columns</h4>
                             <button
                               onClick={() => setIsReorderColumnsOpen(null)}
-                              className="p-0.5 text-zinc-400 hover:text-zinc-900 dark:hover:text-white rounded transition-colors"
+                              className="p-0.5 text-fg-subtle hover:text-fg rounded transition-colors"
                             >
                               <X size={14} />
                             </button>
@@ -3326,9 +3294,9 @@ const Workspace: React.FC<WorkspaceProps> = ({
                             {orderedTableColumns.map((tc, idx) => (
                               <div
                                 key={tc.key}
-                                className="flex items-center justify-between px-2 py-1.5 rounded bg-zinc-50 dark:bg-zinc-800/50 text-xs"
+                                className="flex items-center justify-between px-2 py-1.5 rounded bg-surface-hover text-xs"
                               >
-                                <span className="text-zinc-700 dark:text-zinc-300 truncate">{tc.label}</span>
+                                <span className="text-fg-secondary truncate">{tc.label}</span>
                                 <div className="flex items-center gap-0.5 flex-shrink-0">
                                   <button
                                     onClick={() => {
@@ -3338,7 +3306,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                       reorderColumns(keys);
                                     }}
                                     disabled={idx === 0}
-                                    className="p-0.5 text-zinc-400 hover:text-zinc-900 dark:hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+                                    className="p-0.5 text-fg-subtle hover:text-fg disabled:opacity-30 disabled:cursor-not-allowed"
                                   >
                                     <ChevronUp size={14} />
                                   </button>
@@ -3350,7 +3318,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                       reorderColumns(keys);
                                     }}
                                     disabled={idx === orderedTableColumns.length - 1}
-                                    className="p-0.5 text-zinc-400 hover:text-zinc-900 dark:hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+                                    className="p-0.5 text-fg-subtle hover:text-fg disabled:opacity-30 disabled:cursor-not-allowed"
                                   >
                                     <ChevronDown size={14} />
                                   </button>
@@ -3362,21 +3330,19 @@ const Workspace: React.FC<WorkspaceProps> = ({
                       )}
                       {isColumnVisibilityOpen === col.id && canManageColumnVisibility && (
                         <div
-                          className="absolute right-0 top-10 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl z-50 p-3 w-60 text-left max-h-[400px] overflow-y-auto custom-scrollbar"
+                          className="absolute right-0 top-10 bg-surface border border-line rounded-lg shadow-xl z-50 p-3 w-60 text-left max-h-[400px] overflow-y-auto custom-scrollbar"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <div className="flex items-center justify-between mb-2">
-                            <h4 className="text-xs font-semibold text-zinc-900 dark:text-white">Show/Hide Columns</h4>
+                            <h4 className="text-xs font-semibold text-fg">Show/Hide Columns</h4>
                             <button
                               onClick={() => setIsColumnVisibilityOpen(null)}
-                              className="p-0.5 text-zinc-400 hover:text-zinc-900 dark:hover:text-white rounded transition-colors"
+                              className="p-0.5 text-fg-subtle hover:text-fg rounded transition-colors"
                             >
                               <X size={14} />
                             </button>
                           </div>
-                          <p className="text-[0.625rem] text-zinc-400 dark:text-zinc-500 mb-2">
-                            Applies to the whole team.
-                          </p>
+                          <p className="text-micro text-fg-subtle mb-2">Applies to the whole team.</p>
                           <div className="space-y-1">
                             {orderedTableColumns
                               .filter((tc) => tc.key !== 'title')
@@ -3385,11 +3351,11 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                 return (
                                   <label
                                     key={tc.key}
-                                    className="flex items-center justify-between gap-2 px-2 py-1.5 rounded bg-zinc-50 dark:bg-zinc-800/50 text-xs cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                                    className="flex items-center justify-between gap-2 px-2 py-1.5 rounded bg-surface-hover text-xs cursor-pointer hover:bg-surface-strong"
                                   >
-                                    <span className="flex items-center gap-2 truncate text-zinc-700 dark:text-zinc-300">
+                                    <span className="flex items-center gap-2 truncate text-fg-secondary">
                                       {isHidden ? (
-                                        <EyeOff size={12} className="text-zinc-400 flex-shrink-0" />
+                                        <EyeOff size={12} className="text-fg-subtle flex-shrink-0" />
                                       ) : (
                                         <Eye size={12} className="text-emerald-500 flex-shrink-0" />
                                       )}
@@ -3402,7 +3368,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                                         if (isHidden) onShowColumn?.(tc.key);
                                         else onHideColumn?.(tc.key);
                                       }}
-                                      className="rounded border-zinc-300 dark:border-zinc-600 text-blue-600 focus:ring-blue-500 cursor-pointer flex-shrink-0"
+                                      className="rounded border-line-strong text-blue-600 focus:ring-focus cursor-pointer flex-shrink-0"
                                     />
                                   </label>
                                 );
@@ -3419,7 +3385,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
             {!isRelatedOnly && !searchQuery && teamFilter !== 'my-work' && (
               <button
                 onClick={handleAddColumn}
-                className="flex items-center gap-2 text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white text-sm font-medium transition-colors py-2"
+                className="flex items-center gap-2 text-fg-muted hover:text-fg text-sm font-medium transition-colors py-2"
               >
                 <Plus size={16} />
                 Add Status
@@ -3434,7 +3400,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
             className="fixed left-1/2 -translate-x-1/2 z-50 animate-fade-in"
             style={{ bottom: 'calc(1.5rem + env(safe-area-inset-bottom))' }}
           >
-            <div className="flex items-center gap-3 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 rounded-full px-5 py-2.5 shadow-2xl text-sm font-medium">
+            <div className="flex items-center gap-3 bg-surface-inverse text-fg-inverse rounded-full px-5 py-2.5 shadow-2xl text-sm font-medium">
               <span className="flex items-center gap-1.5">
                 <Check size={14} />
                 {selectedCount} selected
@@ -3450,7 +3416,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                   <ChevronUp size={12} />
                 </button>
                 {bulkStatusMenuOpen && (
-                  <div className="absolute bottom-full left-0 mb-2 max-h-[60vh] overflow-y-auto bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-lg shadow-xl py-1 min-w-[180px] text-zinc-900 dark:text-zinc-100">
+                  <div className="absolute bottom-full left-0 mb-2 max-h-[60vh] overflow-y-auto bg-surface border border-line-control rounded-lg shadow-xl py-1 min-w-[180px] text-fg">
                     {sortedColumns.map((col) => {
                       const cat = col.category;
                       const isDone = cat === 'completed';
@@ -3462,12 +3428,12 @@ const Workspace: React.FC<WorkspaceProps> = ({
                           onClick={() => handleBulkMove(col.id, col.label)}
                           className={`w-full text-left px-3 py-2 text-xs transition-colors flex items-center gap-2 font-medium ${
                             isDone
-                              ? 'text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20'
+                              ? 'text-success hover:bg-success-soft'
                               : isArchive
-                                ? 'text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/20'
+                                ? 'text-warning hover:bg-warning-soft'
                                 : isBacklog
-                                  ? 'text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20'
-                                  : 'hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                                  ? 'text-info hover:bg-info-soft'
+                                  : 'hover:bg-surface-strong'
                           }`}
                         >
                           <span
@@ -3513,23 +3479,17 @@ const Workspace: React.FC<WorkspaceProps> = ({
         )}
 
         {viewMode === 'calendar' && (
-          <div className="h-full flex flex-col bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg overflow-hidden relative">
+          <div className="h-full flex flex-col bg-surface border border-line rounded-lg overflow-hidden relative">
             {/* Calendar Controls */}
-            <div className="flex items-center justify-between p-3 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 flex-shrink-0">
+            <div className="flex items-center justify-between p-3 bg-surface border-b border-line flex-shrink-0">
               <div className="flex items-center gap-2">
-                <button
-                  onClick={() => changeMonth(-1)}
-                  className="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded text-zinc-600"
-                >
+                <button onClick={() => changeMonth(-1)} className="p-1 hover:bg-surface-strong rounded text-zinc-600">
                   <ChevronLeft size={16} />
                 </button>
-                <h3 className="text-sm font-semibold text-zinc-900 dark:text-white w-32 text-center">
+                <h3 className="text-sm font-semibold text-fg w-32 text-center">
                   {monthNames[calendarDate.getMonth()]} {calendarDate.getFullYear()}
                 </h3>
-                <button
-                  onClick={() => changeMonth(1)}
-                  className="p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded text-zinc-600"
-                >
+                <button onClick={() => changeMonth(1)} className="p-1 hover:bg-surface-strong rounded text-zinc-600">
                   <ChevronRight size={16} />
                 </button>
               </div>
@@ -3537,11 +3497,11 @@ const Workspace: React.FC<WorkspaceProps> = ({
             </div>
 
             {/* Reserves the same scrollbar gutter as the grid below so the weekday columns line up with the day cells. */}
-            <div className="hidden md:grid grid-cols-7 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex-shrink-0 overflow-hidden [scrollbar-gutter:stable] custom-scrollbar">
+            <div className="hidden md:grid grid-cols-7 border-b border-line bg-surface-muted flex-shrink-0 overflow-hidden [scrollbar-gutter:stable] custom-scrollbar">
               {WEEKDAYS_MON_SHORT.map((d) => (
                 <div
                   key={d}
-                  className="p-2 text-center text-[0.625rem] font-semibold text-zinc-400 uppercase tracking-wider border-r border-zinc-200 dark:border-zinc-800 last:border-r-0"
+                  className="p-2 text-center text-micro font-semibold text-fg-subtle uppercase tracking-wider border-r border-line last:border-r-0"
                 >
                   {d}
                 </div>
@@ -3549,7 +3509,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
             </div>
 
             {/* Mobile agenda — list of days with tasks */}
-            <div className="md:hidden flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white dark:bg-black custom-scrollbar divide-y divide-zinc-100 dark:divide-zinc-800">
+            <div className="md:hidden flex-1 min-h-0 overflow-y-auto overscroll-contain bg-canvas custom-scrollbar divide-y divide-line-subtle">
               {(() => {
                 const daysWithTasks = calendarDays
                   .filter((d) => d.type === 'current')
@@ -3559,14 +3519,14 @@ const Workspace: React.FC<WorkspaceProps> = ({
                   }))
                   .filter((d) => d.tasks.length > 0);
                 if (daysWithTasks.length === 0) {
-                  return <div className="p-6 text-center text-sm text-zinc-400">No scheduled tasks this month.</div>;
+                  return <div className="p-6 text-center text-sm text-fg-subtle">No scheduled tasks this month.</div>;
                 }
                 return daysWithTasks.map(({ dateObj, tasks }) => {
                   const isToday = dateObj.date.toDateString() === new Date().toDateString();
                   return (
                     <div key={dateObj.date.toISOString()} className="px-4 py-3">
                       <div
-                        className={`text-xs font-semibold uppercase tracking-wider mb-2 ${isToday ? 'text-blue-600 dark:text-blue-400' : 'text-zinc-500 dark:text-zinc-400'}`}
+                        className={`text-xs font-semibold uppercase tracking-wider mb-2 ${isToday ? 'text-info' : 'text-fg-muted'}`}
                       >
                         {dateObj.date.toLocaleDateString('en-GB', {
                           weekday: 'short',
@@ -3580,15 +3540,13 @@ const Workspace: React.FC<WorkspaceProps> = ({
                           <div
                             key={getTaskRenderKey(t)}
                             onClick={() => openTask(t)}
-                            className={`cursor-pointer rounded-lg border border-zinc-200 dark:border-zinc-700 border-l-[3px] bg-white dark:bg-zinc-900 px-3 py-2 flex items-center gap-2 ${getStatusAccent(getStatusName(teamStatuses, getTaskContextTeamId(t), getTaskStatusInTeam(t)))}`}
+                            className={`cursor-pointer rounded-lg border border-line-control border-l-[3px] bg-surface px-3 py-2 flex items-center gap-2 ${getStatusAccent(getStatusName(teamStatuses, getTaskContextTeamId(t), getTaskStatusInTeam(t)))}`}
                           >
                             <span
                               className={`w-2 h-2 rounded-full flex-shrink-0 ${PRIORITY_DOT[t.priority] || 'bg-zinc-400'}`}
                               title={t.priority}
                             />
-                            <span className="text-sm font-medium text-zinc-800 dark:text-zinc-200 truncate">
-                              {t.title}
-                            </span>
+                            <span className="text-sm font-medium text-fg-secondary truncate">{t.title}</span>
                           </div>
                         ))}
                       </div>
@@ -3599,8 +3557,8 @@ const Workspace: React.FC<WorkspaceProps> = ({
             </div>
 
             {/* Full Height Grid with Scroll Fix */}
-            <div className="hidden md:block flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white dark:bg-black custom-scrollbar [scrollbar-gutter:stable]">
-              <div className="grid grid-cols-7 auto-rows-fr border-b border-zinc-200 dark:border-zinc-800 h-full min-h-[500px]">
+            <div className="hidden md:block flex-1 min-h-0 overflow-y-auto overscroll-contain bg-canvas custom-scrollbar [scrollbar-gutter:stable]">
+              <div className="grid grid-cols-7 auto-rows-fr border-b border-line h-full min-h-[500px]">
                 {calendarDays.map((dateObj, i) => {
                   const isCurrentMonth = dateObj.type === 'current';
                   const isToday = isCurrentMonth && dateObj.date.toDateString() === new Date().toDateString();
@@ -3613,16 +3571,14 @@ const Workspace: React.FC<WorkspaceProps> = ({
                     return (
                       <div
                         key={i}
-                        className="flex flex-col min-h-[100px] bg-zinc-100 dark:bg-zinc-900/60 border-b border-r border-zinc-200 dark:border-zinc-800 last:border-r-0"
+                        className="flex flex-col min-h-[100px] bg-zinc-100 dark:bg-zinc-900/60 border-b border-r border-line last:border-r-0"
                       >
-                        <div className="p-1 text-[0.625rem] font-medium text-right text-zinc-400 dark:text-zinc-500">
-                          {dateObj.day}
-                        </div>
+                        <div className="p-1 text-micro font-medium text-right text-fg-subtle">{dateObj.day}</div>
                         {overflowTasks.length > 0 && (
                           <div className="flex-1 p-1 space-y-1 overflow-y-auto max-h-[130px] custom-scrollbar">
                             {overflowTasks.map((t) => (
                               <div key={getTaskRenderKey(t)} onClick={() => openTask(t)} className="cursor-pointer">
-                                <div className="text-[0.625rem] px-1.5 py-1 rounded border border-zinc-100 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 text-zinc-400 dark:text-zinc-500 truncate leading-tight">
+                                <div className="text-micro px-1.5 py-1 rounded border border-line-subtle bg-surface-hover text-fg-subtle truncate leading-tight">
                                   {t.title}
                                 </div>
                               </div>
@@ -3638,13 +3594,13 @@ const Workspace: React.FC<WorkspaceProps> = ({
                   return (
                     <div
                       key={i}
-                      className={`flex flex-col min-h-[100px] relative transition-colors border-b border-r border-zinc-200 dark:border-zinc-800 group/cell last:border-r-0 ${isToday ? 'bg-blue-50/50 dark:bg-blue-900/20' : 'bg-white dark:bg-black hover:bg-zinc-50 dark:hover:bg-zinc-900/20'}`}
+                      className={`flex flex-col min-h-[100px] relative transition-colors border-b border-r border-line group/cell last:border-r-0 ${isToday ? 'bg-blue-50/50 dark:bg-blue-900/20' : 'bg-canvas hover:bg-zinc-50 dark:hover:bg-zinc-900/20'}`}
                       onClick={() => !isRelatedOnly && teamFilter !== 'my-work' && onAddTask({ dueDate: dateStr })}
                       onDragOver={isRelatedOnly ? undefined : handleDragOver}
                       onDrop={isRelatedOnly ? undefined : (e) => handleDropDate(e, dateStr)}
                     >
                       <div
-                        className={`p-1 text-[0.625rem] font-medium text-right ${isToday ? 'text-blue-600 dark:text-blue-400 font-bold' : 'text-zinc-400'} group-hover/cell:text-zinc-900 dark:group-hover/cell:text-zinc-100`}
+                        className={`p-1 text-micro font-medium text-right ${isToday ? 'text-info font-bold' : 'text-fg-subtle'} group-hover/cell:text-zinc-900 dark:group-hover/cell:text-zinc-100`}
                       >
                         {dateObj.day}
                       </div>
@@ -3665,7 +3621,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                             }
                           >
                             <div
-                              className={`text-[0.625rem] px-1.5 py-1 rounded border border-zinc-200 dark:border-zinc-700 border-l-[3px] shadow-sm bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 flex items-center gap-1 ${getStatusAccent(getStatusName(teamStatuses, getTaskContextTeamId(t), getTaskStatusInTeam(t)))}`}
+                              className={`text-micro px-1.5 py-1 rounded border border-line-control border-l-[3px] shadow-sm bg-surface text-fg-secondary flex items-center gap-1 ${getStatusAccent(getStatusName(teamStatuses, getTaskContextTeamId(t), getTaskStatusInTeam(t)))}`}
                             >
                               <span
                                 className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${PRIORITY_DOT[t.priority] || 'bg-zinc-400'}`}
@@ -3679,7 +3635,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
                       {/* Add Button on Hover */}
                       {!isRelatedOnly && teamFilter !== 'my-work' && (
                         <div className="absolute top-1 left-1 opacity-100 md:opacity-0 md:group-hover/cell:opacity-100 transition-opacity">
-                          <button className="p-0.5 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded text-zinc-400 hover:text-black dark:hover:text-white">
+                          <button className="p-0.5 hover:bg-surface-stronger rounded text-fg-subtle hover:text-fg">
                             <Plus size={12} />
                           </button>
                         </div>
@@ -3717,7 +3673,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
           </>
         }
       >
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm text-fg-muted">
           {selectedTaskIds.size === 1
             ? 'This task will be moved to the bin and can be restored within 30 days.'
             : `${selectedTaskIds.size} tasks will be moved to the bin and can be restored within 30 days.`}
@@ -3729,7 +3685,7 @@ const Workspace: React.FC<WorkspaceProps> = ({
         <button
           onClick={() => onAddTask()}
           aria-label="New task"
-          className="md:hidden fixed right-4 bottom-4 z-40 w-14 h-14 rounded-full bg-black dark:bg-white text-white dark:text-black shadow-xl hover:opacity-90 flex items-center justify-center active:scale-95 transition-transform"
+          className="md:hidden fixed right-4 bottom-4 z-40 w-14 h-14 rounded-full bg-surface-inverse text-fg-inverse shadow-xl hover:opacity-90 flex items-center justify-center active:scale-95 transition-transform"
           style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom))' }}
         >
           <Plus size={26} strokeWidth={2.5} />

@@ -15,52 +15,51 @@ export const PERSON_FIELD_KEYS: PersonFieldKey[] = ['author', 'editor', 'designe
 export const STATUS_COLORS: Record<string, string> = {
   // Generic / Video
   'Pre-Production': 'bg-orange-50 border-orange-100 text-orange-600 dark:bg-orange-900/20 dark:text-orange-300',
-  Production: 'bg-blue-50 border-blue-100 text-blue-600 dark:bg-blue-900/20 dark:text-blue-300',
+  Production: 'bg-info-soft border-blue-100 text-blue-600 dark:text-blue-300',
   'Post-Production': 'bg-purple-50 border-purple-100 text-purple-600 dark:bg-purple-900/20 dark:text-purple-300',
-  'To Do': 'bg-zinc-100 text-zinc-600 border border-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:border-zinc-700',
-  'In Progress': 'bg-blue-100 text-blue-700 border border-transparent dark:bg-blue-900/40 dark:text-blue-200',
-  Done: 'bg-emerald-100 text-emerald-700 border border-transparent dark:bg-emerald-900/40 dark:text-emerald-200',
+  'To Do': 'bg-surface-strong text-fg-muted border border-line-control',
+  'In Progress': 'bg-info-soft text-blue-700 border border-transparent dark:text-blue-200',
+  Done: 'bg-success-soft text-emerald-700 border border-transparent dark:text-emerald-200',
 
   // Social Media
   'Ready to be Taken': 'bg-sky-50 text-sky-700 border-sky-100 dark:bg-sky-900/20 dark:text-sky-300',
   'In Writing': 'bg-indigo-50 text-indigo-700 border-indigo-100 dark:bg-indigo-900/20 dark:text-indigo-300',
   'In Design': 'bg-pink-50 text-pink-700 border-pink-100 dark:bg-pink-900/20 dark:text-pink-300',
-  'In Approvals': 'bg-amber-50 text-amber-700 border-amber-100 dark:bg-amber-900/20 dark:text-amber-300',
+  'In Approvals': 'bg-warning-soft text-warning-strong border-amber-100',
 
   // Management (Eisenhower)
-  'Urgent Important': 'bg-red-100 text-red-800 border-red-200 dark:bg-red-900/40 dark:text-red-200',
+  'Urgent Important': 'bg-danger-soft text-danger-strong border-red-200',
   'Urgent Not Important': 'bg-orange-100 text-orange-800 border-orange-200 dark:bg-orange-900/40 dark:text-orange-200',
-  'Important Not Urgent': 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/40 dark:text-blue-200',
-  'Not Urgent Not Important': 'bg-zinc-100 text-zinc-600 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-400',
+  'Important Not Urgent': 'bg-info-soft text-info-strong border-blue-200',
+  'Not Urgent Not Important': 'bg-surface-strong text-fg-muted border-zinc-200',
 
   // Editorial Specific
   Dropped: 'bg-zinc-200 text-zinc-600 line-through dark:bg-zinc-800 dark:text-zinc-500',
-  Archive: 'bg-zinc-100 text-zinc-500 border border-zinc-200 dark:bg-zinc-900 dark:text-zinc-500 dark:border-zinc-700',
-  Stuck: 'bg-red-50 text-red-700 border-red-100 dark:bg-red-900/20 dark:text-red-300 dark:border-red-900/30',
+  Archive: 'bg-zinc-100 text-zinc-500 border border-line-control dark:bg-zinc-900 dark:text-zinc-500',
+  Stuck: 'bg-danger-soft text-danger-strong border-red-100 dark:border-red-900/30',
   Pitch:
     'bg-pink-50 border border-pink-100 text-pink-600 dark:bg-pink-900/20 dark:border-pink-900/30 dark:text-pink-300',
   Approved: 'bg-teal-50 text-teal-700 border-teal-100 dark:bg-teal-900/20 dark:text-teal-300 dark:border-teal-900/30',
   'Working on Next Week':
     'bg-indigo-50 text-indigo-700 border-indigo-100 dark:bg-indigo-900/20 dark:text-indigo-300 dark:border-indigo-900/30',
-  'Working on This Week':
-    'bg-blue-50 text-blue-700 border-blue-100 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-900/30',
+  'Working on This Week': 'bg-info-soft text-info-strong border-blue-100 dark:border-blue-900/30',
   'Working on Today':
     'bg-orange-100 text-orange-800 border-orange-200 dark:bg-orange-900/40 dark:text-orange-200 dark:border-orange-800',
   'Ready for Editing':
     'bg-purple-50 text-purple-700 border-purple-100 dark:bg-purple-900/20 dark:text-purple-300 dark:border-purple-900/30',
-  'Published This Week': 'bg-black text-white border border-black dark:bg-white dark:text-black',
+  'Published This Week': 'bg-surface-inverse text-fg-inverse border border-black',
   'Need to Update (SEO)':
     'bg-yellow-50 text-yellow-700 border-yellow-100 dark:bg-yellow-900/20 dark:text-yellow-300 dark:border-yellow-900/30',
 
   // Legacy mappings for safety
-  Published: 'bg-black text-white border border-black dark:bg-white dark:text-black',
+  Published: 'bg-surface-inverse text-fg-inverse border border-black',
 };
 
 // Fallback palette for statuses not in STATUS_COLORS (custom/dynamic statuses)
 const FALLBACK_PALETTE = [
   'bg-sky-50 border-sky-200 text-sky-700 dark:bg-sky-900/20 dark:border-sky-800 dark:text-sky-300',
   'bg-violet-50 border-violet-200 text-violet-700 dark:bg-violet-900/20 dark:border-violet-800 dark:text-violet-300',
-  'bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-900/20 dark:border-amber-800 dark:text-amber-300',
+  'bg-warning-soft border-amber-200 text-warning-strong dark:border-amber-800',
   'bg-teal-50 border-teal-200 text-teal-700 dark:bg-teal-900/20 dark:border-teal-800 dark:text-teal-300',
   'bg-rose-50 border-rose-200 text-rose-700 dark:bg-rose-900/20 dark:border-rose-800 dark:text-rose-300',
   'bg-lime-50 border-lime-200 text-lime-700 dark:bg-lime-900/20 dark:border-lime-800 dark:text-lime-300',
@@ -184,9 +183,9 @@ export function getStatusHexColor(status: string): string {
 }
 
 export const PRIORITY_COLORS: Record<string, string> = {
-  low: 'text-zinc-500 dark:text-zinc-400',
+  low: 'text-fg-muted',
   medium: 'text-yellow-600 dark:text-yellow-400',
-  high: 'text-red-600 dark:text-red-400 font-medium',
+  high: 'text-danger font-medium',
 };
 
 export const PRIORITY_DOT: Record<string, string> = {
@@ -236,11 +235,11 @@ export function getDeadlineUrgency(dueDate: string | undefined | null): {
   text: string;
 } {
   const diffDays = getDateDiffFromToday(dueDate);
-  if (diffDays === null) return { dot: '', text: 'text-zinc-400' };
+  if (diffDays === null) return { dot: '', text: 'text-fg-subtle' };
 
-  if (diffDays < 0) return { dot: 'bg-red-500', text: 'text-red-600 dark:text-red-400' };
-  if (diffDays === 0) return { dot: 'bg-red-500', text: 'text-red-600 dark:text-red-400' };
-  if (diffDays <= 7) return { dot: 'bg-amber-500', text: 'text-amber-600 dark:text-amber-400' };
-  if (diffDays <= 14) return { dot: 'bg-emerald-500', text: 'text-emerald-600 dark:text-emerald-400' };
-  return { dot: '', text: 'text-zinc-400' };
+  if (diffDays < 0) return { dot: 'bg-red-500', text: 'text-danger' };
+  if (diffDays === 0) return { dot: 'bg-red-500', text: 'text-danger' };
+  if (diffDays <= 7) return { dot: 'bg-amber-500', text: 'text-warning' };
+  if (diffDays <= 14) return { dot: 'bg-emerald-500', text: 'text-success' };
+  return { dot: '', text: 'text-fg-subtle' };
 }

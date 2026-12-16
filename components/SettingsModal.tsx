@@ -18,9 +18,10 @@ import {
   Cake,
 } from './icons';
 import { toast } from 'sonner';
-import { Modal } from './Modal';
+import { Modal } from './ui/Modal';
+import { Tabs } from './ui/Tabs';
 import { AppearanceSettings } from './AppearanceSettings';
-import { Avatar } from './Avatar';
+import { Avatar } from './ui/Avatar';
 import { AbsenceStatsCard } from './AbsenceStatsCard';
 import { CustomSelect } from './CustomSelect';
 import { BirthdayInput } from './BirthdayInput';
@@ -186,7 +187,7 @@ const LogsHistoryTab: React.FC<{ logs: LogEntry[]; members: Member[] }> = ({ log
 
       {/* Search */}
       <div className="relative flex-shrink-0">
-        <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-400" />
+        <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle" />
         <input
           type="text"
           name="log-search"
@@ -195,7 +196,7 @@ const LogsHistoryTab: React.FC<{ logs: LogEntry[]; members: Member[] }> = ({ log
           value={localSearch}
           onChange={handleSearchChange}
           {...noAutofillProps}
-          className="w-full h-9 sm:h-8 pl-8 pr-3 text-sm rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="w-full h-9 sm:h-8 pl-8 pr-3 text-sm rounded-md border border-line-control bg-surface text-fg placeholder-fg-subtle focus:outline-none focus:ring-1 focus:ring-focus"
         />
       </div>
 
@@ -228,30 +229,27 @@ const LogsHistoryTab: React.FC<{ logs: LogEntry[]; members: Member[] }> = ({ log
       </div>
 
       {/* Result count */}
-      <div className="text-[0.6875rem] text-zinc-400 flex-shrink-0">
+      <div className="text-caption text-fg-subtle flex-shrink-0">
         Showing {filteredLogs.length} of {logs.length} logs
       </div>
 
       {/* Log list */}
-      <div className="flex-1 overflow-y-auto custom-scrollbar border border-zinc-200 dark:border-zinc-700 rounded-lg">
+      <div className="flex-1 overflow-y-auto custom-scrollbar border border-line-control rounded-lg">
         {filteredLogs.length === 0 ? (
-          <div className="flex items-center justify-center h-32 text-sm text-zinc-400">No matching logs</div>
+          <div className="flex items-center justify-center h-32 text-sm text-fg-subtle">No matching logs</div>
         ) : (
           filteredLogs.map((log) => {
             const user = members.find((m) => m.id === log.userId);
             return (
-              <div
-                key={log.id}
-                className="p-3 border-b border-zinc-100 dark:border-zinc-800 last:border-0 hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
-              >
+              <div key={log.id} className="p-3 border-b border-line-subtle last:border-0 hover:bg-surface-hover">
                 <div className="flex items-center gap-2 mb-1">
                   <Badge color={getActionColor(log.action)}>{log.action}</Badge>
-                  <span className="text-[0.625rem] text-zinc-400">{new Date(log.timestamp).toLocaleString()}</span>
+                  <span className="text-micro text-fg-subtle">{new Date(log.timestamp).toLocaleString()}</span>
                 </div>
-                <p className="text-sm text-zinc-800 dark:text-zinc-200">{log.details}</p>
+                <p className="text-sm text-fg-secondary">{log.details}</p>
                 <div className="flex items-center gap-1.5 mt-2">
                   <Avatar src={user?.avatar} alt={user?.name} size="xs" />
-                  <span className="text-xs text-zinc-500">{user?.name || 'Unknown User'}</span>
+                  <span className="text-xs text-fg-muted">{user?.name || 'Unknown User'}</span>
                 </div>
               </div>
             );
@@ -431,7 +429,7 @@ export const SettingsModal: React.FC = () => {
         const myAbsenceStats = calculateAbsenceStats(currentUser.id, absences);
         return (
           <div className="space-y-6">
-            <div className="flex items-start gap-4 md:gap-5 border-b border-zinc-100 dark:border-zinc-800 pb-6">
+            <div className="flex items-start gap-4 md:gap-5 border-b border-line-subtle pb-6">
               <div className="relative group flex-shrink-0">
                 <Avatar src={currentUser.avatar} alt={currentUser.name} size="lg" className="!w-20 !h-20" />
                 {/* Desktop: full-overlay hover affordance */}
@@ -451,7 +449,7 @@ export const SettingsModal: React.FC = () => {
                 <button
                   onClick={handleChangeAvatar}
                   disabled={uploading}
-                  className="md:hidden absolute -bottom-0.5 -right-0.5 w-8 h-8 flex items-center justify-center bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-full border-2 border-white dark:border-zinc-900 shadow-sm"
+                  className="md:hidden absolute -bottom-0.5 -right-0.5 w-8 h-8 flex items-center justify-center bg-surface-inverse text-fg-inverse rounded-full border-2 border-white dark:border-zinc-900 shadow-sm"
                   aria-label="Change avatar"
                 >
                   {uploading ? <Loader2 size={14} className="animate-spin" /> : <Pencil size={14} />}
@@ -484,7 +482,7 @@ export const SettingsModal: React.FC = () => {
                         autoFocus
                         value={nameDraft}
                         onChange={(e) => setNameDraft(e.target.value)}
-                        className="text-lg font-semibold bg-zinc-100 dark:bg-zinc-800 rounded px-2 py-0.5 outline-none focus:ring-2 focus:ring-blue-500 w-48"
+                        className="text-lg font-semibold bg-surface-strong rounded px-2 py-0.5 outline-none focus:ring-2 focus:ring-focus w-48"
                       />
                       <button type="submit" className="text-emerald-500 hover:text-emerald-600">
                         <Check size={16} />
@@ -492,7 +490,7 @@ export const SettingsModal: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setEditingName(false)}
-                        className="text-zinc-400 hover:text-zinc-600"
+                        className="text-fg-subtle hover:text-zinc-600"
                       >
                         <X size={16} />
                       </button>
@@ -508,11 +506,11 @@ export const SettingsModal: React.FC = () => {
                       {currentUser.name}
                       <Pencil
                         size={14}
-                        className="text-zinc-400 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                        className="text-fg-subtle opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
                       />
                     </h3>
                   )}
-                  <span className="text-xs text-zinc-400 dark:text-zinc-500 font-medium capitalize">
+                  <span className="text-xs text-fg-subtle font-medium capitalize">
                     {currentUser.role === 'admin' ? 'Admin' : currentUser.role === 'editor' ? 'Editor' : 'User'}
                   </span>
                 </div>
@@ -534,7 +532,7 @@ export const SettingsModal: React.FC = () => {
                       autoFocus
                       value={jobTitleDraft}
                       onChange={(e) => setJobTitleDraft(e.target.value)}
-                      className="text-sm bg-zinc-100 dark:bg-zinc-800 rounded px-2 py-0.5 outline-none focus:ring-2 focus:ring-blue-500 w-48 text-zinc-600 dark:text-zinc-400"
+                      className="text-sm bg-surface-strong rounded px-2 py-0.5 outline-none focus:ring-2 focus:ring-focus w-48 text-fg-muted"
                     />
                     <button type="submit" className="text-emerald-500 hover:text-emerald-600">
                       <Check size={16} />
@@ -542,14 +540,14 @@ export const SettingsModal: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setEditingJobTitle(false)}
-                      className="text-zinc-400 hover:text-zinc-600"
+                      className="text-fg-subtle hover:text-zinc-600"
                     >
                       <X size={16} />
                     </button>
                   </form>
                 ) : (
                   <p
-                    className="text-zinc-500 text-sm group flex items-center gap-1.5 cursor-pointer mt-1"
+                    className="text-fg-muted text-sm group flex items-center gap-1.5 cursor-pointer mt-1"
                     onClick={() => {
                       setJobTitleDraft(currentUser.jobTitle || '');
                       setEditingJobTitle(true);
@@ -558,7 +556,7 @@ export const SettingsModal: React.FC = () => {
                     {currentUser.jobTitle || 'Add job title...'}
                     <Pencil
                       size={12}
-                      className="text-zinc-400 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+                      className="text-fg-subtle opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
                     />
                   </p>
                 )}
@@ -588,7 +586,7 @@ export const SettingsModal: React.FC = () => {
                         type="button"
                         aria-label="Cancel"
                         onClick={() => setEditingBirthday(false)}
-                        className="text-zinc-400 hover:text-zinc-600"
+                        className="text-fg-subtle hover:text-zinc-600"
                       >
                         <X size={16} />
                       </button>
@@ -601,7 +599,7 @@ export const SettingsModal: React.FC = () => {
                             setEditingBirthday(false);
                             toast.success('Birthday removed');
                           }}
-                          className="text-xs font-medium text-red-600 hover:underline dark:text-red-400"
+                          className="text-xs font-medium text-danger hover:underline"
                         >
                           Remove
                         </button>
@@ -609,7 +607,7 @@ export const SettingsModal: React.FC = () => {
                     </div>
                   ) : (
                     <p
-                      className="group mt-1 flex cursor-pointer items-center gap-1.5 text-sm text-zinc-500"
+                      className="group mt-1 flex cursor-pointer items-center gap-1.5 text-sm text-fg-muted"
                       onClick={() => {
                         setBirthdayDraft(currentUser.birthday || null);
                         setEditingBirthday(true);
@@ -619,14 +617,14 @@ export const SettingsModal: React.FC = () => {
                       {formatBirthday(currentUser.birthday) || 'Add birthday...'}
                       <Pencil
                         size={12}
-                        className="text-zinc-400 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100"
+                        className="text-fg-subtle opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100"
                       />
                     </p>
                   ))}
               </div>
             </div>
             {!isRelatedOnly && (
-              <p className="text-xs text-zinc-400 dark:text-zinc-500">
+              <p className="text-xs text-fg-subtle">
                 Your birthday is outlined on the team schedule. Sharing the year is optional — leave it out and only the
                 day and month are stored.
               </p>
@@ -658,14 +656,14 @@ export const SettingsModal: React.FC = () => {
 
         return (
           <div className="space-y-4">
-            <div className="p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg space-y-3">
+            <div className="p-4 border border-line-control rounded-lg space-y-3">
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-2">
                   <Send size={16} className="text-[#0088cc]" />
                   <span className="text-sm font-medium">Telegram</span>
                 </div>
                 {isLinked && (
-                  <span className="flex items-center gap-1 text-xs font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-900/30 dark:text-emerald-400 px-2 py-1 rounded-full">
+                  <span className="flex items-center gap-1 text-xs font-semibold text-success bg-success-soft px-2 py-1 rounded-full">
                     <CheckCircle2 size={12} /> Connected
                   </span>
                 )}
@@ -673,7 +671,7 @@ export const SettingsModal: React.FC = () => {
 
               {isLinked ? (
                 <div className="flex items-center justify-between pt-1">
-                  <p className="text-xs text-zinc-500">Notifications are being sent to your Telegram.</p>
+                  <p className="text-xs text-fg-muted">Notifications are being sent to your Telegram.</p>
                   <button
                     onClick={unlinkTelegram}
                     disabled={telegramLoading}
@@ -693,13 +691,13 @@ export const SettingsModal: React.FC = () => {
                   >
                     <Send size={14} /> Connect in Telegram
                   </a>
-                  <p className="text-xs text-zinc-500 text-center">
+                  <p className="text-xs text-fg-muted text-center">
                     Click the button above, then press <b>Start</b> in Telegram to link.
                   </p>
                 </div>
               ) : (
                 <div className="pt-1">
-                  <p className="text-xs text-zinc-500 mb-3">
+                  <p className="text-xs text-fg-muted mb-3">
                     Link your Telegram account to receive notifications as messages.
                   </p>
                   <button
@@ -716,32 +714,29 @@ export const SettingsModal: React.FC = () => {
 
             <div className="space-y-2">
               <Label variant="section">Your Notifications</Label>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs text-fg-muted">
                 {isRelatedOnly
                   ? 'Choose which channels deliver each category.'
                   : 'Choose which channels deliver each category. Schedule edits (admin shift/absence changes) are always in-app only.'}
               </p>
-              <div className="border border-zinc-200 dark:border-zinc-700 rounded-lg overflow-hidden">
+              <div className="border border-line-control rounded-lg overflow-hidden">
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="bg-zinc-50 dark:bg-zinc-800/50 text-left">
-                      <th className="px-3 py-2 font-medium text-zinc-500 dark:text-zinc-400">Category</th>
+                    <tr className="bg-surface-hover text-left">
+                      <th className="px-3 py-2 font-medium text-fg-muted">Category</th>
                       {channels.map((c) => (
-                        <th
-                          key={c.channel}
-                          className="px-3 py-2 font-medium text-zinc-500 dark:text-zinc-400 text-center w-24"
-                        >
+                        <th key={c.channel} className="px-3 py-2 font-medium text-fg-muted text-center w-24">
                           {c.label}
                         </th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
+                  <tbody className="divide-y divide-line-subtle">
                     {categoryRows.map(({ category, label, description }) => (
                       <tr key={category}>
                         <td className="px-3 py-2">
                           <div className="font-medium">{label}</div>
-                          <div className="text-zinc-500 dark:text-zinc-400">{description}</div>
+                          <div className="text-fg-muted">{description}</div>
                         </td>
                         {channels.map((c) => (
                           <td key={c.channel} className="px-3 py-2 text-center">
@@ -752,7 +747,7 @@ export const SettingsModal: React.FC = () => {
                               onChange={(e) =>
                                 setNotificationPreference(currentUser.id, category, c.channel, e.target.checked)
                               }
-                              className="rounded border-zinc-300 dark:border-zinc-600 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                              className="rounded border-line-strong text-blue-600 focus:ring-focus cursor-pointer"
                             />
                           </td>
                         ))}
@@ -762,8 +757,8 @@ export const SettingsModal: React.FC = () => {
                 </table>
               </div>
               {!isLinked && (
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  <Mail size={12} className="inline -mt-0.5 mr-1 text-zinc-400" />
+                <p className="text-xs text-fg-muted">
+                  <Mail size={12} className="inline -mt-0.5 mr-1 text-fg-subtle" />
                   Link Telegram above to actually receive Telegram notifications.
                 </p>
               )}
@@ -782,7 +777,7 @@ export const SettingsModal: React.FC = () => {
         return (
           <div>
             <div className="relative mb-3">
-              <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-400" />
+              <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle" />
               <input
                 type="text"
                 name="member-search"
@@ -792,25 +787,25 @@ export const SettingsModal: React.FC = () => {
                 value={memberSearch}
                 onChange={(e) => setMemberSearch(e.target.value)}
                 {...noAutofillProps}
-                className="w-full h-9 sm:h-8 pl-8 pr-8 text-sm rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="w-full h-9 sm:h-8 pl-8 pr-8 text-sm rounded-md border border-line-control bg-surface text-fg placeholder-fg-subtle focus:outline-none focus:ring-1 focus:ring-focus"
               />
               {memberSearch && (
                 <button
                   type="button"
                   aria-label="Clear search"
                   onClick={() => setMemberSearch('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-fg-subtle hover:text-fg-secondary"
                 >
                   <X size={12} />
                 </button>
               )}
             </div>
             {memberQuery && visibleMembers.length === 0 && (
-              <p className="py-6 text-center text-sm text-zinc-400">No people match "{memberSearch.trim()}".</p>
+              <p className="py-6 text-center text-sm text-fg-subtle">No people match "{memberSearch.trim()}".</p>
             )}
-            <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+            <div className="divide-y divide-line-subtle">
               <div
-                className={`hidden text-[0.625rem] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 ${MEMBER_ROW} ${isAdmin(currentUser.role) ? MEMBER_COLUMNS_ADMIN : MEMBER_COLUMNS_BASIC}`}
+                className={`hidden text-micro font-semibold uppercase tracking-wider text-fg-muted ${MEMBER_ROW} ${isAdmin(currentUser.role) ? MEMBER_COLUMNS_ADMIN : MEMBER_COLUMNS_BASIC}`}
               >
                 <div className={MEMBER_CELL}>Member</div>
                 {isAdmin(currentUser.role) && (
@@ -845,7 +840,7 @@ export const SettingsModal: React.FC = () => {
                 const canSetBirthday = canManage && m.accessScope !== 'related_only';
                 const birthdayLabel = formatBirthday(m.birthday);
                 return (
-                  <div key={m.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors">
+                  <div key={m.id} className="hover:bg-surface-hover transition-colors">
                     <div
                       className={`flex flex-col gap-2 px-3 py-2.5 lg:p-0 ${MEMBER_ROW} ${canManage ? MEMBER_COLUMNS_ADMIN : MEMBER_COLUMNS_BASIC}`}
                     >
@@ -854,9 +849,9 @@ export const SettingsModal: React.FC = () => {
                         <div className="min-w-0">
                           <p className="text-sm font-medium truncate">
                             {m.name}
-                            {isMe && <span className="text-zinc-400 font-normal ml-1">(you)</span>}
+                            {isMe && <span className="text-fg-subtle font-normal ml-1">(you)</span>}
                           </p>
-                          {m.jobTitle && <p className="text-xs text-zinc-500 truncate">{m.jobTitle}</p>}
+                          {m.jobTitle && <p className="text-xs text-fg-muted truncate">{m.jobTitle}</p>}
                           {/* Birthdays sit with the name rather than with the
                             access controls: everyone reads them, only admins
                             edit them, and the control strip is already full. */}
@@ -867,14 +862,14 @@ export const SettingsModal: React.FC = () => {
                                 setEditingBirthdayMemberId(editingBirthdayMemberId === m.id ? null : m.id);
                                 setMemberBirthdayDraft(m.birthday || null);
                               }}
-                              className="mt-0.5 flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200"
+                              className="mt-0.5 flex items-center gap-1 text-xs text-fg-muted hover:text-zinc-900 dark:hover:text-zinc-200"
                             >
                               <Cake size={11} className="flex-shrink-0 text-fuchsia-500 dark:text-fuchsia-400" />
                               {birthdayLabel || 'Add birthday'}
                             </button>
                           ) : (
                             birthdayLabel && (
-                              <p className="mt-0.5 flex items-center gap-1 text-xs text-zinc-500">
+                              <p className="mt-0.5 flex items-center gap-1 text-xs text-fg-muted">
                                 <Cake size={11} className="flex-shrink-0 text-fuchsia-500 dark:text-fuchsia-400" />
                                 {birthdayLabel}
                               </p>
@@ -930,9 +925,7 @@ export const SettingsModal: React.FC = () => {
                               <>
                                 <div className={`hidden ${MEMBER_CELL}`} />
                                 <div className={`flex ${MEMBER_CELL}`}>
-                                  <span className="text-xs text-zinc-400 dark:text-zinc-500 font-medium">
-                                    {roleLabel}
-                                  </span>
+                                  <span className="text-xs text-fg-subtle font-medium">{roleLabel}</span>
                                 </div>
                                 <div className={`hidden ${MEMBER_CELL}`} />
                                 <div className={`hidden ${MEMBER_CELL}`} />
@@ -972,7 +965,7 @@ export const SettingsModal: React.FC = () => {
                                     renderValue={(v) => (
                                       <span className="flex items-center gap-1 text-xs">
                                         {v === 'related_only' ? 'External' : 'Internal'}
-                                        <ChevronDown size={12} className="text-zinc-400" />
+                                        <ChevronDown size={12} className="text-fg-subtle" />
                                       </span>
                                     )}
                                     dropdownMinWidth={170}
@@ -981,7 +974,7 @@ export const SettingsModal: React.FC = () => {
                                 </div>
                                 <div className={`flex ${MEMBER_CELL}`}>
                                   {m.accessScope === 'related_only' ? (
-                                    <span className="text-xs text-zinc-400 dark:text-zinc-500 font-medium">User</span>
+                                    <span className="text-xs text-fg-subtle font-medium">User</span>
                                   ) : (
                                     <CustomSelect
                                       compact
@@ -996,7 +989,7 @@ export const SettingsModal: React.FC = () => {
                                       renderValue={(v) => (
                                         <span className="flex items-center gap-1 text-xs">
                                           {v === 'admin' ? 'Admin' : v === 'editor' ? 'Editor' : 'User'}
-                                          <ChevronDown size={12} className="text-zinc-400" />
+                                          <ChevronDown size={12} className="text-fg-subtle" />
                                         </span>
                                       )}
                                       dropdownMinWidth={110}
@@ -1019,7 +1012,7 @@ export const SettingsModal: React.FC = () => {
                                         toast.error('Could not issue a link code');
                                       }
                                     }}
-                                    className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 py-1.5 text-xs font-medium text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                                    className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-md border border-line-control px-2.5 py-1.5 text-xs font-medium text-fg-secondary transition-colors hover:bg-surface-hover"
                                   >
                                     <Send size={13} />
                                     {issuedCodes[m.id] ? issuedCodes[m.id] : 'Link code'}
@@ -1029,7 +1022,7 @@ export const SettingsModal: React.FC = () => {
                                       href={`https://t.me/${TELEGRAM_BOT_USERNAME}?start=${issuedCodes[m.id]}`}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
+                                      className="text-xs font-medium text-info hover:underline"
                                     >
                                       Send link
                                     </a>
@@ -1046,7 +1039,7 @@ export const SettingsModal: React.FC = () => {
                                         removeMember(m.id, currentUser.id);
                                       }
                                     }}
-                                    className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 py-1.5 text-xs font-medium text-red-600 transition-colors hover:border-red-200 hover:bg-red-50 dark:border-zinc-700 dark:text-red-400 dark:hover:border-red-900/60 dark:hover:bg-red-900/20"
+                                    className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-md border border-line-control px-2.5 py-1.5 text-xs font-medium text-danger transition-colors hover:border-red-200 hover:bg-danger-soft dark:hover:border-red-900/60"
                                   >
                                     <UserMinus size={13} />
                                     Remove
@@ -1057,13 +1050,13 @@ export const SettingsModal: React.FC = () => {
                           </>
                         ) : (
                           <div className={`flex ${MEMBER_CELL}`}>
-                            <span className="text-xs text-zinc-400 dark:text-zinc-500 font-medium">{roleLabel}</span>
+                            <span className="text-xs text-fg-subtle font-medium">{roleLabel}</span>
                           </div>
                         )}
                       </div>
                     </div>
                     {editingBirthdayMemberId === m.id && (
-                      <div className="mx-3 mb-2.5 flex flex-wrap items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 p-2 dark:border-zinc-700 dark:bg-zinc-800/50">
+                      <div className="mx-3 mb-2.5 flex flex-wrap items-center gap-2 rounded-lg border border-line-control bg-surface-hover p-2">
                         <BirthdayInput key={m.id} value={memberBirthdayDraft} onChange={setMemberBirthdayDraft} />
                         <button
                           type="button"
@@ -1075,7 +1068,7 @@ export const SettingsModal: React.FC = () => {
                             setEditingBirthdayMemberId(null);
                             toast.success(`Birthday saved for ${m.name}`);
                           }}
-                          className="inline-flex items-center gap-1.5 rounded-md bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-zinc-700 disabled:opacity-40 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+                          className="inline-flex items-center gap-1.5 rounded-md bg-surface-inverse px-2.5 py-1.5 text-xs font-medium text-fg-inverse transition-colors hover:bg-zinc-700 disabled:opacity-40 dark:hover:bg-zinc-200"
                         >
                           <Check size={13} />
                           Save
@@ -1083,7 +1076,7 @@ export const SettingsModal: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setEditingBirthdayMemberId(null)}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 px-2.5 py-1.5 text-xs font-medium text-zinc-600 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-line-control px-2.5 py-1.5 text-xs font-medium text-fg-secondary transition-colors hover:bg-surface-strong"
                         >
                           Cancel
                         </button>
@@ -1096,7 +1089,7 @@ export const SettingsModal: React.FC = () => {
                               setEditingBirthdayMemberId(null);
                               toast.success(`Birthday removed for ${m.name}`);
                             }}
-                            className="text-xs font-medium text-red-600 hover:underline dark:text-red-400"
+                            className="text-xs font-medium text-danger hover:underline"
                           >
                             Remove
                           </button>
@@ -1110,7 +1103,7 @@ export const SettingsModal: React.FC = () => {
             {isAdmin(currentUser.role) && (
               <button
                 onClick={() => setIsInviteModalOpen(true)}
-                className="w-full py-2 border border-dashed border-zinc-300 dark:border-zinc-700 rounded-lg text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors mt-3"
+                className="w-full py-2 border border-dashed border-line-strong rounded-lg text-sm text-fg-muted hover:text-fg hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors mt-3"
               >
                 + Invite Member
               </button>
@@ -1148,13 +1141,13 @@ export const SettingsModal: React.FC = () => {
                     <Label variant="section" className="!mb-0">
                       Content Types
                     </Label>
-                    <span className="text-xs text-zinc-400">{currentTypes.length}</span>
+                    <span className="text-xs text-fg-subtle">{currentTypes.length}</span>
                   </div>
-                  <div className="border border-zinc-200 dark:border-zinc-700 rounded-lg divide-y divide-zinc-100 dark:divide-zinc-800">
+                  <div className="border border-line-control rounded-lg divide-y divide-line-subtle">
                     {currentTypes.map((t) => (
                       <div
                         key={t}
-                        className="flex items-center justify-between px-3 py-2 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors group"
+                        className="flex items-center justify-between px-3 py-2 hover:bg-surface-hover transition-colors group"
                       >
                         {editingTypeId === t ? (
                           <form
@@ -1177,7 +1170,7 @@ export const SettingsModal: React.FC = () => {
                               autoFocus
                               value={typeDraft}
                               onChange={(e) => setTypeDraft(e.target.value)}
-                              className="flex-1 text-sm bg-zinc-100 dark:bg-zinc-800 rounded px-2 py-1 outline-none focus:ring-2 focus:ring-blue-500"
+                              className="flex-1 text-sm bg-surface-strong rounded px-2 py-1 outline-none focus:ring-2 focus:ring-focus"
                             />
                             <button type="submit" className="text-emerald-500 hover:text-emerald-600">
                               <Check size={14} />
@@ -1185,7 +1178,7 @@ export const SettingsModal: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => setEditingTypeId(null)}
-                              className="text-zinc-400 hover:text-zinc-600"
+                              className="text-fg-subtle hover:text-zinc-600"
                             >
                               <X size={14} />
                             </button>
@@ -1193,7 +1186,7 @@ export const SettingsModal: React.FC = () => {
                         ) : (
                           <>
                             <span
-                              className="text-sm cursor-pointer hover:text-zinc-900 dark:hover:text-white transition-colors"
+                              className="text-sm cursor-pointer hover:text-fg transition-colors"
                               onClick={() => {
                                 setEditingTypeId(t);
                                 setTypeDraft(t);
@@ -1207,7 +1200,7 @@ export const SettingsModal: React.FC = () => {
                                   setEditingTypeId(t);
                                   setTypeDraft(t);
                                 }}
-                                className="p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
+                                className="p-1 text-fg-subtle hover:text-fg-secondary"
                               >
                                 <Pencil size={12} />
                               </button>
@@ -1218,7 +1211,7 @@ export const SettingsModal: React.FC = () => {
                                     toast.success('Content type deleted');
                                   }
                                 }}
-                                className="p-1 text-zinc-400 hover:text-red-500"
+                                className="p-1 text-fg-subtle hover:text-red-500"
                               >
                                 <Trash2 size={12} />
                               </button>
@@ -1228,7 +1221,7 @@ export const SettingsModal: React.FC = () => {
                       </div>
                     ))}
                     {currentTypes.length === 0 && (
-                      <div className="px-3 py-4 text-sm text-zinc-400 text-center">No content types yet</div>
+                      <div className="px-3 py-4 text-sm text-fg-subtle text-center">No content types yet</div>
                     )}
                   </div>
                   <form
@@ -1250,12 +1243,12 @@ export const SettingsModal: React.FC = () => {
                       value={newTypeName}
                       onChange={(e) => setNewTypeName(e.target.value)}
                       placeholder="New content type..."
-                      className="flex-1 text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500"
+                      className="flex-1 text-sm bg-surface-raised border border-line-control rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-focus"
                     />
                     <button
                       type="submit"
                       disabled={!newTypeName.trim()}
-                      className="px-3 py-2 bg-black dark:bg-white text-white dark:text-black text-sm font-medium rounded-lg hover:opacity-90 transition-opacity disabled:opacity-40 flex items-center gap-1.5"
+                      className="px-3 py-2 bg-surface-inverse text-fg-inverse text-sm font-medium rounded-lg hover:opacity-90 transition-opacity disabled:opacity-40 flex items-center gap-1.5"
                     >
                       <Plus size={14} /> Add
                     </button>
@@ -1265,17 +1258,17 @@ export const SettingsModal: React.FC = () => {
                 {/* Placements section */}
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <Globe size={16} className="text-zinc-400" />
+                    <Globe size={16} className="text-fg-subtle" />
                     <Label variant="section" className="!mb-0">
                       Placements
                     </Label>
-                    <span className="text-xs text-zinc-400">{currentPlacements.length}</span>
+                    <span className="text-xs text-fg-subtle">{currentPlacements.length}</span>
                   </div>
-                  <div className="border border-zinc-200 dark:border-zinc-700 rounded-lg divide-y divide-zinc-100 dark:divide-zinc-800">
+                  <div className="border border-line-control rounded-lg divide-y divide-line-subtle">
                     {currentPlacements.map((p) => (
                       <div
                         key={p}
-                        className="flex items-center justify-between px-3 py-2 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors group"
+                        className="flex items-center justify-between px-3 py-2 hover:bg-surface-hover transition-colors group"
                       >
                         {editingPlacementId === p ? (
                           <form
@@ -1298,7 +1291,7 @@ export const SettingsModal: React.FC = () => {
                               autoFocus
                               value={placementDraft}
                               onChange={(e) => setPlacementDraft(e.target.value)}
-                              className="flex-1 text-sm bg-zinc-100 dark:bg-zinc-800 rounded px-2 py-1 outline-none focus:ring-2 focus:ring-blue-500"
+                              className="flex-1 text-sm bg-surface-strong rounded px-2 py-1 outline-none focus:ring-2 focus:ring-focus"
                             />
                             <button type="submit" className="text-emerald-500 hover:text-emerald-600">
                               <Check size={14} />
@@ -1306,7 +1299,7 @@ export const SettingsModal: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => setEditingPlacementId(null)}
-                              className="text-zinc-400 hover:text-zinc-600"
+                              className="text-fg-subtle hover:text-zinc-600"
                             >
                               <X size={14} />
                             </button>
@@ -1314,7 +1307,7 @@ export const SettingsModal: React.FC = () => {
                         ) : (
                           <>
                             <span
-                              className="text-sm cursor-pointer hover:text-zinc-900 dark:hover:text-white transition-colors"
+                              className="text-sm cursor-pointer hover:text-fg transition-colors"
                               onClick={() => {
                                 setEditingPlacementId(p);
                                 setPlacementDraft(p);
@@ -1328,7 +1321,7 @@ export const SettingsModal: React.FC = () => {
                                   setEditingPlacementId(p);
                                   setPlacementDraft(p);
                                 }}
-                                className="p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
+                                className="p-1 text-fg-subtle hover:text-fg-secondary"
                               >
                                 <Pencil size={12} />
                               </button>
@@ -1339,7 +1332,7 @@ export const SettingsModal: React.FC = () => {
                                     toast.success('Placement deleted');
                                   }
                                 }}
-                                className="p-1 text-zinc-400 hover:text-red-500"
+                                className="p-1 text-fg-subtle hover:text-red-500"
                               >
                                 <Trash2 size={12} />
                               </button>
@@ -1349,7 +1342,7 @@ export const SettingsModal: React.FC = () => {
                       </div>
                     ))}
                     {currentPlacements.length === 0 && (
-                      <div className="px-3 py-4 text-sm text-zinc-400 text-center">No placements yet</div>
+                      <div className="px-3 py-4 text-sm text-fg-subtle text-center">No placements yet</div>
                     )}
                   </div>
                   <form
@@ -1373,12 +1366,12 @@ export const SettingsModal: React.FC = () => {
                       value={newPlacementName}
                       onChange={(e) => setNewPlacementName(e.target.value)}
                       placeholder="New placement..."
-                      className="flex-1 text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500"
+                      className="flex-1 text-sm bg-surface-raised border border-line-control rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-focus"
                     />
                     <button
                       type="submit"
                       disabled={!newPlacementName.trim()}
-                      className="px-3 py-2 bg-black dark:bg-white text-white dark:text-black text-sm font-medium rounded-lg hover:opacity-90 transition-opacity disabled:opacity-40 flex items-center gap-1.5"
+                      className="px-3 py-2 bg-surface-inverse text-fg-inverse text-sm font-medium rounded-lg hover:opacity-90 transition-opacity disabled:opacity-40 flex items-center gap-1.5"
                     >
                       <Plus size={14} /> Add
                     </button>
@@ -1403,30 +1396,24 @@ export const SettingsModal: React.FC = () => {
     <Modal isOpen={isSettingsModalOpen} onClose={() => setIsSettingsModalOpen(false)} title="Settings" size="xl">
       <div className="flex flex-col md:flex-row md:gap-6 md:h-[560px]">
         {/* Mobile: horizontal scrollable tab strip */}
-        <div className="md:hidden -mx-4 px-4 mb-4 border-b border-zinc-100 dark:border-zinc-800 overflow-x-auto">
-          <div className="flex gap-1 whitespace-nowrap pb-2">
-            {tabs.map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveSettingsTab(tab)}
-                className={`px-3 py-2 rounded-md text-sm font-medium transition-colors flex-shrink-0 ${displayedActiveTab === tab ? 'bg-zinc-100 dark:bg-zinc-800 text-black dark:text-white' : 'text-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-800/50'}`}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
+        <div className="md:hidden -mx-4 px-4 mb-4 border-b border-line-subtle overflow-x-auto">
+          <Tabs
+            tabs={tabs}
+            value={displayedActiveTab}
+            onChange={setActiveSettingsTab}
+            aria-label="Settings sections"
+            className="pb-2"
+          />
         </div>
         {/* Desktop: vertical sidebar */}
-        <div className="hidden md:block w-48 border-r border-zinc-100 dark:border-zinc-800 pr-4 space-y-1 shrink-0">
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveSettingsTab(tab)}
-              className={`w-full text-left px-3 py-2 rounded-md text-sm font-medium transition-colors ${displayedActiveTab === tab ? 'bg-zinc-100 dark:bg-zinc-800 text-black dark:text-white' : 'text-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-800/50'}`}
-            >
-              {tab}
-            </button>
-          ))}
+        <div className="hidden md:block w-48 border-r border-line-subtle pr-4 shrink-0">
+          <Tabs
+            tabs={tabs}
+            value={displayedActiveTab}
+            onChange={setActiveSettingsTab}
+            orientation="vertical"
+            aria-label="Settings sections"
+          />
         </div>
         <div className="flex-1 md:overflow-y-auto min-w-0">{renderSettingsContent()}</div>
       </div>

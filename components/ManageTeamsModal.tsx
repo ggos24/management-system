@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { toast } from 'sonner';
 import { Eye, EyeOff, Edit2, Archive, Trash2, Lock, Unlock, Rocket, Users as UsersIcon, RotateCcw } from './icons';
-import { Modal } from './Modal';
+import { Modal } from './ui/Modal';
 import { IconComponent, ICONS } from './IconComponent';
 import { Button, Input, Label, Badge, Divider } from './ui';
 import { useUiStore } from '../stores/uiStore';
@@ -18,10 +18,8 @@ const PersonFieldsPanel: React.FC<{ teamId: string }> = ({ teamId }) => {
   const resetPersonFieldConfig = useDataStore((s) => s.resetPersonFieldConfig);
 
   return (
-    <div className="border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/40 px-3 py-3 space-y-2">
-      <p className="text-[0.6875rem] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-        Person fields
-      </p>
+    <div className="border-t border-line bg-zinc-50/60 dark:bg-zinc-900/40 px-3 py-3 space-y-2">
+      <p className="text-caption font-semibold uppercase tracking-wide text-fg-muted">Person fields</p>
       {PERSON_FIELD_KEYS.map((key) => {
         const entry = config[key];
         const currentLabel = entry?.label || '';
@@ -29,7 +27,7 @@ const PersonFieldsPanel: React.FC<{ teamId: string }> = ({ teamId }) => {
         const isOverridden = !!entry && (entry.label !== null || entry.hidden);
         return (
           <div key={key} className="flex items-center gap-2">
-            <span className="text-xs text-zinc-500 dark:text-zinc-400 w-20 capitalize flex-shrink-0">{key}</span>
+            <span className="text-xs text-fg-muted w-20 capitalize flex-shrink-0">{key}</span>
             <Input
               type="text"
               defaultValue={currentLabel}
@@ -50,8 +48,8 @@ const PersonFieldsPanel: React.FC<{ teamId: string }> = ({ teamId }) => {
               onClick={() => setPersonFieldConfig(teamId, key, { hidden: !hidden })}
               className={`p-1.5 rounded transition-colors ${
                 hidden
-                  ? 'text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200'
-                  : 'text-zinc-600 hover:text-black dark:text-zinc-300 dark:hover:text-white'
+                  ? 'text-fg-subtle hover:text-zinc-600 dark:hover:text-zinc-200'
+                  : 'text-fg-secondary hover:text-fg'
               }`}
               title={hidden ? 'Show field' : 'Hide field'}
             >
@@ -61,7 +59,7 @@ const PersonFieldsPanel: React.FC<{ teamId: string }> = ({ teamId }) => {
               type="button"
               onClick={() => resetPersonFieldConfig(teamId, key)}
               disabled={!isOverridden}
-              className="p-1.5 rounded text-zinc-400 hover:text-blue-500 disabled:opacity-30 disabled:cursor-not-allowed"
+              className="p-1.5 rounded text-fg-subtle hover:text-blue-500 disabled:opacity-30 disabled:cursor-not-allowed"
               title="Reset to default"
             >
               <RotateCcw size={14} />
@@ -158,18 +156,18 @@ export const ManageTeamsModal: React.FC = () => {
       size="lg"
     >
       <div className="space-y-6 min-h-[400px] flex flex-col">
-        <div className="bg-zinc-50 dark:bg-zinc-900/50 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800 space-y-4">
+        <div className="bg-surface-hover p-4 rounded-lg border border-line space-y-4">
           <Label variant="section">Create New Team</Label>
           <div className="flex gap-2">
             <div className="relative">
               <button
                 onClick={() => setIsIconPickerOpen(!isIconPickerOpen)}
-                className="h-10 w-10 flex items-center justify-center border border-zinc-300 dark:border-zinc-700 rounded bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300"
+                className="h-10 w-10 flex items-center justify-center border border-line-strong rounded bg-surface-raised text-fg-secondary"
               >
                 <IconComponent name={newTeamIcon} />
               </button>
               {isIconPickerOpen && (
-                <div className="absolute top-12 left-0 w-64 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl z-50 p-2 grid grid-cols-6 gap-2">
+                <div className="absolute top-12 left-0 w-64 bg-surface border border-line rounded-lg shadow-xl z-50 p-2 grid grid-cols-6 gap-2">
                   {ICONS.map((icon) => (
                     <button
                       key={icon}
@@ -177,7 +175,7 @@ export const ManageTeamsModal: React.FC = () => {
                         setNewTeamIcon(icon);
                         setIsIconPickerOpen(false);
                       }}
-                      className={`p-1.5 rounded flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 ${newTeamIcon === icon ? 'bg-zinc-100 dark:bg-zinc-800 text-black dark:text-white' : 'text-zinc-500'}`}
+                      className={`p-1.5 rounded flex items-center justify-center hover:bg-surface-strong ${newTeamIcon === icon ? 'bg-surface-strong text-fg' : 'text-fg-muted'}`}
                     >
                       <IconComponent name={icon} size={16} />
                     </button>
@@ -206,11 +204,11 @@ export const ManageTeamsModal: React.FC = () => {
             {teams.map((team) => (
               <div
                 key={team.id}
-                className={`border border-zinc-200 dark:border-zinc-800 rounded bg-white dark:bg-zinc-900 group ${team.archived ? 'opacity-60 grayscale' : ''}`}
+                className={`border border-line rounded bg-surface group ${team.archived ? 'opacity-60 grayscale' : ''}`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3">
                   <div className="flex items-center gap-3 min-w-0 sm:flex-1">
-                    <div className="w-8 h-8 flex items-center justify-center bg-zinc-100 dark:bg-zinc-800 rounded text-zinc-500">
+                    <div className="w-8 h-8 flex items-center justify-center bg-surface-strong rounded text-fg-muted">
                       <IconComponent name={team.icon} size={16} />
                     </div>
                     {editingTeamId === team.id ? (
@@ -233,19 +231,19 @@ export const ManageTeamsModal: React.FC = () => {
                       <p className="text-sm font-semibold">
                         {team.name}{' '}
                         {team.adminOnly && (
-                          <span className="inline-flex items-center gap-1 ml-2 text-[0.625rem] font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 px-1.5 py-0.5 rounded">
+                          <span className="inline-flex items-center gap-1 ml-2 text-micro font-semibold text-warning bg-warning-soft border border-amber-200 dark:border-amber-800 px-1.5 py-0.5 rounded">
                             <Lock size={10} />
                             Admin Only
                           </span>
                         )}
                         {team.rapidResponse && (
-                          <span className="inline-flex items-center gap-1 ml-2 text-[0.625rem] font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 px-1.5 py-0.5 rounded">
+                          <span className="inline-flex items-center gap-1 ml-2 text-micro font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 px-1.5 py-0.5 rounded">
                             <Rocket size={10} />
                             Rapid Response
                           </span>
                         )}
                         {team.archived && (
-                          <span className="text-[0.625rem] font-normal text-zinc-400 uppercase ml-2">(Archived)</span>
+                          <span className="text-micro font-normal text-fg-subtle uppercase ml-2">(Archived)</span>
                         )}
                       </p>
                     )}
@@ -254,7 +252,7 @@ export const ManageTeamsModal: React.FC = () => {
                     {currentUser && isAdmin(currentUser.role) && (
                       <button
                         onClick={() => toggleTeamAdminOnly(team.id)}
-                        className={`p-1.5 rounded transition-colors ${team.adminOnly ? 'text-amber-600 dark:text-amber-400 hover:text-amber-700 bg-amber-50 dark:bg-amber-900/20' : 'text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300'}`}
+                        className={`p-1.5 rounded transition-colors ${team.adminOnly ? 'text-warning hover:text-amber-700 bg-warning-soft' : 'text-fg-subtle hover:text-fg-secondary'}`}
                         title={team.adminOnly ? 'Make visible to all' : 'Restrict to admins'}
                       >
                         {team.adminOnly ? <Lock size={14} /> : <Unlock size={14} />}
@@ -263,7 +261,7 @@ export const ManageTeamsModal: React.FC = () => {
                     {currentUser && isAdmin(currentUser.role) && (
                       <button
                         onClick={() => toggleTeamRapidResponse(team.id)}
-                        className={`p-1.5 rounded transition-colors ${team.rapidResponse ? 'text-rose-600 dark:text-rose-400 hover:text-rose-700 bg-rose-50 dark:bg-rose-900/20' : 'text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300'}`}
+                        className={`p-1.5 rounded transition-colors ${team.rapidResponse ? 'text-rose-600 dark:text-rose-400 hover:text-rose-700 bg-rose-50 dark:bg-rose-900/20' : 'text-fg-subtle hover:text-fg-secondary'}`}
                         title={team.rapidResponse ? 'Remove Rapid Response' : 'Mark as Rapid Response'}
                       >
                         <Rocket size={14} />
@@ -272,7 +270,7 @@ export const ManageTeamsModal: React.FC = () => {
                     {currentUser && isAdmin(currentUser.role) && (
                       <button
                         onClick={() => toggleTeamVisibility(team.id)}
-                        className="p-1.5 text-zinc-400 hover:text-black dark:hover:text-white"
+                        className="p-1.5 text-fg-subtle hover:text-fg"
                         title={team.hidden ? 'Show' : 'Hide'}
                       >
                         {team.hidden ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -281,7 +279,7 @@ export const ManageTeamsModal: React.FC = () => {
                     {currentUser && isEditorOrAbove(currentUser.role) && (
                       <button
                         onClick={() => toggleFieldsPanel(team.id)}
-                        className={`p-1.5 rounded transition-colors ${expandedFields.has(team.id) ? 'text-black dark:text-white bg-zinc-100 dark:bg-zinc-800' : 'text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300'}`}
+                        className={`p-1.5 rounded transition-colors ${expandedFields.has(team.id) ? 'text-fg bg-surface-strong' : 'text-fg-subtle hover:text-fg-secondary'}`}
                         title="Person fields"
                       >
                         <UsersIcon size={14} />
@@ -290,7 +288,7 @@ export const ManageTeamsModal: React.FC = () => {
                     {currentUser && isEditorOrAbove(currentUser.role) && (
                       <button
                         onClick={() => setEditingTeamId(team.id)}
-                        className="p-1.5 text-zinc-400 hover:text-blue-500"
+                        className="p-1.5 text-fg-subtle hover:text-blue-500"
                         title="Rename"
                       >
                         <Edit2 size={14} />
@@ -299,7 +297,7 @@ export const ManageTeamsModal: React.FC = () => {
                     {currentUser && isAdmin(currentUser.role) && (
                       <button
                         onClick={() => archiveTeam(team.id)}
-                        className={`p-1.5 text-zinc-400 hover:text-yellow-600 ${team.archived ? 'text-yellow-600' : ''}`}
+                        className={`p-1.5 text-fg-subtle hover:text-yellow-600 ${team.archived ? 'text-yellow-600' : ''}`}
                         title={team.archived ? 'Unarchive' : 'Archive'}
                       >
                         <Archive size={14} />
@@ -308,7 +306,7 @@ export const ManageTeamsModal: React.FC = () => {
                     {team.id !== 'management' && currentUser && isAdmin(currentUser.role) && (
                       <button
                         onClick={() => handleDeleteTeam(team.id)}
-                        className="p-1.5 text-zinc-400 hover:text-red-500"
+                        className="p-1.5 text-fg-subtle hover:text-red-500"
                         title="Delete"
                       >
                         <Trash2 size={14} />
@@ -323,11 +321,9 @@ export const ManageTeamsModal: React.FC = () => {
         </div>
 
         {teamToDelete && (
-          <div className="bg-red-50 dark:bg-red-900/20 p-4 rounded-lg border border-red-200 dark:border-red-900 space-y-2 animate-slide-down">
-            <p className="text-sm text-red-700 dark:text-red-300 font-semibold">
-              Are you sure you want to delete this team?
-            </p>
-            <p className="text-xs text-red-600 dark:text-red-400">
+          <div className="bg-danger-soft p-4 rounded-lg border border-red-200 dark:border-red-900 space-y-2 animate-slide-down">
+            <p className="text-sm text-danger-strong font-semibold">Are you sure you want to delete this team?</p>
+            <p className="text-xs text-danger">
               Type <span className="font-mono bg-red-100 dark:bg-red-900/50 px-1 rounded">/iwanttodelete</span> to
               confirm.
             </p>
@@ -345,7 +341,7 @@ export const ManageTeamsModal: React.FC = () => {
               >
                 Confirm
               </Button>
-              <button onClick={() => setTeamToDelete(null)} className="text-zinc-500 text-sm hover:underline px-2">
+              <button onClick={() => setTeamToDelete(null)} className="text-fg-muted text-sm hover:underline px-2">
                 Cancel
               </button>
             </div>

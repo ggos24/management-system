@@ -1,7 +1,7 @@
 import React, { useEffect, useCallback, useRef } from 'react';
-import { X } from './icons';
-import { IconButton } from './ui/Button';
-import { useExitAnimation } from '../hooks/useExitAnimation';
+import { X } from '../icons';
+import { IconButton } from './Button';
+import { useExitAnimation } from '../../hooks/useExitAnimation';
 
 const sizeClasses = {
   sm: 'max-w-md',
@@ -68,7 +68,7 @@ export const Modal: React.FC<ModalProps> = ({
   if (!shouldRender) return null;
   return (
     <div
-      className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-[9999] flex items-start md:items-center justify-center p-2 md:p-4 safe-t ${
+      className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-modal flex items-start md:items-center justify-center p-2 md:p-4 safe-t ${
         state === 'open' ? 'animate-fade-in' : 'animate-fade-out [animation-fill-mode:forwards]'
       }`}
       onClick={onClose}
@@ -78,12 +78,12 @@ export const Modal: React.FC<ModalProps> = ({
         role="dialog"
         aria-modal="true"
         data-state={state}
-        className={`bg-white dark:bg-zinc-900 w-full ${sizeClasses[size]} rounded-lg shadow-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col modal-shell ${allowOverflow ? 'overflow-visible' : ''}`}
+        className={`bg-surface w-full ${sizeClasses[size]} rounded-lg shadow-2xl border border-line flex flex-col modal-shell ${allowOverflow ? 'overflow-visible' : ''}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-between items-center px-4 md:px-6 py-3 md:py-4 flex-shrink-0">
           <div className="min-w-0 flex-1">
-            {title && <h3 className="text-lg font-semibold text-zinc-900 dark:text-white truncate">{title}</h3>}
+            {title && <h3 className="text-lg font-semibold text-fg truncate">{title}</h3>}
           </div>
           <div className="flex justify-end gap-1 md:gap-2 items-center flex-shrink-0">
             {headerActions}
@@ -96,7 +96,7 @@ export const Modal: React.FC<ModalProps> = ({
           {children}
         </div>
         {actions && (
-          <div className="px-4 md:px-6 py-3 md:py-4 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap justify-end gap-2 md:gap-3 rounded-b-lg flex-shrink-0 safe-b">
+          <div className="px-4 md:px-6 py-3 md:py-4 bg-surface-muted border-t border-line-subtle flex flex-wrap justify-end gap-2 md:gap-3 rounded-b-lg flex-shrink-0 safe-b">
             {actions}
           </div>
         )}

@@ -14,12 +14,12 @@ export const Toggle: React.FC<ToggleProps> = ({ checked, onChange, disabled = fa
       aria-checked={checked}
       onClick={onChange}
       disabled={disabled}
-      className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none focus:ring-1 focus:ring-zinc-400 ${
+      className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none focus:ring-1 focus:ring-focus ${
         disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
-      } ${checked ? 'bg-black dark:bg-white' : 'bg-zinc-300 dark:bg-zinc-600'}`}
+      } ${checked ? 'bg-surface-inverse' : 'bg-line-strong'}`}
     >
       <span
-        className={`inline-block h-3.5 w-3.5 rounded-full bg-white dark:bg-black transition-transform ${
+        className={`inline-block h-3.5 w-3.5 rounded-full bg-canvas transition-transform ${
           checked ? 'translate-x-4' : 'translate-x-0.5'
         }`}
       />

@@ -24,23 +24,23 @@ export const DocViewer: React.FC<DocViewerProps> = ({ doc, breadcrumbs, onEdit, 
     <div className="max-w-3xl mx-auto w-full min-w-0">
       {/* Breadcrumbs */}
       {breadcrumbs.length > 0 && (
-        <div className="flex items-center gap-1 text-xs text-zinc-400 mb-4">
+        <div className="flex items-center gap-1 text-xs text-fg-subtle mb-4">
           {breadcrumbs.map((crumb, i) => (
             <React.Fragment key={crumb.id}>
               {i > 0 && <ChevronRight size={12} />}
-              <button onClick={() => onNavigate(crumb.id)} className="hover:text-zinc-600 dark:hover:text-zinc-300">
+              <button onClick={() => onNavigate(crumb.id)} className="hover:text-fg-secondary">
                 {crumb.title}
               </button>
             </React.Fragment>
           ))}
           <ChevronRight size={12} />
-          <span className="text-zinc-600 dark:text-zinc-300">{doc.title}</span>
+          <span className="text-fg-secondary">{doc.title}</span>
         </div>
       )}
 
       {/* Header */}
       <div className="flex items-start justify-between gap-4 mb-6">
-        <h1 className="text-2xl font-bold text-zinc-900 dark:text-white">{doc.title}</h1>
+        <h1 className="text-2xl font-bold text-fg">{doc.title}</h1>
         {isAdmin && (
           <div className="flex items-center gap-1 flex-shrink-0">
             <Button variant="ghost" size="sm" onClick={onEdit}>
@@ -54,14 +54,14 @@ export const DocViewer: React.FC<DocViewerProps> = ({ doc, breadcrumbs, onEdit, 
       </div>
 
       {/* Description */}
-      {doc.description && <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-4">{doc.description}</p>}
+      {doc.description && <p className="text-sm text-fg-muted mb-4">{doc.description}</p>}
 
       {/* Meta */}
-      <div className="text-xs text-zinc-400 mb-6">Last updated {formatDateEU(doc.updatedAt)}</div>
+      <div className="text-xs text-fg-subtle mb-6">Last updated {formatDateEU(doc.updatedAt)}</div>
 
       {/* Content — uses shared .docs-prose from app.css */}
       <div
-        className="docs-prose text-sm leading-relaxed text-zinc-800 dark:text-zinc-200"
+        className="docs-prose text-sm leading-relaxed text-fg-secondary"
         dangerouslySetInnerHTML={{ __html: clean }}
       />
     </div>

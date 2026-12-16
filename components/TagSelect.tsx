@@ -5,8 +5,8 @@ import { useViewportPortalPosition } from '../hooks/useViewportPortalPosition';
 import { useExitAnimation } from '../hooks/useExitAnimation';
 
 const TAG_COLORS = [
-  { name: 'Gray', bg: 'bg-zinc-100 dark:bg-zinc-700', text: 'text-zinc-700 dark:text-zinc-200', hex: '#71717a' },
-  { name: 'Red', bg: 'bg-red-100 dark:bg-red-900/40', text: 'text-red-700 dark:text-red-300', hex: '#ef4444' },
+  { name: 'Gray', bg: 'bg-zinc-100 dark:bg-zinc-700', text: 'text-fg-secondary', hex: '#71717a' },
+  { name: 'Red', bg: 'bg-danger-soft', text: 'text-danger-strong', hex: '#ef4444' },
   {
     name: 'Orange',
     bg: 'bg-orange-100 dark:bg-orange-900/40',
@@ -15,18 +15,18 @@ const TAG_COLORS = [
   },
   {
     name: 'Amber',
-    bg: 'bg-amber-100 dark:bg-amber-900/40',
-    text: 'text-amber-700 dark:text-amber-300',
+    bg: 'bg-warning-soft',
+    text: 'text-warning-strong',
     hex: '#f59e0b',
   },
   {
     name: 'Green',
-    bg: 'bg-emerald-100 dark:bg-emerald-900/40',
-    text: 'text-emerald-700 dark:text-emerald-300',
+    bg: 'bg-success-soft',
+    text: 'text-success-strong',
     hex: '#10b981',
   },
   { name: 'Teal', bg: 'bg-teal-100 dark:bg-teal-900/40', text: 'text-teal-700 dark:text-teal-300', hex: '#14b8a6' },
-  { name: 'Blue', bg: 'bg-blue-100 dark:bg-blue-900/40', text: 'text-blue-700 dark:text-blue-300', hex: '#3b82f6' },
+  { name: 'Blue', bg: 'bg-info-soft', text: 'text-info-strong', hex: '#3b82f6' },
   {
     name: 'Indigo',
     bg: 'bg-indigo-100 dark:bg-indigo-900/40',
@@ -164,17 +164,17 @@ export const TagSelect: React.FC<TagSelectProps> = ({
         onClick={handleTriggerClick}
         className={
           compact
-            ? 'w-full min-h-[1.5rem] px-1.5 py-0.5 rounded text-xs cursor-pointer flex flex-wrap gap-1 items-center transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 relative'
-            : 'w-full min-h-[2rem] pl-2 pr-6 py-1 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs cursor-pointer flex flex-wrap gap-1 items-center transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800 relative'
+            ? 'w-full min-h-[1.5rem] px-1.5 py-0.5 rounded text-xs cursor-pointer flex flex-wrap gap-1 items-center transition-colors hover:bg-surface-strong relative'
+            : 'w-full min-h-[2rem] pl-2 pr-6 py-1 bg-surface-raised border border-line-control rounded-lg text-xs cursor-pointer flex flex-wrap gap-1 items-center transition-colors hover:bg-surface-hover relative'
         }
       >
-        {selected.length === 0 && <span className="text-zinc-400">{placeholder}</span>}
+        {selected.length === 0 && <span className="text-fg-subtle">{placeholder}</span>}
         {visibleTags.map((tag) => {
           const color = getTagColorClasses(tagColors[tag]);
           return (
             <span
               key={tag}
-              className={`${color.bg} ${color.text} px-1.5 py-0.5 rounded text-[0.6875rem] md:text-[0.625rem] flex items-center gap-1 font-medium`}
+              className={`${color.bg} ${color.text} px-1.5 py-0.5 rounded text-caption md:text-micro flex items-center gap-1 font-medium`}
             >
               {tag}
               <button
@@ -190,12 +190,10 @@ export const TagSelect: React.FC<TagSelectProps> = ({
           );
         })}
         {hiddenCount > 0 && (
-          <span className="text-[0.6875rem] md:text-[0.625rem] font-medium text-zinc-500 dark:text-zinc-400 px-1 py-0.5">
-            +{hiddenCount}
-          </span>
+          <span className="text-caption md:text-micro font-medium text-fg-muted px-1 py-0.5">+{hiddenCount}</span>
         )}
         {!compact && (
-          <div className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-400">
+          <div className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-fg-subtle">
             <ChevronDown size={12} />
           </div>
         )}
@@ -215,10 +213,10 @@ export const TagSelect: React.FC<TagSelectProps> = ({
               maxHeight: dropdownPos.maxHeight,
               transform: dropdownPos.flipUp ? 'translateY(-100%)' : undefined,
             }}
-            className="bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-md shadow-lg z-[10000] overflow-y-auto p-0.5"
+            className="bg-surface-raised border border-line-control rounded-md shadow-lg z-popover overflow-y-auto p-0.5"
           >
             {tags.length === 0 && !isAdding && (
-              <p className="text-xs text-zinc-400 px-2 py-2 text-center">No tags yet</p>
+              <p className="text-xs text-fg-subtle px-2 py-2 text-center">No tags yet</p>
             )}
             {tags.map((tag) => {
               const color = getTagColorClasses(tagColors[tag]);
@@ -230,11 +228,11 @@ export const TagSelect: React.FC<TagSelectProps> = ({
                     className={`flex-1 px-1.5 py-1 rounded text-xs cursor-pointer flex items-center gap-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-700 ${isSelected ? 'font-semibold' : ''}`}
                   >
                     <span
-                      className={`${color.bg} ${color.text} px-1.5 py-0.5 rounded text-[0.6875rem] md:text-[0.625rem] font-medium`}
+                      className={`${color.bg} ${color.text} px-1.5 py-0.5 rounded text-caption md:text-micro font-medium`}
                     >
                       {tag}
                     </span>
-                    {isSelected && <Check size={10} className="text-black dark:text-white flex-shrink-0" />}
+                    {isSelected && <Check size={10} className="text-fg flex-shrink-0" />}
                   </div>
                   {onUpdateTagColor && (
                     <button
@@ -245,7 +243,7 @@ export const TagSelect: React.FC<TagSelectProps> = ({
                       className="p-1 rounded opacity-100 md:opacity-0 md:group-hover/tag:opacity-100 hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-opacity flex-shrink-0"
                     >
                       <div
-                        className="w-3 h-3 rounded-full border border-zinc-300 dark:border-zinc-600"
+                        className="w-3 h-3 rounded-full border border-line-strong"
                         style={{ backgroundColor: tagColors[tag] || TAG_COLORS[0].hex }}
                       />
                     </button>
@@ -256,7 +254,7 @@ export const TagSelect: React.FC<TagSelectProps> = ({
                         e.stopPropagation();
                         onDeleteTag(tag);
                       }}
-                      className="p-1 rounded opacity-100 md:opacity-0 md:group-hover/tag:opacity-100 hover:bg-red-50 dark:hover:bg-red-900/30 text-zinc-400 hover:text-red-500 dark:hover:text-red-400 transition-all flex-shrink-0"
+                      className="p-1 rounded opacity-100 md:opacity-0 md:group-hover/tag:opacity-100 hover:bg-danger-soft text-fg-subtle hover:text-danger transition-all flex-shrink-0"
                       title="Delete tag"
                     >
                       <Trash2 size={12} />
@@ -269,18 +267,18 @@ export const TagSelect: React.FC<TagSelectProps> = ({
             {onAddTag && !isAdding && (
               <button
                 onClick={() => setIsAdding(true)}
-                className="w-full px-2 py-1.5 rounded text-xs cursor-pointer flex items-center gap-2 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-500 border-t border-zinc-100 dark:border-zinc-700 mt-1"
+                className="w-full px-2 py-1.5 rounded text-xs cursor-pointer flex items-center gap-2 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-fg-muted border-t border-line-subtle mt-1"
               >
                 <Plus size={12} /> Create tag
               </button>
             )}
 
             {isAdding && (
-              <div className="border-t border-zinc-100 dark:border-zinc-700 mt-1 pt-2 px-1 space-y-2">
+              <div className="border-t border-line-subtle mt-1 pt-2 px-1 space-y-2">
                 <input
                   value={newTagName}
                   onChange={(e) => setNewTagName(e.target.value)}
-                  className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded px-2 py-1.5 text-xs outline-none focus:ring-1 focus:ring-zinc-400"
+                  className="w-full bg-surface-muted border border-line-control rounded px-2 py-1.5 text-xs outline-none focus:ring-1 focus:ring-focus"
                   placeholder="Tag name..."
                   autoFocus
                   onKeyDown={(e) => {
@@ -293,7 +291,7 @@ export const TagSelect: React.FC<TagSelectProps> = ({
                     <button
                       key={c.hex}
                       onClick={() => setNewTagColor(c.hex)}
-                      className={`w-7 h-7 md:w-4 md:h-4 rounded-full border-2 transition-transform hover:scale-110 ${newTagColor === c.hex ? 'border-zinc-900 dark:border-white scale-110' : 'border-transparent'}`}
+                      className={`w-7 h-7 md:w-4 md:h-4 rounded-full border-2 transition-transform hover:scale-110 ${newTagColor === c.hex ? 'border-line-inverse scale-110' : 'border-transparent'}`}
                       style={{ backgroundColor: c.hex }}
                       title={c.name}
                     />
@@ -302,7 +300,7 @@ export const TagSelect: React.FC<TagSelectProps> = ({
                 <div className="flex gap-1">
                   <button
                     onClick={handleAddTag}
-                    className="flex-1 px-2 py-1 bg-black dark:bg-white text-white dark:text-black rounded text-xs font-medium hover:opacity-90"
+                    className="flex-1 px-2 py-1 bg-surface-inverse text-fg-inverse rounded text-xs font-medium hover:opacity-90"
                   >
                     Add
                   </button>
@@ -311,7 +309,7 @@ export const TagSelect: React.FC<TagSelectProps> = ({
                       setIsAdding(false);
                       setNewTagName('');
                     }}
-                    className="px-2 py-1 text-xs text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300"
+                    className="px-2 py-1 text-xs text-fg-muted hover:text-fg-secondary"
                   >
                     Cancel
                   </button>
@@ -329,7 +327,7 @@ export const TagSelect: React.FC<TagSelectProps> = ({
           <div
             ref={colorPickerRef}
             data-state={pickerState}
-            className="fixed bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg shadow-lg p-2"
+            className="fixed bg-surface-raised border border-line-control rounded-lg shadow-lg p-2"
             style={{
               top: colorPickerPos.top,
               left: colorPickerPos.left,
@@ -345,7 +343,7 @@ export const TagSelect: React.FC<TagSelectProps> = ({
                     if (editingTagColor) onUpdateTagColor(editingTagColor, c.hex);
                     setEditingTagColor(null);
                   }}
-                  className={`w-8 h-8 md:w-5 md:h-5 rounded-full border-2 transition-transform hover:scale-110 ${editingTagColor && tagColors[editingTagColor] === c.hex ? 'border-zinc-900 dark:border-white scale-110' : 'border-transparent'}`}
+                  className={`w-8 h-8 md:w-5 md:h-5 rounded-full border-2 transition-transform hover:scale-110 ${editingTagColor && tagColors[editingTagColor] === c.hex ? 'border-line-inverse scale-110' : 'border-transparent'}`}
                   style={{ backgroundColor: c.hex }}
                   title={c.name}
                 />

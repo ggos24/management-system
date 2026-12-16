@@ -16,8 +16,8 @@ import {
   Search,
 } from './icons';
 import { toast } from 'sonner';
-import { Avatar } from './Avatar';
-import { Modal } from './Modal';
+import { Avatar } from './ui/Avatar';
+import { Modal } from './ui/Modal';
 import { CustomSelect } from './CustomSelect';
 import { Badge, Button, Input, FormField, IconButton } from './ui';
 import { useDataStore } from '../stores/dataStore';
@@ -211,10 +211,10 @@ const Equipment: React.FC = () => {
 
   return (
     <div className="h-full flex flex-col">
-      <div className="flex-shrink-0 border-b border-zinc-200 dark:border-zinc-800 px-4 md:px-6 py-3">
+      <div className="flex-shrink-0 border-b border-line px-4 md:px-6 py-3">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <h1 className="text-lg font-semibold flex items-center gap-2">
-            <Package size={18} className="text-zinc-500" />
+            <Package size={18} className="text-fg-muted" />
             Equipment
             {overdueCount > 0 && (
               <Badge color="red" className="ml-1">
@@ -269,7 +269,7 @@ const Equipment: React.FC = () => {
           <div className="relative w-56">
             <Search
               size={14}
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none"
             />
             <Input
               value={search}
@@ -295,9 +295,7 @@ const Equipment: React.FC = () => {
                 key={entry.key}
                 onClick={() => setFilter(entry.key)}
                 className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
-                  filter === entry.key
-                    ? 'bg-zinc-200/70 dark:bg-zinc-800 text-zinc-900 dark:text-white'
-                    : 'text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white'
+                  filter === entry.key ? 'bg-surface-stronger text-fg' : 'text-fg-muted hover:text-fg'
                 }`}
               >
                 {entry.label}
@@ -308,7 +306,7 @@ const Equipment: React.FC = () => {
           {/* Filters are easy to forget you left on; the count says what you are
               actually looking at. */}
           {filtersActive && (
-            <span className="ml-auto text-xs text-zinc-400 whitespace-nowrap">
+            <span className="ml-auto text-xs text-fg-subtle whitespace-nowrap">
               {rows.length} of {allRows.length}
             </span>
           )}
@@ -318,8 +316,8 @@ const Equipment: React.FC = () => {
       <div className="flex-1 overflow-y-auto">
         {rows.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center px-6">
-            <Package size={32} className="text-zinc-300 dark:text-zinc-700 mb-3" />
-            <p className="text-sm text-zinc-500">
+            <Package size={32} className="text-fg-faint mb-3" />
+            <p className="text-sm text-fg-muted">
               {equipmentItems.length === 0 ? 'No equipment registered yet.' : 'Nothing matches these filters.'}
             </p>
             {filtersActive && (
@@ -330,8 +328,8 @@ const Equipment: React.FC = () => {
           </div>
         ) : (
           <table className="w-full text-sm">
-            <thead className="sticky top-0 bg-white dark:bg-black border-b border-zinc-200 dark:border-zinc-800">
-              <tr className="text-left text-xs text-zinc-500">
+            <thead className="sticky top-0 bg-canvas border-b border-line">
+              <tr className="text-left text-xs text-fg-muted">
                 <th className="w-8 px-2 py-2" />
                 <th className="px-3 py-2 font-medium">Code</th>
                 <th className="px-3 py-2 font-medium">Name</th>
@@ -348,10 +346,7 @@ const Equipment: React.FC = () => {
                 const holder = open?.holderId ? memberById.get(open.holderId) : undefined;
                 const badge = EQUIPMENT_STATE_BADGE[state];
                 return (
-                  <tr
-                    key={item.id}
-                    className="border-b border-zinc-100 dark:border-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-900/50"
-                  >
+                  <tr key={item.id} className="border-b border-line-subtle hover:bg-surface-hover">
                     <td className="px-2 py-2">
                       <input
                         type="checkbox"
@@ -370,7 +365,7 @@ const Equipment: React.FC = () => {
                       </button>
                     </td>
                     <td className="px-3 py-2">
-                      <span className="text-zinc-900 dark:text-white">{item.name}</span>
+                      <span className="text-fg">{item.name}</span>
                       {repairFlagged.has(item.id) && (
                         <AlertTriangle size={13} className="inline ml-1.5 text-amber-500" aria-label="Needs repair" />
                       )}
@@ -385,28 +380,24 @@ const Equipment: React.FC = () => {
                           <span className="truncate">{open.holderName}</span>
                         </span>
                       ) : (
-                        <span className="text-zinc-400">—</span>
+                        <span className="text-fg-subtle">—</span>
                       )}
                     </td>
-                    <td className="px-3 py-2 hidden md:table-cell text-zinc-500 text-xs">
+                    <td className="px-3 py-2 hidden md:table-cell text-fg-muted text-xs">
                       {open ? formatWhen(open.checkedOutAt) : '—'}
                     </td>
                     <td className="px-3 py-2 hidden md:table-cell text-xs">
                       {open?.expectedReturnAt ? (
-                        <span
-                          className={
-                            state === 'overdue' ? 'text-red-600 dark:text-red-400 font-medium' : 'text-zinc-500'
-                          }
-                        >
+                        <span className={state === 'overdue' ? 'text-danger font-medium' : 'text-fg-muted'}>
                           {formatWhen(open.expectedReturnAt)}
                         </span>
                       ) : open ? (
-                        <span className="text-zinc-400">Long-term</span>
+                        <span className="text-fg-subtle">Long-term</span>
                       ) : (
                         '—'
                       )}
                     </td>
-                    <td className="px-3 py-2 hidden lg:table-cell text-zinc-500 text-xs truncate max-w-[180px]">
+                    <td className="px-3 py-2 hidden lg:table-cell text-fg-muted text-xs truncate max-w-[180px]">
                       {open?.purpose || '—'}
                     </td>
                     <td className="px-3 py-2">
@@ -581,9 +572,9 @@ const QrBlock: React.FC<{ item: EquipmentItem; onPrint?: () => void }> = ({ item
   }, [item.assetCode]);
 
   return (
-    <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 p-3 flex items-center gap-4">
+    <div className="rounded-lg border border-line p-3 flex items-center gap-4">
       {/* QR modules must stay dark-on-light even in dark mode — scanners expect it. */}
-      <div className="w-24 h-24 shrink-0 rounded bg-white p-1 border border-zinc-100 dark:border-zinc-700">
+      <div className="w-24 h-24 shrink-0 rounded bg-white p-1 border border-line-subtle">
         {preview ? (
           <img src={preview} alt={`QR for ${item.assetCode}`} className="w-full h-full" />
         ) : (
@@ -591,7 +582,7 @@ const QrBlock: React.FC<{ item: EquipmentItem; onPrint?: () => void }> = ({ item
         )}
       </div>
       <div className="min-w-0 flex-1 space-y-2">
-        <p className="text-xs text-zinc-500 truncate font-mono">{stickerUrl}</p>
+        <p className="text-xs text-fg-muted truncate font-mono">{stickerUrl}</p>
         <div className="flex flex-wrap items-center gap-2">
           <Button
             size="sm"
@@ -698,39 +689,36 @@ const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
 
         <QrBlock item={item} onPrint={onPrint} />
 
-        {item.notes && <p className="text-sm text-zinc-600 dark:text-zinc-400">{item.notes}</p>}
+        {item.notes && <p className="text-sm text-fg-muted">{item.notes}</p>}
 
         {open && (
-          <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 p-3 text-sm">
-            <p className="font-medium text-zinc-900 dark:text-white">Currently with {open.holderName}</p>
-            <p className="text-xs text-zinc-500 mt-1">
+          <div className="rounded-lg border border-line p-3 text-sm">
+            <p className="font-medium text-fg">Currently with {open.holderName}</p>
+            <p className="text-xs text-fg-muted mt-1">
               Since {formatWhen(open.checkedOutAt)} ·{' '}
               {open.expectedReturnAt ? `due ${formatWhen(open.expectedReturnAt)}` : 'long-term assignment'}
             </p>
-            {open.purpose && <p className="text-xs text-zinc-500 mt-1">{open.purpose}</p>}
+            {open.purpose && <p className="text-xs text-fg-muted mt-1">{open.purpose}</p>}
           </div>
         )}
 
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2">Custody history</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-fg-muted mb-2">Custody history</h3>
           {history === null ? (
-            <p className="text-sm text-zinc-400">Loading…</p>
+            <p className="text-sm text-fg-subtle">Loading…</p>
           ) : history.length === 0 ? (
-            <p className="text-sm text-zinc-400">This unit has never been checked out.</p>
+            <p className="text-sm text-fg-subtle">This unit has never been checked out.</p>
           ) : (
             <ul className="space-y-2">
               {history.map((entry) => (
-                <li
-                  key={entry.id}
-                  className="text-sm border-l-2 border-zinc-200 dark:border-zinc-800 pl-3 py-0.5 flex flex-wrap gap-x-2"
-                >
-                  <span className="font-medium text-zinc-900 dark:text-white">{entry.holderName}</span>
-                  <span className="text-xs text-zinc-500">
+                <li key={entry.id} className="text-sm border-l-2 border-line pl-3 py-0.5 flex flex-wrap gap-x-2">
+                  <span className="font-medium text-fg">{entry.holderName}</span>
+                  <span className="text-xs text-fg-muted">
                     {formatWhen(entry.checkedOutAt)} → {entry.checkedInAt ? formatWhen(entry.checkedInAt) : 'still out'}
                   </span>
-                  {entry.purpose && <span className="text-xs text-zinc-400 w-full">{entry.purpose}</span>}
+                  {entry.purpose && <span className="text-xs text-fg-subtle w-full">{entry.purpose}</span>}
                   {entry.checkinNote && (
-                    <span className="text-xs text-amber-600 dark:text-amber-400 w-full">
+                    <span className="text-xs text-warning w-full">
                       {entry.needsRepair ? '⚠ ' : ''}
                       {entry.checkinNote}
                     </span>
@@ -747,8 +735,8 @@ const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
 
 const Detail: React.FC<{ label: string; value: string }> = ({ label, value }) => (
   <div>
-    <p className="text-[0.625rem] font-semibold uppercase tracking-wider text-zinc-400">{label}</p>
-    <p className="text-zinc-900 dark:text-white capitalize">{value}</p>
+    <p className="text-micro font-semibold uppercase tracking-wider text-fg-subtle">{label}</p>
+    <p className="text-fg capitalize">{value}</p>
   </div>
 );
 
@@ -812,7 +800,7 @@ const ItemFormModal: React.FC<ItemFormModalProps> = ({ item, onClose, onSave, on
             placeholder="CAM-012"
             onChange={(e) => setDraft({ ...draft, assetCode: e.target.value.toUpperCase() })}
           />
-          <p className="text-xs text-zinc-500 mt-1">
+          <p className="text-xs text-fg-muted mt-1">
             {codeLocked
               ? 'Labels are already printed. Clear the print stamp before changing the code.'
               : 'Two to four letters, a dash, three digits. The prefix is cosmetic — category is the source of truth.'}
@@ -941,7 +929,7 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({
             disabled={longTerm}
             onChange={(e) => setReturnAt(e.target.value)}
           />
-          <label className="flex items-center gap-2 mt-2 text-xs text-zinc-500 cursor-pointer">
+          <label className="flex items-center gap-2 mt-2 text-xs text-fg-muted cursor-pointer">
             <input type="checkbox" checked={longTerm} onChange={(e) => setLongTerm(e.target.checked)} />
             Long-term assignment (never counts as overdue)
           </label>
@@ -994,7 +982,7 @@ const CheckinModal: React.FC<CheckinModalProps> = ({ checkout, item, onClose, on
       }
     >
       <div className="space-y-4">
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-fg-muted">
           Held by {checkout.holderName} since {formatWhen(checkout.checkedOutAt)}.
         </p>
 
@@ -1058,7 +1046,7 @@ const TransferModal: React.FC<TransferModalProps> = ({ checkout, item, members, 
       }
     >
       <div className="space-y-4">
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-fg-muted">
           {checkout.holderName} currently holds this. Handing over closes their record and opens a new one, so the
           custody trail stays intact.
         </p>

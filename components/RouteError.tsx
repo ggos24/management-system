@@ -41,21 +41,21 @@ export const RouteError: React.FC = () => {
       : 'An unexpected error occurred.';
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-black p-4">
+    <div className="min-h-screen flex items-center justify-center bg-surface-muted p-4">
       <div className="text-center max-w-md">
         {willReload ? (
           <>
-            <div className="w-10 h-10 mx-auto mb-4 rounded-full border-2 border-zinc-300 border-t-zinc-900 dark:border-zinc-700 dark:border-t-white animate-spin" />
-            <h1 className="text-xl font-semibold text-zinc-900 dark:text-white mb-2">Updating&hellip;</h1>
-            <p className="text-sm text-zinc-500">Loading the latest version.</p>
+            <div className="w-10 h-10 mx-auto mb-4 rounded-full border-2 border-line-strong border-t-line-inverse animate-spin" />
+            <h1 className="text-xl font-semibold text-fg mb-2">Updating&hellip;</h1>
+            <p className="text-sm text-fg-muted">Loading the latest version.</p>
           </>
         ) : (
           <>
             <div className="w-12 h-12 bg-red-500 rounded-lg mx-auto mb-4 flex items-center justify-center">
               <span className="text-white font-bold text-xl">!</span>
             </div>
-            <h1 className="text-xl font-semibold text-zinc-900 dark:text-white mb-2">Something went wrong</h1>
-            <p className="text-sm text-zinc-500 mb-4">{message}</p>
+            <h1 className="text-xl font-semibold text-fg mb-2">Something went wrong</h1>
+            <p className="text-sm text-fg-muted mb-4">{message}</p>
             <Button onClick={() => window.location.reload()} className="px-4">
               Reload Page
             </Button>

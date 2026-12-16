@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useShallow } from 'zustand/react/shallow';
 import { Package, ArrowLeft, Wrench, ScanLine, X } from './icons';
-import { Avatar } from './Avatar';
+import { Avatar } from './ui/Avatar';
 import { CustomSelect } from './CustomSelect';
 import { toast } from 'sonner';
 import { Badge, Button, Input } from './ui';
@@ -105,10 +105,10 @@ const EquipmentScan: React.FC = () => {
     return (
       <Shell>
         <div className="text-center space-y-4 py-8">
-          <Package size={40} className="mx-auto text-zinc-300 dark:text-zinc-700" />
+          <Package size={40} className="mx-auto text-fg-faint" />
           <div>
-            <p className="font-semibold text-zinc-900 dark:text-white">No unit with code {code}</p>
-            <p className="text-sm text-zinc-500 mt-1">Check the sticker, or the unit may not be registered yet.</p>
+            <p className="font-semibold text-fg">No unit with code {code}</p>
+            <p className="text-sm text-fg-muted mt-1">Check the sticker, or the unit may not be registered yet.</p>
           </div>
           <Button onClick={() => navigate('/equipment/scan')}>Enter a different code</Button>
         </div>
@@ -125,26 +125,24 @@ const EquipmentScan: React.FC = () => {
     <Shell>
       <div className="space-y-5">
         <div className="text-center">
-          <p className="font-mono text-xs text-zinc-500">{item.assetCode}</p>
-          <h1 className="text-xl font-semibold text-zinc-900 dark:text-white mt-0.5">{item.name}</h1>
+          <p className="font-mono text-xs text-fg-muted">{item.assetCode}</p>
+          <h1 className="text-xl font-semibold text-fg mt-0.5">{item.name}</h1>
           <div className="mt-2">
             <Badge color={badge.color}>{badge.label}</Badge>
           </div>
         </div>
 
         {open && (
-          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-3 text-sm">
+          <div className="rounded-xl border border-line p-3 text-sm">
             <div className="flex items-center gap-2">
               <Avatar src={holder?.avatar} alt={open.holderName} size="sm" />
-              <span className="font-medium text-zinc-900 dark:text-white">
-                {heldByMe ? 'You have this' : open.holderName}
-              </span>
+              <span className="font-medium text-fg">{heldByMe ? 'You have this' : open.holderName}</span>
             </div>
-            <p className="text-xs text-zinc-500 mt-2">
+            <p className="text-xs text-fg-muted mt-2">
               Since {formatWhen(open.checkedOutAt)}
               {open.expectedReturnAt ? ` · due ${formatWhen(open.expectedReturnAt)}` : ' · long-term assignment'}
             </p>
-            {open.purpose && <p className="text-xs text-zinc-500 mt-1">{open.purpose}</p>}
+            {open.purpose && <p className="text-xs text-fg-muted mt-1">{open.purpose}</p>}
           </div>
         )}
 
@@ -161,7 +159,7 @@ const EquipmentScan: React.FC = () => {
         )}
 
         {(state === 'maintenance' || state === 'retired' || state === 'lost') && !open && (
-          <p className="text-sm text-center text-zinc-500 py-2">
+          <p className="text-sm text-center text-fg-muted py-2">
             This unit is marked <span className="font-medium">{item.status}</span> and cannot be taken out. Ask an admin
             if you need it.
           </p>
@@ -187,7 +185,7 @@ const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         {!inTelegram && (
           <button
             onClick={() => navigate(back.to)}
-            className="flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white mb-4"
+            className="flex items-center gap-1.5 text-sm text-fg-muted hover:text-fg mb-4"
           >
             <ArrowLeft size={16} />
             {back.label}
@@ -196,7 +194,7 @@ const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         {inTelegram && onUnitCard && (
           <button
             onClick={() => navigate('/equipment/scan')}
-            className="flex items-center gap-1.5 text-sm text-zinc-500 mb-4"
+            className="flex items-center gap-1.5 text-sm text-fg-muted mb-4"
           >
             <ArrowLeft size={16} />
             Scan another
@@ -230,7 +228,7 @@ const TakeControls: React.FC<{ form: TakeForm; onChange: (next: TakeForm) => voi
 
   return (
     <div className="space-y-2">
-      <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Due back</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-fg-muted">Due back</p>
       <div className="flex flex-wrap gap-1.5">
         {presets.map((preset) => {
           const active = form.preset === preset.key;
@@ -241,9 +239,7 @@ const TakeControls: React.FC<{ form: TakeForm; onChange: (next: TakeForm) => voi
               aria-pressed={active}
               onClick={() => onChange({ ...form, preset: preset.key })}
               className={`px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
-                active
-                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-black'
-                  : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300'
+                active ? 'bg-surface-inverse text-fg-inverse' : 'bg-surface-strong text-fg-secondary'
               }`}
             >
               {preset.label}
@@ -261,9 +257,7 @@ const TakeControls: React.FC<{ form: TakeForm; onChange: (next: TakeForm) => voi
         />
       )}
       {form.preset === 'longterm' && (
-        <p className="text-[0.6875rem] text-amber-600 dark:text-amber-400">
-          No due date — this unit will never be flagged overdue.
-        </p>
+        <p className="text-caption text-warning">No due date — this unit will never be flagged overdue.</p>
       )}
 
       <Input
@@ -337,8 +331,8 @@ const CodeEntry: React.FC<{
     <Shell>
       <div className="space-y-6">
         <div>
-          <h1 className="text-lg font-semibold text-zinc-900 dark:text-white">Take or return gear</h1>
-          <p className="text-sm text-zinc-500 mt-1">Scan a sticker, or type the code printed under the QR.</p>
+          <h1 className="text-lg font-semibold text-fg">Take or return gear</h1>
+          <p className="text-sm text-fg-muted mt-1">Scan a sticker, or type the code printed under the QR.</p>
         </div>
 
         {scanner.available ? (
@@ -349,30 +343,30 @@ const CodeEntry: React.FC<{
         ) : (
           scanner.reason && (
             <div className="text-center">
-              <p className="text-xs text-zinc-500">{scanner.reason}</p>
+              <p className="text-xs text-fg-muted">{scanner.reason}</p>
               {/* Detected platform, so a report of "it still does not work" can
                   be diagnosed without guessing. */}
-              <p className="text-[0.625rem] text-zinc-400 mt-0.5">detected: {scanner.platform}</p>
+              <p className="text-micro text-fg-subtle mt-0.5">detected: {scanner.platform}</p>
             </div>
           )
         )}
 
         {basketItems.length > 0 && (
-          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-3 space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+          <div className="rounded-xl border border-line p-3 space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-fg-muted">
               Scanned ({basketItems.length})
             </p>
             <div className="space-y-1">
               {basketItems.map((item) => (
                 <div key={item.id} className="flex items-center justify-between gap-2 text-sm">
                   <span className="min-w-0 truncate">
-                    <span className="font-mono text-xs text-zinc-500 mr-2">{item.assetCode}</span>
+                    <span className="font-mono text-xs text-fg-muted mr-2">{item.assetCode}</span>
                     {item.name}
                   </span>
                   <button
                     onClick={() => setBasket((previous) => previous.filter((code) => code !== item.assetCode))}
                     aria-label={`Remove ${item.assetCode}`}
-                    className="shrink-0 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+                    className="shrink-0 text-fg-subtle hover:text-fg-secondary"
                   >
                     <X size={14} />
                   </button>
@@ -428,7 +422,7 @@ const CodeEntry: React.FC<{
 
         {myOpen.length > 0 && (
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2">With you right now</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-fg-muted mb-2">With you right now</h2>
             <div className="space-y-1.5">
               {myOpen.map((checkout) => {
                 const item = items.find((candidate) => candidate.id === checkout.itemId);
@@ -437,15 +431,13 @@ const CodeEntry: React.FC<{
                   <button
                     key={checkout.id}
                     onClick={() => onOpen(item.assetCode)}
-                    className="w-full flex items-center justify-between gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-3 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900/50"
+                    className="w-full flex items-center justify-between gap-2 rounded-lg border border-line px-3 py-3 text-left hover:bg-surface-hover"
                   >
                     <span className="min-w-0">
-                      <span className="block text-sm font-medium text-zinc-900 dark:text-white truncate">
-                        {item.name}
-                      </span>
-                      <span className="block font-mono text-xs text-zinc-500">{item.assetCode}</span>
+                      <span className="block text-sm font-medium text-fg truncate">{item.name}</span>
+                      <span className="block font-mono text-xs text-fg-muted">{item.assetCode}</span>
                     </span>
-                    <span className="text-xs text-zinc-400 shrink-0">Return →</span>
+                    <span className="text-xs text-fg-subtle shrink-0">Return →</span>
                   </button>
                 );
               })}
@@ -515,7 +507,7 @@ const ReturnPanel: React.FC<{
         {heldByMe ? 'Return it' : `Return for ${holderName}`}
       </Button>
 
-      <label className="flex items-center justify-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 py-1">
+      <label className="flex items-center justify-center gap-2 text-sm text-fg-muted py-1">
         <input type="checkbox" checked={needsRepair} onChange={(e) => setNeedsRepair(e.target.checked)} />
         <Wrench size={14} className="text-amber-500" />
         Something is wrong with it
@@ -532,11 +524,11 @@ const ReturnPanel: React.FC<{
 
       {members.length > 0 && (
         <>
-          <button onClick={() => setHandingOver((previous) => !previous)} className="w-full text-xs text-zinc-500 py-1">
+          <button onClick={() => setHandingOver((previous) => !previous)} className="w-full text-xs text-fg-muted py-1">
             {handingOver ? 'Cancel hand-over' : 'Hand over to someone else instead'}
           </button>
           {handingOver && (
-            <div className="space-y-3 rounded-xl border border-zinc-200 dark:border-zinc-800 p-3">
+            <div className="space-y-3 rounded-xl border border-line p-3">
               <CustomSelect
                 options={members.map((m) => ({ value: m.id, label: m.name }))}
                 value={newHolderId}

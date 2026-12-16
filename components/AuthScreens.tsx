@@ -11,7 +11,7 @@ import { Button } from './ui';
  * measured at sign-in must stay visible here too.
  */
 const AuthScreenShell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-black">
+  <div className="min-h-screen flex flex-col bg-surface-muted">
     <ClockSkewBanner />
     <div className="flex-1 flex items-center justify-center p-4">{children}</div>
   </div>
@@ -48,9 +48,9 @@ export const AuthLoadingScreen: React.FC = () => {
     <AuthScreenShell>
       <div className="text-center">
         <img src="/logo.svg" alt="Logo" className="w-12 h-12 rounded-lg mx-auto mb-4 animate-pulse" />
-        <p className="text-sm text-zinc-500">{isReconnecting ? 'Reconnecting…' : 'Loading...'}</p>
+        <p className="text-sm text-fg-muted">{isReconnecting ? 'Reconnecting…' : 'Loading...'}</p>
         {isReconnecting && (
-          <p className="mx-auto mt-1 max-w-xs text-xs text-zinc-400 dark:text-zinc-500">
+          <p className="mx-auto mt-1 max-w-xs text-xs text-fg-subtle">
             Waiting for the connection to come back. You are still signed in.
           </p>
         )}
@@ -87,8 +87,8 @@ export const AccountErrorScreen: React.FC<AccountErrorScreenProps> = ({ message,
         <div className="w-12 h-12 bg-red-500 rounded-lg mx-auto mb-4 flex items-center justify-center">
           <X size={24} className="text-white" />
         </div>
-        <h1 className="text-xl font-bold text-zinc-900 dark:text-white mb-2">Account Error</h1>
-        <p className="text-sm text-zinc-500 mb-4">{message}</p>
+        <h1 className="text-xl font-bold text-fg mb-2">Account Error</h1>
+        <p className="text-sm text-fg-muted mb-4">{message}</p>
         <div className="flex items-center justify-center gap-2">
           {/* Offered first: a load that failed on the network is fixed by trying
               again, and signing out of a working account is not. */}

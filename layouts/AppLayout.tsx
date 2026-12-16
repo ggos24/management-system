@@ -15,7 +15,7 @@ const InviteModal = React.lazy(() => import('../components/InviteModal').then((m
 const NewTicketModal = React.lazy(() =>
   import('../components/NewTicketModal').then((m) => ({ default: m.NewTicketModal })),
 );
-import { Modal } from '../components/Modal';
+import { Modal } from '../components/ui/Modal';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { OfflineBanner } from '../components/OfflineBanner';
 import { ClockSkewBanner } from '../components/ClockSkewBanner';
@@ -223,10 +223,8 @@ const AppLayout: React.FC = () => {
     }
     return (
       <ErrorBoundary>
-        <div
-          className={`flex flex-col h-dvh overflow-hidden bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 safe-t ${isDarkMode ? 'dark' : ''}`}
-        >
-          <nav className="flex-shrink-0 flex border-b border-zinc-200 dark:border-zinc-800">
+        <div className={`flex flex-col h-dvh overflow-hidden bg-canvas text-fg safe-t ${isDarkMode ? 'dark' : ''}`}>
+          <nav className="flex-shrink-0 flex border-b border-line">
             {[
               { to: '/equipment/scan', label: 'Scan' },
               { to: '/equipment', label: 'Registry' },
@@ -237,9 +235,7 @@ const AppLayout: React.FC = () => {
                 end={tab.to === '/equipment'}
                 className={({ isActive }) =>
                   `flex-1 text-center py-3 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'text-zinc-900 dark:text-white border-b-2 border-zinc-900 dark:border-white'
-                      : 'text-zinc-500'
+                    isActive ? 'text-fg border-b-2 border-line-inverse' : 'text-fg-muted'
                   }`
                 }
               >
@@ -269,9 +265,7 @@ const AppLayout: React.FC = () => {
 
   return (
     <ErrorBoundary>
-      <div
-        className={`flex h-dvh overflow-hidden bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 safe-t ${isDarkMode ? 'dark' : ''}`}
-      >
+      <div className={`flex h-dvh overflow-hidden bg-canvas text-fg safe-t ${isDarkMode ? 'dark' : ''}`}>
         <Sidebar
           currentView={currentView}
           deletedTaskCount={deletedTaskCount}
@@ -350,7 +344,7 @@ const AppLayout: React.FC = () => {
             <>
               <button
                 onClick={() => setIsLogoutModalOpen(false)}
-                className="px-4 py-2 text-sm font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300"
+                className="px-4 py-2 text-sm font-medium text-fg-muted hover:text-fg"
               >
                 Cancel
               </button>
@@ -363,7 +357,7 @@ const AppLayout: React.FC = () => {
             </>
           }
         >
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">Are you sure you want to log out of your account?</p>
+          <p className="text-sm text-fg-muted">Are you sure you want to log out of your account?</p>
         </Modal>
 
         <Toaster position="bottom-right" richColors closeButton />

@@ -1,6 +1,6 @@
 import React from 'react';
-import { Modal } from './Modal';
-import { AlertBanner } from './AlertBanner';
+import { Modal } from './ui/Modal';
+import { AlertBanner } from './ui/AlertBanner';
 import { CustomSelect } from './CustomSelect';
 import { Button, Input, FormField } from './ui';
 import { useUiStore } from '../stores/uiStore';
@@ -134,7 +134,7 @@ export const InviteModal: React.FC = () => {
           }}
         />
         {isExternal && (
-          <div className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-blue-700 dark:border-blue-900/60 dark:bg-blue-950/30 dark:text-blue-300">
+          <div className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-info-strong dark:border-blue-900/60 dark:bg-blue-950/30">
             External collaborators only see tasks assigned to them or tasks where they are mentioned, inside My
             Workspace.
           </div>

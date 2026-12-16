@@ -10,11 +10,7 @@ export const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
     return (
       <div
         ref={ref}
-        className={cn(
-          'bg-zinc-200 dark:bg-zinc-800',
-          orientation === 'horizontal' ? 'h-px w-full' : 'w-px h-full',
-          className,
-        )}
+        className={cn('bg-line', orientation === 'horizontal' ? 'h-px w-full' : 'w-px h-full', className)}
         {...props}
       />
     );

@@ -2,8 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useShallow } from 'zustand/react/shallow';
 import { ArrowLeft, IdCard, Pencil, Plus, Search, Trash2 } from './icons';
-import { Avatar } from './Avatar';
-import { Modal } from './Modal';
+import { Avatar } from './ui/Avatar';
+import { Modal } from './ui/Modal';
 import { CustomSelect } from './CustomSelect';
 import { SimpleDatePicker } from './SimpleDatePicker';
 import { ConfirmDeleteModal } from './ConfirmDeleteModal';
@@ -34,7 +34,7 @@ const FILTERS: { key: FilterKey; label: string }[] = [
 ];
 
 const textareaClass =
-  'w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-lg outline-none focus:ring-1 focus:ring-zinc-400 text-base md:text-sm text-zinc-900 dark:text-white resize-none';
+  'w-full px-3 py-2 bg-surface-muted border border-line-control rounded-lg outline-none focus:ring-1 focus:ring-focus text-base md:text-sm text-fg resize-none';
 
 interface Row {
   item: Accreditation;
@@ -111,18 +111,18 @@ export const AccreditationsTool: React.FC = () => {
 
   return (
     <div className="h-full flex flex-col">
-      <div className="flex-shrink-0 border-b border-zinc-200 dark:border-zinc-800 px-4 md:px-6 py-3">
+      <div className="flex-shrink-0 border-b border-line px-4 md:px-6 py-3">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2">
             <button
               onClick={() => navigate('/tools')}
-              className="p-1.5 -ml-1.5 rounded-md text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              className="p-1.5 -ml-1.5 rounded-md text-fg-muted hover:text-fg hover:bg-surface-strong"
               title="Back to Tools"
             >
               <ArrowLeft size={18} />
             </button>
             <h1 className="text-lg font-semibold flex items-center gap-2">
-              <IdCard size={18} className="text-zinc-500" />
+              <IdCard size={18} className="text-fg-muted" />
               Accreditations
               {expiringCount > 0 && (
                 <Badge color="amber" className="ml-1">
@@ -142,7 +142,7 @@ export const AccreditationsTool: React.FC = () => {
           <div className="relative w-56">
             <Search
               size={14}
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none"
             />
             <Input
               value={search}
@@ -159,9 +159,7 @@ export const AccreditationsTool: React.FC = () => {
                 key={entry.key}
                 onClick={() => setFilter(entry.key)}
                 className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
-                  filter === entry.key
-                    ? 'bg-zinc-200/70 dark:bg-zinc-800 text-zinc-900 dark:text-white'
-                    : 'text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white'
+                  filter === entry.key ? 'bg-surface-stronger text-fg' : 'text-fg-muted hover:text-fg'
                 }`}
               >
                 {entry.label}
@@ -170,7 +168,7 @@ export const AccreditationsTool: React.FC = () => {
           </div>
 
           {filtersActive && (
-            <span className="ml-auto text-xs text-zinc-400 whitespace-nowrap">
+            <span className="ml-auto text-xs text-fg-subtle whitespace-nowrap">
               {rows.length} of {allRows.length}
             </span>
           )}
@@ -180,8 +178,8 @@ export const AccreditationsTool: React.FC = () => {
       <div className="flex-1 overflow-y-auto">
         {rows.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center px-6">
-            <IdCard size={32} className="text-zinc-300 dark:text-zinc-700 mb-3" />
-            <p className="text-sm text-zinc-500">
+            <IdCard size={32} className="text-fg-faint mb-3" />
+            <p className="text-sm text-fg-muted">
               {accreditations.length === 0 ? 'No accreditations recorded yet.' : 'Nothing matches these filters.'}
             </p>
             {filtersActive && (
@@ -192,8 +190,8 @@ export const AccreditationsTool: React.FC = () => {
           </div>
         ) : (
           <table className="w-full text-sm">
-            <thead className="sticky top-0 bg-white dark:bg-black border-b border-zinc-200 dark:border-zinc-800">
-              <tr className="text-left text-xs text-zinc-500">
+            <thead className="sticky top-0 bg-canvas border-b border-line">
+              <tr className="text-left text-xs text-fg-muted">
                 <th className="px-3 py-2 font-medium">Holder</th>
                 <th className="px-3 py-2 font-medium">Kind</th>
                 <th className="px-3 py-2 font-medium">Valid until</th>
@@ -209,30 +207,28 @@ export const AccreditationsTool: React.FC = () => {
                   <tr
                     key={item.id}
                     onClick={() => setEditing(item)}
-                    className="border-b border-zinc-100 dark:border-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-900/50 cursor-pointer transition-colors"
+                    className="border-b border-line-subtle hover:bg-surface-hover cursor-pointer transition-colors"
                   >
                     <td className="px-3 py-2">
                       <span className="flex items-center gap-2 min-w-0">
                         <Avatar src={holder?.avatar} alt={item.holderName} size="sm" />
                         <span className="min-w-0">
-                          <span className="block truncate text-zinc-900 dark:text-white">{item.holderName}</span>
-                          {!item.holderId && <span className="block text-[0.625rem] text-zinc-400">Former member</span>}
+                          <span className="block truncate text-fg">{item.holderName}</span>
+                          {!item.holderId && <span className="block text-micro text-fg-subtle">Former member</span>}
                         </span>
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-zinc-600 dark:text-zinc-300">
-                      {ACCREDITATION_KIND_LABEL[item.kind]}
-                    </td>
+                    <td className="px-3 py-2 text-fg-secondary">{ACCREDITATION_KIND_LABEL[item.kind]}</td>
                     <td className="px-3 py-2 text-xs">
                       {item.validUntil ? (
                         <>
                           <span className={countdownClass(days, EXPIRING_SOON_DAYS)}>
                             {formatDateEU(item.validUntil)}
                           </span>
-                          <span className="block text-[0.625rem] text-zinc-400">{describeCountdown(days)}</span>
+                          <span className="block text-micro text-fg-subtle">{describeCountdown(days)}</span>
                         </>
                       ) : (
-                        <span className="text-zinc-400">No expiry</span>
+                        <span className="text-fg-subtle">No expiry</span>
                       )}
                     </td>
                     <td className="px-3 py-2">
@@ -368,7 +364,7 @@ const AccreditationFormModal: React.FC<AccreditationFormModalProps> = ({
             searchable
           />
           {formerHolder && !draft.holderId && (
-            <p className="text-xs text-zinc-500 mt-1">
+            <p className="text-xs text-fg-muted mt-1">
               Recorded for {item.holderName}, who is no longer a member. Pick someone to reassign it, or leave as is.
             </p>
           )}
@@ -390,7 +386,7 @@ const AccreditationFormModal: React.FC<AccreditationFormModalProps> = ({
             />
           </FormField>
         </div>
-        <p className="-mt-2 text-xs text-zinc-500">
+        <p className="-mt-2 text-xs text-fg-muted">
           Leave the date empty if it never expires. A warning shows a month before it runs out.
         </p>
 

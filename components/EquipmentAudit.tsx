@@ -96,7 +96,7 @@ const EquipmentAudit: React.FC = () => {
         {!isTelegramWebview() && (
           <button
             onClick={() => navigate('/equipment')}
-            className="flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+            className="flex items-center gap-1.5 text-sm text-fg-muted hover:text-fg"
           >
             <ArrowLeft size={16} />
             Registry
@@ -104,8 +104,8 @@ const EquipmentAudit: React.FC = () => {
         )}
 
         <div>
-          <h1 className="text-lg font-semibold text-zinc-900 dark:text-white">Shelf audit</h1>
-          <p className="text-sm text-zinc-500 mt-1">
+          <h1 className="text-lg font-semibold text-fg">Shelf audit</h1>
+          <p className="text-sm text-fg-muted mt-1">
             Scan everything physically in front of you. Each scan records that the unit was seen today.
           </p>
         </div>
@@ -116,9 +116,9 @@ const EquipmentAudit: React.FC = () => {
             Scan shelf
           </Button>
         ) : (
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-fg-muted">
             {scanner.reason || 'No scanner here — type codes below instead.'}
-            {scanner.platform && <span className="text-zinc-400"> (detected: {scanner.platform})</span>}
+            {scanner.platform && <span className="text-fg-subtle"> (detected: {scanner.platform})</span>}
           </p>
         )}
 
@@ -149,8 +149,8 @@ const EquipmentAudit: React.FC = () => {
         </form>
 
         {discrepancies.length > 0 && (
-          <div className="rounded-xl border border-amber-300 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-900/20 p-3 space-y-2">
-            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+          <div className="rounded-xl border border-amber-300 dark:border-amber-900/60 bg-warning-soft p-3 space-y-2">
+            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-warning-strong">
               <AlertTriangle size={13} />
               On the shelf but marked out ({discrepancies.length})
             </p>
@@ -182,15 +182,15 @@ const EquipmentAudit: React.FC = () => {
 
         {seenItems.length > 0 && (
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-fg-muted mb-2">
               Verified this session ({seenItems.length})
             </h2>
             <div className="space-y-1">
               {seenItems.map((item) => (
                 <div key={item.id} className="flex items-center gap-2 text-sm">
                   <Check size={14} className="text-emerald-500 shrink-0" />
-                  <span className="font-mono text-xs text-zinc-500">{item.assetCode}</span>
-                  <span className="truncate text-zinc-700 dark:text-zinc-300">{item.name}</span>
+                  <span className="font-mono text-xs text-fg-muted">{item.assetCode}</span>
+                  <span className="truncate text-fg-secondary">{item.name}</span>
                   {openByItem.has(item.id) && <Badge color="amber">out</Badge>}
                 </div>
               ))}

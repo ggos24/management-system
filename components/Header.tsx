@@ -20,7 +20,7 @@ import {
   PackageX,
   CalendarClock,
 } from './icons';
-import { Avatar } from './Avatar';
+import { Avatar } from './ui/Avatar';
 import { IconButton, Divider } from './ui';
 import { useUiStore } from '../stores/uiStore';
 import { useAuthStore } from '../stores/authStore';
@@ -208,11 +208,11 @@ export const Header: React.FC = () => {
   };
 
   return (
-    <header className="h-16 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between px-4 bg-white dark:bg-zinc-900/50 backdrop-blur-md sticky top-0 z-50">
+    <header className="h-16 border-b border-line flex items-center justify-between px-4 bg-white dark:bg-zinc-900/50 backdrop-blur-md sticky top-0 z-50">
       {/* Mobile search overlay */}
       {mobileSearchOpen && (
-        <div className="absolute inset-0 z-50 flex items-center px-4 bg-white dark:bg-zinc-950 md:hidden">
-          <Search className="text-zinc-400 shrink-0" size={18} />
+        <div className="absolute inset-0 z-50 flex items-center px-4 bg-surface md:hidden">
+          <Search className="text-fg-subtle shrink-0" size={18} />
           <input
             autoFocus
             type="text"
@@ -222,14 +222,14 @@ export const Header: React.FC = () => {
             value={displaySearch}
             onChange={handleSearchChange}
             {...noAutofillProps}
-            className="flex-1 px-3 py-2 bg-transparent border-none text-base outline-none text-zinc-900 dark:text-white"
+            className="flex-1 px-3 py-2 bg-transparent border-none text-base outline-none text-fg"
           />
           <button
             onClick={() => setMobileSearchOpen(false)}
             aria-label="Close search"
-            className="w-10 h-10 flex items-center justify-center shrink-0 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full"
+            className="w-10 h-10 flex items-center justify-center shrink-0 hover:bg-surface-strong rounded-full"
           >
-            <X size={18} className="text-zinc-400" />
+            <X size={18} className="text-fg-subtle" />
           </button>
         </div>
       )}
@@ -238,7 +238,7 @@ export const Header: React.FC = () => {
         <button
           onClick={() => setMobileSidebarOpen(true)}
           aria-label="Open menu"
-          className="md:hidden w-10 h-10 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full"
+          className="md:hidden w-10 h-10 flex items-center justify-center hover:bg-surface-strong rounded-full"
         >
           <Menu size={20} />
         </button>
@@ -247,12 +247,12 @@ export const Header: React.FC = () => {
             <button
               onClick={() => setMobileSearchOpen(true)}
               aria-label="Search"
-              className="md:hidden w-10 h-10 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full"
+              className="md:hidden w-10 h-10 flex items-center justify-center hover:bg-surface-strong rounded-full"
             >
-              <Search size={18} className="text-zinc-500" />
+              <Search size={18} className="text-fg-muted" />
             </button>
             <div className="relative hidden md:block group">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" size={16} />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle" size={16} />
               <input
                 type="text"
                 name="app-search"
@@ -261,7 +261,7 @@ export const Header: React.FC = () => {
                 value={displaySearch}
                 onChange={handleSearchChange}
                 {...noAutofillProps}
-                className="pl-9 pr-4 py-1.5 bg-zinc-100 dark:bg-zinc-800/50 border-none rounded-md text-sm w-64 focus:ring-1 focus:ring-zinc-300 dark:focus:ring-zinc-600 outline-none transition-all"
+                className="pl-9 pr-4 py-1.5 bg-surface-strong border-none rounded-md text-sm w-64 focus:ring-1 focus:ring-zinc-300 dark:focus:ring-zinc-600 outline-none transition-all"
               />
             </div>
           </>
@@ -273,7 +273,7 @@ export const Header: React.FC = () => {
           <button
             onClick={() => setIsNewTicketModalOpen(true)}
             title="Report a problem"
-            className="flex items-center gap-1.5 px-2.5 md:px-3 h-9 rounded-md text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+            className="flex items-center gap-1.5 px-2.5 md:px-3 h-9 rounded-md text-xs font-medium text-fg-muted hover:text-fg hover:bg-surface-strong transition-colors"
           >
             <LifeBuoy size={16} />
             <span className="hidden lg:inline">Report a problem</span>
@@ -284,7 +284,7 @@ export const Header: React.FC = () => {
           <IconButton onClick={() => setIsNotificationsOpen(!isNotificationsOpen)} className="relative">
             <Bell size={18} />
             {visibleUnreadCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-[1.125rem] h-[1.125rem] flex items-center justify-center bg-red-500 text-white text-[0.625rem] font-semibold rounded-full px-1">
+              <span className="absolute -top-0.5 -right-0.5 min-w-[1.125rem] h-[1.125rem] flex items-center justify-center bg-red-500 text-white text-micro font-semibold rounded-full px-1">
                 {visibleUnreadCount > 99 ? '99+' : visibleUnreadCount}
               </span>
             )}
@@ -292,18 +292,18 @@ export const Header: React.FC = () => {
           {notificationsShouldRender && (
             <div
               data-state={notificationsState}
-              className="fixed inset-x-2 top-[calc(4.5rem+env(safe-area-inset-top))] md:absolute md:inset-x-auto md:right-0 md:top-auto md:mt-2 w-auto md:w-80 md:max-w-[calc(100vw-2rem)] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl z-[100]"
+              className="fixed inset-x-2 top-[calc(4.5rem+env(safe-area-inset-top))] md:absolute md:inset-x-auto md:right-0 md:top-auto md:mt-2 w-auto md:w-80 md:max-w-[calc(100vw-2rem)] bg-surface border border-line rounded-lg shadow-xl z-[100]"
             >
-              <div className="p-3 border-b border-zinc-100 dark:border-zinc-800 flex justify-between items-center">
+              <div className="p-3 border-b border-line-subtle flex justify-between items-center">
                 <h3 className="text-sm font-semibold">
                   Notifications
                   {visibleUnreadCount > 0 && (
-                    <span className="ml-1 text-zinc-400 font-normal">({visibleUnreadCount})</span>
+                    <span className="ml-1 text-fg-subtle font-normal">({visibleUnreadCount})</span>
                   )}
                 </h3>
                 <button
                   onClick={() => setIsNotificationsOpen(false)}
-                  className="p-2 -m-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  className="p-2 -m-1 rounded hover:bg-surface-strong"
                 >
                   <X size={14} />
                 </button>
@@ -313,31 +313,31 @@ export const Header: React.FC = () => {
                   <button
                     key={n.id}
                     onClick={() => handleNotificationClick(n)}
-                    className={`w-full text-left p-3 border-b border-zinc-100 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 text-sm transition-colors ${
+                    className={`w-full text-left p-3 border-b border-line-subtle hover:bg-surface-hover text-sm transition-colors ${
                       !n.read ? 'bg-blue-50/50 dark:bg-blue-950/20' : ''
                     }`}
                   >
                     <div className="flex items-start gap-2">
-                      <div className={`mt-0.5 ${!n.read ? 'text-blue-500' : 'text-zinc-400'}`}>
+                      <div className={`mt-0.5 ${!n.read ? 'text-blue-500' : 'text-fg-subtle'}`}>
                         {getNotificationIcon(n.type)}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-zinc-800 dark:text-zinc-200 leading-snug">{n.message}</p>
-                        <span className="text-xs text-zinc-400 mt-0.5 block">{formatRelativeTime(n.createdAt)}</span>
+                        <p className="text-fg-secondary leading-snug">{n.message}</p>
+                        <span className="text-xs text-fg-subtle mt-0.5 block">{formatRelativeTime(n.createdAt)}</span>
                       </div>
                       {!n.read && <span className="w-2 h-2 bg-blue-500 rounded-full shrink-0 mt-1.5" />}
                     </div>
                   </button>
                 ))}
                 {visibleNotifications.length === 0 && (
-                  <p className="p-4 text-xs text-zinc-400 text-center">No notifications</p>
+                  <p className="p-4 text-xs text-fg-subtle text-center">No notifications</p>
                 )}
               </div>
               {visibleNotifications.length > 0 && (
-                <div className="p-2 text-center border-t border-zinc-100 dark:border-zinc-800">
+                <div className="p-2 text-center border-t border-line-subtle">
                   <button
                     onClick={markAllNotificationsRead}
-                    className="text-xs font-medium hover:underline text-zinc-500"
+                    className="text-xs font-medium hover:underline text-fg-muted"
                   >
                     Mark all as read
                   </button>
@@ -349,12 +349,12 @@ export const Header: React.FC = () => {
         <Divider orientation="vertical" className="h-8 mx-2" />
         <button
           onClick={() => setIsSettingsModalOpen(true)}
-          className="flex items-center gap-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 pr-3 pl-1 py-1 rounded-full transition-colors"
+          className="flex items-center gap-2 hover:bg-surface-strong pr-3 pl-1 py-1 rounded-full transition-colors"
         >
           <Avatar src={currentUser?.avatar} alt={currentUser?.name} size="md" />
           <div className="text-left hidden md:block max-w-[180px]">
             <p className="text-xs font-semibold leading-normal truncate">{currentUser?.name}</p>
-            <p className="text-xs text-zinc-500 leading-normal truncate">
+            <p className="text-xs text-fg-muted leading-normal truncate">
               {(() => {
                 const role = currentUser?.jobTitle || currentUser?.role || '';
                 return role.length > 30 ? role.slice(0, 30) + '…' : role;

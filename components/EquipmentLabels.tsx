@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useShallow } from 'zustand/react/shallow';
 import { ArrowLeft, Printer, Check, AlertTriangle } from './icons';
-import { Button, Input, Badge } from './ui';
+import { Button, Input, Badge, SegmentedControl } from './ui';
 import { CustomSelect } from './CustomSelect';
 const EquipmentTestSheet = React.lazy(() =>
   import('./EquipmentTestSheet').then((m) => ({ default: m.EquipmentTestSheet })),
@@ -154,44 +154,32 @@ const EquipmentLabels: React.FC = () => {
   if (!isAdmin(currentUser.role)) {
     return (
       <div className="h-full flex items-center justify-center">
-        <p className="text-sm text-zinc-500">Only admins can print labels.</p>
+        <p className="text-sm text-fg-muted">Only admins can print labels.</p>
       </div>
     );
   }
 
   return (
     <div className="h-full flex flex-col">
-      <div className="flex-shrink-0 border-b border-zinc-200 dark:border-zinc-800 px-4 md:px-6 py-3 print:hidden">
+      <div className="flex-shrink-0 border-b border-line px-4 md:px-6 py-3 print:hidden">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <button
             onClick={() => navigate('/equipment')}
-            className="flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+            className="flex items-center gap-1.5 text-sm text-fg-muted hover:text-fg"
           >
             <ArrowLeft size={16} />
             Registry
           </button>
           <div className="flex items-center gap-2">
-            <div className="flex rounded-lg bg-zinc-100 dark:bg-zinc-800 p-0.5">
-              {(
-                [
-                  { key: 'labels', label: 'Labels' },
-                  { key: 'test', label: 'Test sheet' },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.key}
-                  onClick={() => setMode(tab.key)}
-                  aria-pressed={mode === tab.key}
-                  className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
-                    mode === tab.key
-                      ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm'
-                      : 'text-zinc-500'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              options={[
+                { value: 'labels', label: 'Labels' },
+                { value: 'test', label: 'Test sheet' },
+              ]}
+              value={mode}
+              onChange={setMode}
+              aria-label="Sheet type"
+            />
             <Button
               variant="ghost"
               size="sm"
@@ -224,13 +212,13 @@ const EquipmentLabels: React.FC = () => {
         {mode === 'test' ? (
           <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-6 px-4 md:px-6 py-5">
             <div className="space-y-4 print:hidden">
-              <p className="text-xs text-zinc-500 leading-relaxed">
+              <p className="text-xs text-fg-muted leading-relaxed">
                 One code, printed every way worth trying, on a single A4. Print it, cut it up, stick the samples on real
                 gear and scan them — the wall between “works” and “doesn’t” is a physical fact, not a setting.
               </p>
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">Specimen</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-fg-muted mb-1.5">Specimen</p>
                 <CustomSelect
                   options={equipmentItems.map((item) => ({
                     value: item.id,
@@ -243,7 +231,7 @@ const EquipmentLabels: React.FC = () => {
               </div>
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-fg-muted mb-1.5">
                   Level for size sweep
                 </p>
                 <CustomSelect options={EC_OPTIONS} value={ec} onChange={setEc} />
@@ -251,10 +239,10 @@ const EquipmentLabels: React.FC = () => {
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-fg-muted">
                     Size for the other rows
                   </p>
-                  <span className="text-xs text-zinc-500">{qrMm} mm</span>
+                  <span className="text-xs text-fg-muted">{qrMm} mm</span>
                 </div>
                 <input
                   type="range"
@@ -269,7 +257,7 @@ const EquipmentLabels: React.FC = () => {
               </div>
 
               <div className="space-y-1.5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Include</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-fg-muted">Include</p>
                 {(
                   [
                     { checked: testSizes, set: setTestSizes, label: 'Size sweep (14–32 mm)' },
@@ -277,7 +265,7 @@ const EquipmentLabels: React.FC = () => {
                     { checked: testLayouts, set: setTestLayouts, label: 'Layout variants' },
                   ] as const
                 ).map((row) => (
-                  <label key={row.label} className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-300">
+                  <label key={row.label} className="flex items-center gap-2 text-xs text-fg-secondary">
                     <input type="checkbox" checked={row.checked} onChange={(e) => row.set(e.target.checked)} />
                     {row.label}
                   </label>
@@ -287,7 +275,7 @@ const EquipmentLabels: React.FC = () => {
 
             <div>
               {specimen ? (
-                <React.Suspense fallback={<p className="text-sm text-zinc-400 print:hidden">Loading…</p>}>
+                <React.Suspense fallback={<p className="text-sm text-fg-subtle print:hidden">Loading…</p>}>
                   <EquipmentTestSheet
                     item={specimen}
                     includeSizes={testSizes}
@@ -298,7 +286,7 @@ const EquipmentLabels: React.FC = () => {
                   />
                 </React.Suspense>
               ) : (
-                <p className="text-sm text-zinc-400 print:hidden">
+                <p className="text-sm text-fg-subtle print:hidden">
                   Register a unit first — the sheet prints a real code.
                 </p>
               )}
@@ -315,7 +303,7 @@ const EquipmentLabels: React.FC = () => {
                   placeholder="Search gear…"
                   aria-label="Search equipment"
                 />
-                <label className="flex items-center gap-2 text-xs text-zinc-500 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-fg-muted cursor-pointer">
                   <input
                     type="checkbox"
                     checked={unlabelledOnly}
@@ -339,11 +327,11 @@ const EquipmentLabels: React.FC = () => {
                 </div>
               </div>
 
-              <div className="max-h-72 overflow-y-auto rounded-lg border border-zinc-200 dark:border-zinc-800 divide-y divide-zinc-100 dark:divide-zinc-900">
+              <div className="max-h-72 overflow-y-auto rounded-lg border border-line divide-y divide-line-subtle">
                 {visible.map((item) => (
                   <label
                     key={item.id}
-                    className="flex items-center gap-2.5 px-3 py-2 text-sm cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900/50"
+                    className="flex items-center gap-2.5 px-3 py-2 text-sm cursor-pointer hover:bg-surface-hover"
                   >
                     <input
                       type="checkbox"
@@ -357,7 +345,7 @@ const EquipmentLabels: React.FC = () => {
                         });
                       }}
                     />
-                    <span className="font-mono text-xs text-zinc-500 shrink-0">{item.assetCode}</span>
+                    <span className="font-mono text-xs text-fg-muted shrink-0">{item.assetCode}</span>
                     <span className="truncate">{item.name}</span>
                     {item.labelsPrintedAt && (
                       <Badge color="zinc" className="ml-auto shrink-0">
@@ -366,12 +354,12 @@ const EquipmentLabels: React.FC = () => {
                     )}
                   </label>
                 ))}
-                {visible.length === 0 && <p className="px-3 py-4 text-sm text-zinc-400">Nothing matches.</p>}
+                {visible.length === 0 && <p className="px-3 py-4 text-sm text-fg-subtle">Nothing matches.</p>}
               </div>
 
               <div className="space-y-3">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">Label stock</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-fg-muted mb-1.5">Label stock</p>
                   <CustomSelect
                     options={SHEET_PRESETS.map((p) => ({ value: p.value, label: p.label }))}
                     value={preset}
@@ -384,11 +372,11 @@ const EquipmentLabels: React.FC = () => {
                 </div>
 
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-fg-muted mb-1.5">
                     Error correction
                   </p>
                   <CustomSelect options={EC_OPTIONS} value={ec} onChange={setEc} />
-                  <p className="text-[0.6875rem] text-zinc-400 mt-1 leading-relaxed">
+                  <p className="text-caption text-fg-subtle mt-1 leading-relaxed">
                     M is one QR version smaller than Q — the same scan quality in ~9% less width. Q survives scratches
                     better; on laminated stock the laminate does that job.
                   </p>
@@ -396,8 +384,8 @@ const EquipmentLabels: React.FC = () => {
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">QR size</p>
-                    <span className="text-xs text-zinc-500">{qrMm} mm</span>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-fg-muted">QR size</p>
+                    <span className="text-xs text-fg-muted">{qrMm} mm</span>
                   </div>
                   <input
                     type="range"
@@ -413,10 +401,10 @@ const EquipmentLabels: React.FC = () => {
                   <div
                     className={`mt-1.5 flex items-start gap-1.5 text-xs ${
                       moduleVerdict === 'good'
-                        ? 'text-emerald-600 dark:text-emerald-400'
+                        ? 'text-success'
                         : moduleVerdict === 'tight'
-                          ? 'text-amber-600 dark:text-amber-400'
-                          : 'text-red-600 dark:text-red-400'
+                          ? 'text-warning'
+                          : 'text-danger'
                     }`}
                   >
                     {moduleVerdict !== 'good' && <AlertTriangle size={13} className="shrink-0 mt-0.5" />}
@@ -426,12 +414,12 @@ const EquipmentLabels: React.FC = () => {
                       {moduleVerdict === 'tight' && ' — works, but leaves no margin for wear'}
                     </span>
                   </div>
-                  <div className="mt-1.5 flex items-center gap-1.5 text-[0.6875rem] text-zinc-400">
+                  <div className="mt-1.5 flex items-center gap-1.5 text-caption text-fg-subtle">
                     <span>At these settings:</span>
                     <button
                       type="button"
                       onClick={() => setQrMm(floorMm)}
-                      className="underline decoration-dotted hover:text-zinc-600 dark:hover:text-zinc-300"
+                      className="underline decoration-dotted hover:text-fg-secondary"
                     >
                       min {floorMm} mm
                     </button>
@@ -439,23 +427,23 @@ const EquipmentLabels: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setQrMm(comfortMm)}
-                      className="underline decoration-dotted hover:text-zinc-600 dark:hover:text-zinc-300"
+                      className="underline decoration-dotted hover:text-fg-secondary"
                     >
                       comfortable {comfortMm} mm
                     </button>
                   </div>
                 </div>
 
-                <label className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-300 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-fg-secondary cursor-pointer">
                   <input type="checkbox" checked={showName} onChange={(e) => setShowName(e.target.checked)} />
                   Print the item name under the code
                 </label>
-                <label className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-300 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-fg-secondary cursor-pointer">
                   <input type="checkbox" checked={showRuler} onChange={(e) => setShowRuler(e.target.checked)} />
                   Add a 50 mm ruler to check printer scaling
                 </label>
 
-                <p className="text-[0.6875rem] text-zinc-400 leading-relaxed">
+                <p className="text-caption text-fg-subtle leading-relaxed">
                   Print one sheet first. Stick it on real gear and scan from 30 cm and 10 cm, in poor light, at an
                   angle, on the oldest phone in the team. A wasted sheet beats a wasted day.
                 </p>
@@ -465,9 +453,9 @@ const EquipmentLabels: React.FC = () => {
             {/* --- sheet --- */}
             <div>
               {chosen.length === 0 ? (
-                <p className="text-sm text-zinc-400 print:hidden">Pick units on the left to build a sheet.</p>
+                <p className="text-sm text-fg-subtle print:hidden">Pick units on the left to build a sheet.</p>
               ) : !ready ? (
-                <p className="text-sm text-zinc-400 print:hidden">Generating codes…</p>
+                <p className="text-sm text-fg-subtle print:hidden">Generating codes…</p>
               ) : (
                 <div className="equipment-label-sheet">
                   {showRuler && (
