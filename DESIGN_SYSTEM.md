@@ -65,7 +65,34 @@ Import from `components/ui` (the barrel). Each accepts `className` and merges it
 - Category colours that are data, not UI state (team status colours, `STATUS_COLORS` in `constants.ts`, chart
   colours), stay as palettes in `constants.ts`.
 
-## Sharing with other services
+## Starting a new service with this design system
 
-Plan: a monorepo with `packages/tokens` (the token part of `app.css`), `packages/ui` (this folder) and
-`packages/preferences` (interface size, theme); see the design-system doc linked from the project.
+For now the design system is shared by copying files, not through a package (owner decision 2026-12-16).
+UNITIES is the master copy: change things here first, then copy them over. A new service needs React,
+Tailwind CSS v4, `clsx` and `tailwind-merge`.
+
+Copy these files, keeping the same paths:
+
+| From UNITIES                                                                                                                            | What it is                                                                             |
+| --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `app.css`, from the top through `@utility z-popover`, plus the "Interface size", "Desktop/tablet density" and "Fluid type scale" blocks | Tokens (colours, fonts, type scale, motion, layers), dark mode, interface-size scaling |
+| `components/ui/*`                                                                                                                       | Components                                                                             |
+| `components/icons.tsx` (only `X`, `User`, `AlertCircle` are needed by `components/ui`)                                                  | Icons                                                                                  |
+| `hooks/useExitAnimation.ts`                                                                                                             | Used by Modal                                                                          |
+| `lib/cn.ts`                                                                                                                             | Class merging that knows `text-caption` / `text-micro`                                 |
+| `lib/uiScale.ts`                                                                                                                        | Interface size: options, apply, local cache                                            |
+| `DESIGN_SYSTEM.md`                                                                                                                      | These rules                                                                            |
+| the `no-restricted-syntax` rule in `eslint.config.js`                                                                                   | Warns about raw neutral colours                                                        |
+
+Then in the new service:
+
+1. Load the Inter font in `index.html` (the same Google Fonts `<link>` as UNITIES).
+2. Import the copied CSS from the entry stylesheet; dark mode is the `dark` class on `<html>`.
+3. Call `applyUiScale(readCachedUiScale())` once at startup. To save the size per account, copy the
+   `user_ui_preferences` migration and `fetchUiScale` / `upsertUiScale` from `lib/database.ts`, and the
+   Appearance settings screen (`components/AppearanceSettings.tsx`).
+4. Open `/dev/ui` in both apps side by side (copy `components/DesignSystemShowcase.tsx`) to check they match.
+
+When a token or component changes in UNITIES, copy the changed file to the other services in the same week.
+If the services are later merged into one repository, these files become shared packages (`tokens`, `ui`,
+`preferences`); see the design-system doc linked from the project.
