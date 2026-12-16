@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Paperclip, X, UploadCloud, Loader2, FileText } from './icons';
-import { Modal } from './Modal';
+import { Modal } from './ui/Modal';
 import { Button } from './ui/Button';
 import { FormField } from './ui/FormField';
 import { Input } from './ui/Input';
@@ -114,7 +114,7 @@ const NewTicketForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           name="ticket-description"
           placeholder={'Steps to reproduce\nWhat you expected\nWhat actually happened'}
           {...noAutofillProseProps}
-          className="w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-lg outline-none focus:ring-1 focus:ring-zinc-400 text-base md:text-sm text-zinc-900 dark:text-white resize-y"
+          className="w-full px-3 py-2 bg-surface-muted border border-line-control rounded-lg outline-none focus:ring-1 focus:ring-focus text-base md:text-sm text-fg resize-y"
         />
       </FormField>
 
@@ -132,17 +132,14 @@ const NewTicketForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             handleFiles(e.dataTransfer.files);
           }}
           className={`flex flex-col items-center justify-center gap-1 px-4 py-6 rounded-lg border-2 border-dashed cursor-pointer transition-colors text-center ${
-            dragOver
-              ? 'border-zinc-400 bg-zinc-50 dark:bg-zinc-800/50'
-              : 'border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800/30'
+            dragOver ? 'border-zinc-400 bg-surface-hover' : 'border-line-control hover:bg-surface-hover'
           }`}
         >
-          <UploadCloud size={20} className="text-zinc-400" />
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            <span className="font-medium text-zinc-700 dark:text-zinc-200">Click to upload</span> or drag screenshots
-            here
+          <UploadCloud size={20} className="text-fg-subtle" />
+          <p className="text-sm text-fg-muted">
+            <span className="font-medium text-fg-secondary">Click to upload</span> or drag screenshots here
           </p>
-          <p className="text-[0.6875rem] text-zinc-400">Images, PDF, logs — up to 25 MB each</p>
+          <p className="text-caption text-fg-subtle">Images, PDF, logs — up to 25 MB each</p>
           <input
             ref={fileInputRef}
             type="file"
@@ -160,23 +157,23 @@ const NewTicketForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             {attachments.map((a) => (
               <div
                 key={a.url}
-                className="group relative flex items-center gap-2 max-w-[200px] rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 p-1 pr-2"
+                className="group relative flex items-center gap-2 max-w-[200px] rounded-md border border-line-control bg-surface-raised p-1 pr-2"
               >
                 {isImage(a) ? (
                   <img src={a.url} alt={a.name} className="w-9 h-9 rounded object-cover flex-shrink-0" />
                 ) : (
                   <span className="w-9 h-9 rounded bg-zinc-100 dark:bg-zinc-700 flex items-center justify-center flex-shrink-0">
-                    <FileText size={16} className="text-zinc-500" />
+                    <FileText size={16} className="text-fg-muted" />
                   </span>
                 )}
-                <span className="text-xs text-zinc-600 dark:text-zinc-300 truncate">{a.name}</span>
+                <span className="text-xs text-fg-secondary truncate">{a.name}</span>
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     removeAttachment(a.url);
                   }}
-                  className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-zinc-700 dark:bg-zinc-200 text-white dark:text-zinc-900 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-zinc-700 dark:bg-zinc-200 text-fg-inverse flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
                   aria-label={`Remove ${a.name}`}
                 >
                   <X size={10} />
@@ -184,19 +181,19 @@ const NewTicketForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
               </div>
             ))}
             {uploadingCount > 0 && (
-              <div className="flex items-center gap-2 rounded-md border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 p-1 pr-3">
+              <div className="flex items-center gap-2 rounded-md border border-line-control bg-surface-raised p-1 pr-3">
                 <span className="w-9 h-9 rounded bg-zinc-100 dark:bg-zinc-700 flex items-center justify-center">
-                  <Loader2 size={16} className="text-zinc-400 animate-spin" />
+                  <Loader2 size={16} className="text-fg-subtle animate-spin" />
                 </span>
-                <span className="text-xs text-zinc-500">Uploading…</span>
+                <span className="text-xs text-fg-muted">Uploading…</span>
               </div>
             )}
           </div>
         )}
       </FormField>
 
-      <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800">
-        <p className="text-[0.6875rem] text-zinc-400 flex items-center gap-1">
+      <div className="flex items-center justify-between gap-3 pt-2 border-t border-line-subtle">
+        <p className="text-caption text-fg-subtle flex items-center gap-1">
           <Paperclip size={12} /> Tip: a screenshot helps us fix it faster
         </p>
         <div className="flex gap-2">

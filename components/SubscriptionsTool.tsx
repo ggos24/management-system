@@ -3,13 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { useShallow } from 'zustand/react/shallow';
 import { ArrowLeft, CalendarDays, CircleCheck, CreditCard, List, Pencil, Plus, Search, Trash2 } from './icons';
 import { toast } from 'sonner';
-import { Avatar } from './Avatar';
-import { Modal } from './Modal';
+import { Avatar } from './ui/Avatar';
+import { Modal } from './ui/Modal';
 import { CustomSelect } from './CustomSelect';
 import { SimpleDatePicker } from './SimpleDatePicker';
 import { ConfirmDeleteModal } from './ConfirmDeleteModal';
 import { SubscriptionsCalendar } from './SubscriptionsCalendar';
-import { Badge, Button, Card, Input, FormField, IconButton } from './ui';
+import { Badge, Button, Card, Input, FormField, IconButton, SegmentedControl } from './ui';
 import { useDataStore } from '../stores/dataStore';
 import { useNow } from '../hooks/useNow';
 import { formatDateEU } from '../lib/utils';
@@ -63,7 +63,7 @@ const STATE_RANK: Record<SubscriptionState, number> = {
 };
 
 const textareaClass =
-  'w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-lg outline-none focus:ring-1 focus:ring-zinc-400 text-base md:text-sm text-zinc-900 dark:text-white resize-none';
+  'w-full px-3 py-2 bg-surface-muted border border-line-control rounded-lg outline-none focus:ring-1 focus:ring-focus text-base md:text-sm text-fg resize-none';
 
 /** Accepts "59,99" as well as "59.99"; NaN for anything else. */
 function parseAmount(text: string): number {
@@ -184,18 +184,18 @@ export const SubscriptionsTool: React.FC = () => {
 
   return (
     <div className="h-full flex flex-col">
-      <div className="flex-shrink-0 border-b border-zinc-200 dark:border-zinc-800 px-4 md:px-6 py-3">
+      <div className="flex-shrink-0 border-b border-line px-4 md:px-6 py-3">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2">
             <button
               onClick={() => navigate('/tools')}
-              className="p-1.5 -ml-1.5 rounded-md text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              className="p-1.5 -ml-1.5 rounded-md text-fg-muted hover:text-fg hover:bg-surface-strong"
               title="Back to Tools"
             >
               <ArrowLeft size={18} />
             </button>
             <h1 className="text-lg font-semibold flex items-center gap-2">
-              <CreditCard size={18} className="text-zinc-500" />
+              <CreditCard size={18} className="text-fg-muted" />
               Subscriptions
               {dueSoonCount > 0 && (
                 <Badge color="amber" className="ml-1">
@@ -212,23 +212,16 @@ export const SubscriptionsTool: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 mt-3">
-          <div className="flex items-center gap-0.5 p-0.5 rounded-lg bg-zinc-100 dark:bg-zinc-900">
-            {VIEWS.map((entry) => (
-              <button
-                key={entry.key}
-                onClick={() => setView(entry.key)}
-                aria-pressed={view === entry.key}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
-                  view === entry.key
-                    ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm'
-                    : 'text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white'
-                }`}
-              >
-                <entry.icon size={13} />
-                {entry.label}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            options={VIEWS.map((entry) => ({
+              value: entry.key,
+              label: entry.label,
+              icon: <entry.icon size={13} />,
+            }))}
+            value={view}
+            onChange={setView}
+            aria-label="View"
+          />
 
           {/* Searching and narrowing by state are list controls; the calendar
               draws the month whole, and hiding rows from it would only leave
@@ -238,7 +231,7 @@ export const SubscriptionsTool: React.FC = () => {
               <div className="relative w-56">
                 <Search
                   size={14}
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none"
                 />
                 <Input
                   value={search}
@@ -255,9 +248,7 @@ export const SubscriptionsTool: React.FC = () => {
                     key={entry.key}
                     onClick={() => setFilter(entry.key)}
                     className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
-                      filter === entry.key
-                        ? 'bg-zinc-200/70 dark:bg-zinc-800 text-zinc-900 dark:text-white'
-                        : 'text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white'
+                      filter === entry.key ? 'bg-surface-stronger text-fg' : 'text-fg-muted hover:text-fg'
                     }`}
                   >
                     {entry.label}
@@ -266,7 +257,7 @@ export const SubscriptionsTool: React.FC = () => {
               </div>
 
               {filtersActive && (
-                <span className="ml-auto text-xs text-zinc-400 whitespace-nowrap">
+                <span className="ml-auto text-xs text-fg-subtle whitespace-nowrap">
                   {rows.length} of {allRows.length}
                 </span>
               )}
@@ -283,22 +274,22 @@ export const SubscriptionsTool: React.FC = () => {
             <div className="px-4 md:px-6 pt-4 pb-2 grid grid-cols-2 lg:grid-cols-4 gap-3">
               {spend.map((entry) => (
                 <Card key={entry.currency} padding="sm">
-                  <p className="text-[0.625rem] font-semibold uppercase tracking-wider text-zinc-400">
+                  <p className="text-micro font-semibold uppercase tracking-wider text-fg-subtle">
                     {entry.currency} · {entry.count} recurring
                   </p>
-                  <p className="text-lg font-semibold text-zinc-900 dark:text-white">
+                  <p className="text-lg font-semibold text-fg">
                     {formatMoney(entry.monthly, entry.currency)}
-                    <span className="text-xs font-normal text-zinc-500"> / month</span>
+                    <span className="text-xs font-normal text-fg-muted"> / month</span>
                   </p>
-                  <p className="text-xs text-zinc-500">{formatMoney(entry.yearly, entry.currency)} / year</p>
+                  <p className="text-xs text-fg-muted">{formatMoney(entry.yearly, entry.currency)} / year</p>
                 </Card>
               ))}
               <Card padding="sm">
-                <p className="text-[0.625rem] font-semibold uppercase tracking-wider text-zinc-400">
+                <p className="text-micro font-semibold uppercase tracking-wider text-fg-subtle">
                   Next {DUE_SOON_DAYS} days
                 </p>
-                <p className="text-lg font-semibold text-zinc-900 dark:text-white">{dueSoonCount + overdueCount}</p>
-                <p className={`text-xs ${overdueCount > 0 ? 'text-red-600 dark:text-red-400' : 'text-zinc-500'}`}>
+                <p className="text-lg font-semibold text-fg">{dueSoonCount + overdueCount}</p>
+                <p className={`text-xs ${overdueCount > 0 ? 'text-danger' : 'text-fg-muted'}`}>
                   {overdueCount > 0 ? `${overdueCount} already overdue` : 'payments due'}
                 </p>
               </Card>
@@ -307,8 +298,8 @@ export const SubscriptionsTool: React.FC = () => {
 
           {rows.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center px-6">
-              <CreditCard size={32} className="text-zinc-300 dark:text-zinc-700 mb-3" />
-              <p className="text-sm text-zinc-500">
+              <CreditCard size={32} className="text-fg-faint mb-3" />
+              <p className="text-sm text-fg-muted">
                 {subscriptions.length === 0 ? 'No subscriptions recorded yet.' : 'Nothing matches these filters.'}
               </p>
               {filtersActive && (
@@ -319,8 +310,8 @@ export const SubscriptionsTool: React.FC = () => {
             </div>
           ) : (
             <table className="w-full text-sm">
-              <thead className="sticky top-0 bg-white dark:bg-black border-b border-zinc-200 dark:border-zinc-800">
-                <tr className="text-left text-xs text-zinc-500">
+              <thead className="sticky top-0 bg-canvas border-b border-line">
+                <tr className="text-left text-xs text-fg-muted">
                   <th className="px-3 py-2 font-medium">Service</th>
                   <th className="px-3 py-2 font-medium">Amount</th>
                   <th className="px-3 py-2 font-medium">Next payment</th>
@@ -333,17 +324,17 @@ export const SubscriptionsTool: React.FC = () => {
                 {rows.map(({ item, state, days }) => {
                   const owner = item.ownerId ? memberById.get(item.ownerId) : undefined;
                   const badge = SUBSCRIPTION_STATE_BADGE[state];
-                  const dateClass = item.status === 'active' ? countdownClass(days, DUE_SOON_DAYS) : 'text-zinc-500';
+                  const dateClass = item.status === 'active' ? countdownClass(days, DUE_SOON_DAYS) : 'text-fg-muted';
                   return (
                     <tr
                       key={item.id}
                       onClick={() => setDetailId(item.id)}
-                      className="border-b border-zinc-100 dark:border-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-900/50 cursor-pointer transition-colors"
+                      className="border-b border-line-subtle hover:bg-surface-hover cursor-pointer transition-colors"
                     >
-                      <td className="px-3 py-2 text-zinc-900 dark:text-white">{item.serviceName}</td>
+                      <td className="px-3 py-2 text-fg">{item.serviceName}</td>
                       <td className="px-3 py-2 whitespace-nowrap">
-                        <span className="text-zinc-900 dark:text-white">{formatMoney(item.amount, item.currency)}</span>
-                        <span className="text-[0.625rem] text-zinc-400 ml-1">
+                        <span className="text-fg">{formatMoney(item.amount, item.currency)}</span>
+                        <span className="text-micro text-fg-subtle ml-1">
                           {BILLING_PERIOD_SUFFIX[item.billingPeriod]}
                         </span>
                       </td>
@@ -351,10 +342,10 @@ export const SubscriptionsTool: React.FC = () => {
                         {item.nextPaymentDate ? (
                           <>
                             <span className={dateClass}>{formatDateEU(item.nextPaymentDate)}</span>
-                            <span className="block text-[0.625rem] text-zinc-400">{describeCountdown(days)}</span>
+                            <span className="block text-micro text-fg-subtle">{describeCountdown(days)}</span>
                           </>
                         ) : (
-                          <span className="text-zinc-400">—</span>
+                          <span className="text-fg-subtle">—</span>
                         )}
                       </td>
                       <td className="px-3 py-2 hidden lg:table-cell">
@@ -364,7 +355,7 @@ export const SubscriptionsTool: React.FC = () => {
                             <span className="truncate">{owner.name}</span>
                           </span>
                         ) : (
-                          <span className="text-zinc-400">—</span>
+                          <span className="text-fg-subtle">—</span>
                         )}
                       </td>
                       <td className="px-3 py-2">
@@ -520,13 +511,11 @@ const SubscriptionDetailModal: React.FC<SubscriptionDetailModalProps> = ({
           <Detail label="Owner" value={memberName(subscription.ownerId) || '—'} />
         </div>
 
-        {subscription.notes && (
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 whitespace-pre-wrap">{subscription.notes}</p>
-        )}
+        {subscription.notes && <p className="text-sm text-fg-muted whitespace-pre-wrap">{subscription.notes}</p>}
 
         <div>
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Payment history</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-fg-muted">Payment history</h3>
             {subscription.status === 'active' && (
               <Button size="sm" variant="ghost" onClick={onMarkPaid}>
                 <CircleCheck size={14} className="mr-1.5" />
@@ -535,25 +524,20 @@ const SubscriptionDetailModal: React.FC<SubscriptionDetailModalProps> = ({
             )}
           </div>
           {payments === null ? (
-            <p className="text-sm text-zinc-400">Loading…</p>
+            <p className="text-sm text-fg-subtle">Loading…</p>
           ) : payments.length === 0 ? (
-            <p className="text-sm text-zinc-400">No payments recorded yet.</p>
+            <p className="text-sm text-fg-subtle">No payments recorded yet.</p>
           ) : (
             <ul className="space-y-2">
               {payments.map((payment) => (
-                <li
-                  key={payment.id}
-                  className="text-sm border-l-2 border-zinc-200 dark:border-zinc-800 pl-3 py-0.5 flex items-start gap-2"
-                >
+                <li key={payment.id} className="text-sm border-l-2 border-line pl-3 py-0.5 flex items-start gap-2">
                   <div className="flex-1 min-w-0 flex flex-wrap gap-x-2">
-                    <span className="font-medium text-zinc-900 dark:text-white">
-                      {formatMoney(payment.amount, payment.currency)}
-                    </span>
-                    <span className="text-xs text-zinc-500">
+                    <span className="font-medium text-fg">{formatMoney(payment.amount, payment.currency)}</span>
+                    <span className="text-xs text-fg-muted">
                       {formatDateEU(payment.paidAt)}
                       {memberName(payment.recordedBy) ? ` · ${memberName(payment.recordedBy)}` : ''}
                     </span>
-                    {payment.note && <span className="text-xs text-zinc-400 w-full">{payment.note}</span>}
+                    {payment.note && <span className="text-xs text-fg-subtle w-full">{payment.note}</span>}
                   </div>
                   <IconButton
                     size="sm"
@@ -569,7 +553,7 @@ const SubscriptionDetailModal: React.FC<SubscriptionDetailModalProps> = ({
               ))}
             </ul>
           )}
-          <p className="text-[0.625rem] text-zinc-400 mt-2">
+          <p className="text-micro text-fg-subtle mt-2">
             Deleting a payment does not move the next payment date back — edit the date instead.
           </p>
         </div>
@@ -580,8 +564,8 @@ const SubscriptionDetailModal: React.FC<SubscriptionDetailModalProps> = ({
 
 const Detail: React.FC<{ label: string; value: string }> = ({ label, value }) => (
   <div className="min-w-0">
-    <p className="text-[0.625rem] font-semibold uppercase tracking-wider text-zinc-400">{label}</p>
-    <p className="text-zinc-900 dark:text-white truncate" title={value}>
+    <p className="text-micro font-semibold uppercase tracking-wider text-fg-subtle">{label}</p>
+    <p className="text-fg truncate" title={value}>
       {value}
     </p>
   </div>
@@ -652,7 +636,7 @@ const MarkPaidModal: React.FC<MarkPaidModalProps> = ({ subscription, onClose, on
         <FormField label="Note">
           <Input value={note} placeholder="Invoice number, card used…" onChange={(e) => setNote(e.target.value)} />
         </FormField>
-        <p className="text-xs text-zinc-500">
+        <p className="text-xs text-fg-muted">
           {projected
             ? `Next payment moves to ${formatDateEU(projected)}.`
             : 'One-time purchase: nothing further will be scheduled.'}
@@ -773,7 +757,7 @@ const SubscriptionFormModal: React.FC<SubscriptionFormModalProps> = ({ item, mem
             onChange={(value) => update({ nextPaymentDate: value || null })}
             placeholder="Nothing scheduled"
           />
-          <p className="text-xs text-zinc-500 mt-1">“Mark as paid” moves this forward by one billing cycle.</p>
+          <p className="text-xs text-fg-muted mt-1">“Mark as paid” moves this forward by one billing cycle.</p>
         </FormField>
 
         <FormField label="Owner">

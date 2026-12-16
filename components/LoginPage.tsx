@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { toast } from 'sonner';
 import { Eye, EyeOff, ArrowRight, ArrowLeft } from './icons';
 import { supabase } from '../lib/supabase';
-import { AlertBanner } from './AlertBanner';
+import { AlertBanner } from './ui/AlertBanner';
 import { ClockSkewBanner } from './ClockSkewBanner';
 import { Button, Input, FormField, Card } from './ui';
 import { useUiStore } from '../stores/uiStore';
@@ -101,20 +101,20 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin, mode: initialMode = 'log
   };
 
   return (
-    <div className="min-h-screen w-full bg-zinc-50 dark:bg-black flex flex-col transition-colors duration-300">
+    <div className="min-h-screen w-full bg-surface-muted flex flex-col transition-colors duration-300">
       <ClockSkewBanner />
       <div className="flex-1 flex items-center justify-center p-4">
         <Card className="w-full max-w-md shadow-xl p-8 animate-pop-in">
           <div className="text-center mb-8">
             <img src="/logo.svg" alt="Logo" className="w-12 h-12 rounded-lg mx-auto mb-4" />
-            <h1 className="text-2xl font-bold text-zinc-900 dark:text-white tracking-tight">
+            <h1 className="text-2xl font-bold text-fg tracking-tight">
               {currentMode === 'set-password'
                 ? 'Set Your Password'
                 : currentMode === 'reset-password'
                   ? 'Reset Password'
                   : 'Welcome back'}
             </h1>
-            <p className="text-sm text-zinc-500 mt-2">
+            <p className="text-sm text-fg-muted mt-2">
               {currentMode === 'set-password'
                 ? 'Create a password to complete your account setup'
                 : currentMode === 'reset-password'
@@ -158,7 +158,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin, mode: initialMode = 'log
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center text-fg-subtle hover:text-fg-secondary"
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -188,7 +188,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin, mode: initialMode = 'log
                     setError(null);
                     setCurrentMode('reset-password');
                   }}
-                  className="text-xs font-medium text-zinc-900 dark:text-white hover:underline py-1"
+                  className="text-xs font-medium text-fg hover:underline py-1"
                 >
                   Forgot password?
                 </button>

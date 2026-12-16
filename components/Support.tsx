@@ -14,11 +14,11 @@ import {
   Inbox,
   MessageSquare,
 } from './icons';
-import { Avatar } from './Avatar';
+import { Avatar } from './ui/Avatar';
 import { Badge } from './ui/Badge';
 import { Button, IconButton } from './ui/Button';
 import { CustomSelect, type SelectOption } from './CustomSelect';
-import { AlertBanner } from './AlertBanner';
+import { AlertBanner } from './ui/AlertBanner';
 import { useAuthStore } from '../stores/authStore';
 import { useDataStore } from '../stores/dataStore';
 import { useUiStore } from '../stores/uiStore';
@@ -45,7 +45,7 @@ const StatusBadge: React.FC<{ status: TicketStatus }> = ({ status }) => {
 };
 
 const PriorityDot: React.FC<{ priority: Priority; withLabel?: boolean }> = ({ priority, withLabel }) => (
-  <span className="inline-flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+  <span className="inline-flex items-center gap-1.5 text-xs text-fg-muted">
     <span className={`w-2 h-2 rounded-full ${PRIORITY_DOT[priority] || 'bg-zinc-400'}`} />
     {withLabel && <span className="capitalize">{priority}</span>}
   </span>
@@ -171,16 +171,14 @@ const TicketDetail: React.FC<TicketDetailProps> = ({
   return (
     <div className="flex flex-col h-full min-h-0">
       {/* Header */}
-      <div className="flex-shrink-0 border-b border-zinc-200 dark:border-zinc-800 px-4 md:px-6 py-3 space-y-3">
+      <div className="flex-shrink-0 border-b border-line px-4 md:px-6 py-3 space-y-3">
         <div className="flex items-start gap-2">
           <IconButton size="sm" className="md:hidden -ml-1" onClick={onBack} aria-label="Back">
             <ArrowLeft size={18} />
           </IconButton>
           <div className="min-w-0 flex-1">
-            <h2 className="text-base md:text-lg font-semibold text-zinc-900 dark:text-white break-words">
-              {ticket.title}
-            </h2>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <h2 className="text-base md:text-lg font-semibold text-fg break-words">{ticket.title}</h2>
+            <p className="text-xs text-fg-subtle mt-0.5">
               {TICKET_CATEGORY_META[ticket.category].label} · reported by {memberName(ticket.reporterId)} ·{' '}
               {formatRelativeTime(ticket.createdAt)}
             </p>
@@ -195,7 +193,7 @@ const TicketDetail: React.FC<TicketDetailProps> = ({
                   onBack();
                 }
               }}
-              className="hover:text-red-600 dark:hover:text-red-400"
+              className="hover:text-danger"
             >
               <Trash2 size={16} />
             </IconButton>
@@ -247,7 +245,7 @@ const TicketDetail: React.FC<TicketDetailProps> = ({
               <PriorityDot priority={ticket.priority} withLabel />
               <Badge color="zinc">{TICKET_CATEGORY_META[ticket.category].label}</Badge>
               {ticket.assigneeId && (
-                <span className="inline-flex items-center gap-1.5 text-xs text-zinc-500">
+                <span className="inline-flex items-center gap-1.5 text-xs text-fg-muted">
                   <Avatar src={memberAvatar(ticket.assigneeId)} alt={memberName(ticket.assigneeId) || ''} size="xs" />
                   {memberName(ticket.assigneeId)}
                 </span>
@@ -290,9 +288,7 @@ const TicketDetail: React.FC<TicketDetailProps> = ({
         )}
 
         {ticket.description && (
-          <p className="text-sm text-zinc-700 dark:text-zinc-300 whitespace-pre-wrap break-words">
-            {ticket.description}
-          </p>
+          <p className="text-sm text-fg-secondary whitespace-pre-wrap break-words">{ticket.description}</p>
         )}
 
         {ticket.attachments.length > 0 && (
@@ -303,7 +299,7 @@ const TicketDetail: React.FC<TicketDetailProps> = ({
                   <img
                     src={a.url}
                     alt={a.name}
-                    className="w-24 h-24 rounded-lg object-cover border border-zinc-200 dark:border-zinc-700 hover:opacity-90 transition-opacity"
+                    className="w-24 h-24 rounded-lg object-cover border border-line-control hover:opacity-90 transition-opacity"
                   />
                 </a>
               ) : (
@@ -312,9 +308,9 @@ const TicketDetail: React.FC<TicketDetailProps> = ({
                   href={a.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 text-sm text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-line-control text-sm text-fg-secondary hover:bg-surface-hover"
                 >
-                  <FileText size={15} className="text-zinc-400" />{' '}
+                  <FileText size={15} className="text-fg-subtle" />{' '}
                   <span className="truncate max-w-[160px]">{a.name}</span>
                 </a>
               ),
@@ -323,14 +319,14 @@ const TicketDetail: React.FC<TicketDetailProps> = ({
         )}
 
         {/* Conversation */}
-        <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3 flex items-center gap-1.5">
+        <div className="pt-2 border-t border-line-subtle">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-fg-subtle mb-3 flex items-center gap-1.5">
             <MessageSquare size={13} /> Conversation
           </h3>
           {loadingComments ? (
-            <p className="text-sm text-zinc-400">Loading…</p>
+            <p className="text-sm text-fg-subtle">Loading…</p>
           ) : comments.length === 0 ? (
-            <p className="text-sm text-zinc-400">No replies yet. Add details or ask a question below.</p>
+            <p className="text-sm text-fg-subtle">No replies yet. Add details or ask a question below.</p>
           ) : (
             <div className="space-y-4">
               {comments.map((c) => (
@@ -338,10 +334,10 @@ const TicketDetail: React.FC<TicketDetailProps> = ({
                   <Avatar src={c.userAvatar} alt={c.userName || ''} size="sm" className="mt-0.5" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-sm font-medium text-zinc-800 dark:text-zinc-200">{c.userName}</span>
-                      <span className="text-[0.6875rem] text-zinc-400">{formatRelativeTime(c.createdAt)}</span>
+                      <span className="text-sm font-medium text-fg-secondary">{c.userName}</span>
+                      <span className="text-caption text-fg-subtle">{formatRelativeTime(c.createdAt)}</span>
                     </div>
-                    <p className="text-sm text-zinc-700 dark:text-zinc-300 whitespace-pre-wrap break-words">
+                    <p className="text-sm text-fg-secondary whitespace-pre-wrap break-words">
                       {renderCommentContent(c.content, members)}
                     </p>
                   </div>
@@ -355,7 +351,7 @@ const TicketDetail: React.FC<TicketDetailProps> = ({
 
       {/* Composer */}
       <div
-        className="flex-shrink-0 border-t border-zinc-200 dark:border-zinc-800 p-3 md:px-6 safe-b"
+        className="flex-shrink-0 border-t border-line p-3 md:px-6 safe-b"
         style={keyboardInset ? { paddingBottom: keyboardInset } : undefined}
       >
         <div className="flex items-end gap-2">
@@ -372,7 +368,7 @@ const TicketDetail: React.FC<TicketDetailProps> = ({
             name="ticket-reply"
             placeholder="Write a reply…  (@ to mention)"
             {...noAutofillProseProps}
-            className="min-w-0 flex-1 px-3 py-2 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-lg outline-none focus:ring-1 focus:ring-zinc-400 text-base md:text-sm text-zinc-900 dark:text-white resize-none max-h-32"
+            className="min-w-0 flex-1 px-3 py-2 bg-surface-muted border border-line-control rounded-lg outline-none focus:ring-1 focus:ring-focus text-base md:text-sm text-fg resize-none max-h-32"
           />
           <Button
             variant="primary"
@@ -440,13 +436,13 @@ export default function Support() {
     <div className="h-full flex">
       {/* List rail */}
       <div
-        className={`w-full md:w-80 lg:w-96 flex-shrink-0 border-r border-zinc-200 dark:border-zinc-800 flex-col bg-white dark:bg-zinc-950 ${
+        className={`w-full md:w-80 lg:w-96 flex-shrink-0 border-r border-line flex-col bg-surface ${
           selected ? 'hidden md:flex' : 'flex'
         }`}
       >
-        <div className="flex-shrink-0 px-4 py-3 border-b border-zinc-200 dark:border-zinc-800">
+        <div className="flex-shrink-0 px-4 py-3 border-b border-line">
           <div className="flex items-center justify-between mb-3">
-            <h1 className="flex items-center gap-2 text-base font-semibold text-zinc-900 dark:text-white">
+            <h1 className="flex items-center gap-2 text-base font-semibold text-fg">
               <EmergencyHome size={18} /> {admin ? 'Support' : 'My tickets'}
             </h1>
             <Button size="sm" variant="primary" onClick={() => setIsNewTicketModalOpen(true)}>
@@ -454,7 +450,7 @@ export default function Support() {
             </Button>
           </div>
           <div className="relative">
-            <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-400" />
+            <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -462,7 +458,7 @@ export default function Support() {
               enterKeyHint="search"
               placeholder="Search tickets…"
               {...noAutofillProps}
-              className="w-full pl-8 pr-3 py-1.5 bg-zinc-100 dark:bg-zinc-800/50 border-none rounded-md text-sm outline-none focus:ring-1 focus:ring-zinc-300 dark:focus:ring-zinc-600"
+              className="w-full pl-8 pr-3 py-1.5 bg-surface-strong border-none rounded-md text-sm outline-none focus:ring-1 focus:ring-zinc-300 dark:focus:ring-zinc-600"
             />
           </div>
           <div className="flex gap-1 mt-2 overflow-x-auto -mx-1 px-1 pb-[5px] custom-scrollbar">
@@ -474,13 +470,11 @@ export default function Support() {
                   key={t.key}
                   onClick={() => setStatusFilter(t.key)}
                   className={`flex-shrink-0 px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
-                    active
-                      ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900'
-                      : 'text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                    active ? 'bg-surface-inverse text-fg-inverse' : 'text-fg-muted hover:bg-surface-strong'
                   }`}
                 >
                   {t.label}
-                  {count > 0 && <span className={`ml-1 ${active ? 'opacity-70' : 'text-zinc-400'}`}>{count}</span>}
+                  {count > 0 && <span className={`ml-1 ${active ? 'opacity-70' : 'text-fg-subtle'}`}>{count}</span>}
                 </button>
               );
             })}
@@ -489,9 +483,9 @@ export default function Support() {
 
         <div className="flex-1 overflow-y-auto custom-scrollbar">
           {visibleTickets.length === 0 ? (
-            <div className="flex flex-col items-center justify-center text-center h-full px-6 py-12 text-zinc-400">
+            <div className="flex flex-col items-center justify-center text-center h-full px-6 py-12 text-fg-subtle">
               <Inbox size={28} className="mb-3" />
-              <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+              <p className="text-sm font-medium text-fg-muted">
                 {tickets.length === 0 ? 'No tickets yet' : 'No tickets match'}
               </p>
               {tickets.length === 0 && (
@@ -511,15 +505,15 @@ export default function Support() {
                   key={t.id}
                   onClick={() => select(t.id)}
                   className={`w-full text-left px-4 py-3 border-b border-zinc-100 dark:border-zinc-800/70 transition-colors ${
-                    isActive ? 'bg-zinc-100 dark:bg-zinc-800/60' : 'hover:bg-zinc-50 dark:hover:bg-zinc-900'
+                    isActive ? 'bg-zinc-100 dark:bg-zinc-800/60' : 'hover:bg-surface-muted'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <StatusBadge status={t.status} />
                     <PriorityDot priority={t.priority} />
                   </div>
-                  <p className="text-sm font-medium text-zinc-800 dark:text-zinc-100 truncate">{t.title}</p>
-                  <p className="text-[0.6875rem] text-zinc-400 mt-0.5 truncate">
+                  <p className="text-sm font-medium text-fg truncate">{t.title}</p>
+                  <p className="text-caption text-fg-subtle mt-0.5 truncate">
                     {TICKET_CATEGORY_META[t.category].label}
                     {admin && ` · ${memberName(t.reporterId)}`} · {formatRelativeTime(t.updatedAt || t.createdAt)}
                   </p>
@@ -531,7 +525,7 @@ export default function Support() {
       </div>
 
       {/* Detail */}
-      <div className={`flex-1 min-w-0 flex-col bg-white dark:bg-zinc-950 ${selected ? 'flex' : 'hidden md:flex'}`}>
+      <div className={`flex-1 min-w-0 flex-col bg-surface ${selected ? 'flex' : 'hidden md:flex'}`}>
         {selected ? (
           <TicketDetail
             key={selected.id}
@@ -543,7 +537,7 @@ export default function Support() {
             onBack={() => select(null)}
           />
         ) : (
-          <div className="flex flex-col items-center justify-center h-full text-center text-zinc-400 px-6">
+          <div className="flex flex-col items-center justify-center h-full text-center text-fg-subtle px-6">
             <EmergencyHome size={36} className="mb-3" />
             <p className="text-sm">{selectedId ? 'Ticket not found' : 'Select a ticket to view the conversation'}</p>
           </div>

@@ -118,16 +118,16 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
     <div
       key={`${group?.teamId || 'flat'}-${opt.value}`}
       onClick={() => toggleSelection(opt.value, group)}
-      className={`px-2 py-1.5 rounded text-sm cursor-pointer flex items-center hover:bg-zinc-100 dark:hover:bg-zinc-800 ${filterStyle ? 'gap-2' : 'justify-between'} ${selected.includes(opt.value) ? 'bg-zinc-50 dark:bg-zinc-800/50 font-semibold' : opt.value === highlightValue ? 'bg-blue-50 dark:bg-blue-900/20' : ''}`}
+      className={`px-2 py-1.5 rounded text-sm cursor-pointer flex items-center hover:bg-surface-strong ${filterStyle ? 'gap-2' : 'justify-between'} ${selected.includes(opt.value) ? 'bg-surface-hover font-semibold' : opt.value === highlightValue ? 'bg-info-soft' : ''}`}
     >
       {filterStyle &&
         (selected.includes(opt.value) ? (
-          <CheckSquare size={16} className="flex-shrink-0 text-zinc-900 dark:text-white" />
+          <CheckSquare size={16} className="flex-shrink-0 text-fg" />
         ) : (
-          <Square size={16} className="flex-shrink-0 text-zinc-400" />
+          <Square size={16} className="flex-shrink-0 text-fg-subtle" />
         ))}
       <span className={filterStyle ? 'truncate' : undefined}>{opt.label}</span>
-      {!filterStyle && selected.includes(opt.value) && <Check size={12} className="text-black dark:text-white" />}
+      {!filterStyle && selected.includes(opt.value) && <Check size={12} className="text-fg" />}
     </div>
   );
 
@@ -142,10 +142,10 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
     <div className={`relative space-y-1 ${className}`} ref={triggerRef}>
       {label && (
         <div>
-          <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+          <label className="text-xs font-medium text-fg-muted flex items-center gap-1.5">
             <Icon size={12} /> {label}
           </label>
-          {hint && <p className="text-[0.625rem] text-zinc-400 dark:text-zinc-500 mt-0.5">{hint}</p>}
+          {hint && <p className="text-micro text-fg-subtle mt-0.5">{hint}</p>}
         </div>
       )}
       {renderTrigger ? (
@@ -166,24 +166,24 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
           title={selected.length > 0 ? selectedLabels.join(', ') : undefined}
           className={`w-full min-h-[2rem] pl-2 pr-7 py-1.5 rounded-lg border text-sm cursor-pointer flex items-center gap-1.5 relative transition-colors ${
             selected.length > 0
-              ? 'bg-zinc-100 border-zinc-300 dark:bg-zinc-800 dark:border-zinc-600'
-              : 'bg-white border-zinc-200 hover:bg-zinc-50 dark:bg-zinc-800 dark:border-zinc-700'
+              ? 'bg-surface-strong border-line-strong'
+              : 'bg-surface-raised border-line-control hover:bg-zinc-50'
           }`}
         >
-          <CheckSquare size={14} className="flex-shrink-0 text-zinc-400" />
+          <CheckSquare size={14} className="flex-shrink-0 text-fg-subtle" />
           {selected.length === 0 ? (
-            <span className="truncate text-zinc-400">{placeholder}</span>
+            <span className="truncate text-fg-subtle">{placeholder}</span>
           ) : (
             <>
-              <span className="truncate text-zinc-900 dark:text-zinc-100">{selectedLabels[0]}</span>
+              <span className="truncate text-fg">{selectedLabels[0]}</span>
               {selected.length > 1 && (
-                <span className="flex-shrink-0 rounded-full bg-zinc-900 px-1.5 text-[0.625rem] font-semibold leading-4 text-white dark:bg-white dark:text-zinc-900">
+                <span className="flex-shrink-0 rounded-full bg-surface-inverse px-1.5 text-micro font-semibold leading-4 text-fg-inverse">
                   +{selected.length - 1}
                 </span>
               )}
             </>
           )}
-          <div className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-400">
+          <div className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-fg-subtle">
             <ChevronDown size={12} />
           </div>
         </div>
@@ -192,11 +192,11 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
           onClick={toggle}
           className={
             compact
-              ? 'w-full min-h-[1.5rem] px-1.5 py-0.5 rounded text-xs cursor-pointer flex flex-col gap-0.5 items-start transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800 relative'
-              : 'w-full min-h-[2rem] pl-2 pr-8 py-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-sm cursor-pointer flex flex-wrap gap-1 items-center transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800 relative'
+              ? 'w-full min-h-[1.5rem] px-1.5 py-0.5 rounded text-xs cursor-pointer flex flex-col gap-0.5 items-start transition-colors hover:bg-surface-strong relative'
+              : 'w-full min-h-[2rem] pl-2 pr-8 py-2 bg-surface-raised border border-line-control rounded-lg text-sm cursor-pointer flex flex-wrap gap-1 items-center transition-colors hover:bg-surface-hover relative'
           }
         >
-          {selected.length === 0 && <span className="text-zinc-400">{placeholder}</span>}
+          {selected.length === 0 && <span className="text-fg-subtle">{placeholder}</span>}
           {(() => {
             const visible = maxVisible != null && !isOpen ? selected.slice(0, maxVisible) : selected;
             const hiddenCount = maxVisible != null && !isOpen ? Math.max(0, selected.length - maxVisible) : 0;
@@ -208,7 +208,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
                   return (
                     <span
                       key={val}
-                      className="bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded text-[0.6875rem] md:text-[0.625rem] flex items-center gap-1 font-medium border border-zinc-200 dark:border-zinc-700"
+                      className="bg-surface-strong px-1.5 py-0.5 rounded text-caption md:text-micro flex items-center gap-1 font-medium border border-line-control"
                     >
                       {optionLabel}
                       <button
@@ -224,7 +224,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
                   );
                 })}
                 {hiddenCount > 0 && (
-                  <span className="text-[0.6875rem] md:text-[0.625rem] font-medium text-zinc-500 dark:text-zinc-400 px-1 py-0.5">
+                  <span className="text-caption md:text-micro font-medium text-fg-muted px-1 py-0.5">
                     +{hiddenCount}
                   </span>
                 )}
@@ -232,7 +232,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
             );
           })()}
           {!compact && (
-            <div className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-400">
+            <div className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-fg-subtle">
               <ChevronDown size={12} />
             </div>
           )}
@@ -252,18 +252,18 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
               maxHeight: dropdownPos.maxHeight,
               transform: dropdownPos.flipUp ? 'translateY(-100%)' : undefined,
             }}
-            className="bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg shadow-lg z-[10000] overflow-hidden flex flex-col"
+            className="bg-surface-raised border border-line-control rounded-lg shadow-lg z-popover overflow-hidden flex flex-col"
           >
             {searchable && (
-              <div className="sticky top-0 z-10 p-1.5 bg-white dark:bg-zinc-800 border-b border-zinc-100 dark:border-zinc-700 flex-shrink-0">
+              <div className="sticky top-0 z-10 p-1.5 bg-surface-raised border-b border-line-subtle flex-shrink-0">
                 <div className="relative">
-                  <Search size={14} className="absolute left-2 top-1/2 -translate-y-1/2 text-zinc-400" />
+                  <Search size={14} className="absolute left-2 top-1/2 -translate-y-1/2 text-fg-subtle" />
                   <input
                     ref={setSearchInputRef}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search..."
-                    className="w-full pl-7 pr-7 py-1.5 text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded outline-none focus:ring-1 focus:ring-zinc-400"
+                    className="w-full pl-7 pr-7 py-1.5 text-xs bg-surface-muted border border-line-control rounded outline-none focus:ring-1 focus:ring-focus"
                     onClick={(e) => e.stopPropagation()}
                   />
                   {searchQuery && (
@@ -273,7 +273,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
                         setSearchQuery('');
                         searchInputRef.current?.focus();
                       }}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-fg-subtle hover:text-zinc-600"
                     >
                       <X size={10} />
                     </button>
@@ -284,7 +284,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
             <div className="overflow-y-auto p-1 flex-1">
               {filterStyle && (
                 <div className="flex items-center justify-between gap-2 px-2 pt-1.5 pb-1">
-                  <span className="text-[0.625rem] uppercase tracking-wider font-semibold text-zinc-400">
+                  <span className="text-micro uppercase tracking-wider font-semibold text-fg-subtle">
                     Select several
                   </span>
                   {selected.length > 0 && (
@@ -294,7 +294,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
                         e.stopPropagation();
                         onChange([]);
                       }}
-                      className="text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+                      className="text-xs font-medium text-fg-muted hover:text-fg"
                     >
                       Clear
                     </button>
@@ -302,13 +302,13 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
                 </div>
               )}
               {(filteredGroups ?? filteredOptions).length === 0 && searchQuery ? (
-                <div className="px-3 py-4 text-xs text-zinc-400 text-center">No results found</div>
+                <div className="px-3 py-4 text-xs text-fg-subtle text-center">No results found</div>
               ) : filteredGroups ? (
                 filteredGroups.map((group, gi) => (
                   <div key={group.teamId}>
-                    {gi > 0 && <div className="border-t border-zinc-100 dark:border-zinc-700 my-1" />}
+                    {gi > 0 && <div className="border-t border-line-subtle my-1" />}
                     <div
-                      className={`text-[0.625rem] uppercase tracking-wider font-semibold px-2 pt-2 pb-1 ${group.highlighted ? 'text-blue-500 dark:text-blue-400' : 'text-zinc-400'}`}
+                      className={`text-micro uppercase tracking-wider font-semibold px-2 pt-2 pb-1 ${group.highlighted ? 'text-info' : 'text-fg-subtle'}`}
                     >
                       {group.label}
                     </div>
@@ -319,11 +319,11 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
                 filteredOptions.map((opt) => renderOption(opt))
               )}
               {onAdd && (
-                <div className="border-t border-zinc-100 dark:border-zinc-800 mt-1 pt-1 p-1 flex gap-1">
+                <div className="border-t border-line-subtle mt-1 pt-1 p-1 flex gap-1">
                   <input
                     value={newItem}
                     onChange={(e) => setNewItem(e.target.value)}
-                    className="flex-1 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded px-2 py-1 text-xs outline-none focus:ring-1 focus:ring-zinc-400"
+                    className="flex-1 bg-surface-hover border border-line-control rounded px-2 py-1 text-xs outline-none focus:ring-1 focus:ring-focus"
                     placeholder="Add new..."
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' && newItem) {
@@ -339,7 +339,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
                         setNewItem('');
                       }
                     }}
-                    className="p-1 bg-black dark:bg-white text-white dark:text-black rounded hover:opacity-90"
+                    className="p-1 bg-surface-inverse text-fg-inverse rounded hover:opacity-90"
                   >
                     <Plus size={12} />
                   </button>

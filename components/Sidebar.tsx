@@ -63,11 +63,10 @@ const Sidebar: React.FC<SidebarProps> = ({
   // Icon rendering uses the shared IconComponent
   const isRelatedOnly = useAuthStore((s) => s.currentUser?.accessScope === 'related_only');
 
-  const activeClass = 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900';
-  const inactiveClass =
-    'text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50';
-  const activeBadgeClass = 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100';
-  const inactiveBadgeClass = 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300';
+  const activeClass = 'bg-surface-inverse text-fg-inverse';
+  const inactiveClass = 'text-fg-muted hover:text-fg hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50';
+  const activeBadgeClass = 'bg-surface text-fg';
+  const inactiveBadgeClass = 'bg-surface-stronger text-fg-secondary';
 
   const sidebarWidth = isCollapsed ? 'w-16' : 'w-72';
   const mobileClass = isMobileOpen ? 'translate-x-0' : '-translate-x-full';
@@ -98,7 +97,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       )}
 
       <aside
-        className={`fixed md:static inset-y-0 left-0 z-40 bg-zinc-50 dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-800 flex flex-col transition-all duration-300 safe-t ${sidebarWidth} ${mobileClass} md:translate-x-0`}
+        className={`fixed md:static inset-y-0 left-0 z-40 bg-surface-muted border-r border-line flex flex-col transition-all duration-300 safe-t ${sidebarWidth} ${mobileClass} md:translate-x-0`}
       >
         <div
           className={`p-4 flex items-center ${isCollapsed ? 'justify-center flex-col gap-4' : 'justify-between'} h-16 relative`}
@@ -107,7 +106,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           <button
             onClick={() => setIsMobileOpen(false)}
             aria-label="Close menu"
-            className="md:hidden absolute top-3 right-3 w-10 h-10 flex items-center justify-center hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-full text-zinc-500"
+            className="md:hidden absolute top-3 right-3 w-10 h-10 flex items-center justify-center hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-full text-fg-muted"
           >
             <X size={20} />
           </button>
@@ -125,9 +124,9 @@ const Sidebar: React.FC<SidebarProps> = ({
                 }}
               />
               {/* Fallback div if logo missing */}
-              <div className="w-6 h-6 bg-zinc-900 dark:bg-zinc-100 rounded-sm flex-shrink-0 hidden"></div>
+              <div className="w-6 h-6 bg-surface-inverse rounded-sm flex-shrink-0 hidden"></div>
 
-              <span className="font-semibold text-sm tracking-tight text-zinc-900 dark:text-white uppercase leading-none whitespace-nowrap">
+              <span className="font-semibold text-sm tracking-tight text-fg uppercase leading-none whitespace-nowrap">
                 UNITIES
               </span>
             </div>
@@ -135,7 +134,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className={`hidden md:flex p-1.5 rounded-md hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-500 transition-colors flex-shrink-0 ${isCollapsed ? '' : 'absolute right-2 top-5'}`}
+            className={`hidden md:flex p-1.5 rounded-md hover:bg-zinc-200 dark:hover:bg-zinc-800 text-fg-muted transition-colors flex-shrink-0 ${isCollapsed ? '' : 'absolute right-2 top-5'}`}
           >
             {isCollapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
           </button>
@@ -146,7 +145,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           <div className="space-y-0.5">
             <button
               onClick={() => onChangeView('my-workspace')}
-              className={`w-full flex items-center gap-3 px-3 py-3 md:py-2 rounded-md text-sm font-medium transition-all focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${
+              className={`w-full flex items-center gap-3 px-3 py-3 md:py-2 rounded-md text-sm font-medium transition-all focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1 ${
                 currentView === 'my-workspace' ? activeClass : inactiveClass
               } ${isCollapsed ? 'justify-center px-0' : ''}`}
               title="My Workspace"
@@ -159,7 +158,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               </span>
               {!isCollapsed && (taskCounts['my-workspace'] || 0) > 0 && (
                 <span
-                  className={`ml-auto text-[0.625rem] font-medium px-1.5 py-0.5 rounded-full min-w-[1.25rem] text-center ${currentView === 'my-workspace' ? activeBadgeClass : inactiveBadgeClass}`}
+                  className={`ml-auto text-micro font-medium px-1.5 py-0.5 rounded-full min-w-[1.25rem] text-center ${currentView === 'my-workspace' ? activeBadgeClass : inactiveBadgeClass}`}
                 >
                   {taskCounts['my-workspace']}
                 </span>
@@ -169,7 +168,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               <>
                 <button
                   onClick={() => onChangeView('dashboard')}
-                  className={`w-full flex items-center gap-3 px-3 py-3 md:py-2 rounded-md text-sm font-medium transition-all focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${
+                  className={`w-full flex items-center gap-3 px-3 py-3 md:py-2 rounded-md text-sm font-medium transition-all focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1 ${
                     currentView === 'dashboard' ? activeClass : inactiveClass
                   } ${isCollapsed ? 'justify-center px-0' : ''}`}
                   title="Dashboard"
@@ -183,7 +182,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                 </button>
                 <button
                   onClick={() => onChangeView('schedule')}
-                  className={`w-full flex items-center gap-3 px-3 py-3 md:py-2 rounded-md text-sm font-medium transition-all focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${
+                  className={`w-full flex items-center gap-3 px-3 py-3 md:py-2 rounded-md text-sm font-medium transition-all focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1 ${
                     currentView === 'schedule' ? activeClass : inactiveClass
                   } ${isCollapsed ? 'justify-center px-0' : ''}`}
                   title="Schedule"
@@ -195,7 +194,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     Schedule
                   </span>
                   {!isCollapsed && isAdmin(userRole) && pendingAbsenceCount > 0 && (
-                    <span className="ml-auto min-w-[1.125rem] h-[1.125rem] flex items-center justify-center bg-amber-500 text-white text-[0.625rem] font-semibold rounded-full px-1">
+                    <span className="ml-auto min-w-[1.125rem] h-[1.125rem] flex items-center justify-center bg-amber-500 text-white text-micro font-semibold rounded-full px-1">
                       {pendingAbsenceCount}
                     </span>
                   )}
@@ -209,14 +208,14 @@ const Sidebar: React.FC<SidebarProps> = ({
             <div>
               <div className={`px-3 flex items-center justify-between mb-2 ${isCollapsed ? 'justify-center' : ''}`}>
                 {!isCollapsed && (
-                  <h3 className="text-[0.625rem] font-semibold text-zinc-400 uppercase tracking-wider">Teams</h3>
+                  <h3 className="text-micro font-semibold text-fg-subtle uppercase tracking-wider">Teams</h3>
                 )}
                 {isCollapsed && <div className="h-px w-4 bg-zinc-200 dark:bg-zinc-800"></div>}
 
                 {!isCollapsed && isAdmin(userRole) && (
                   <button
                     onClick={onManageTeams}
-                    className="p-2.5 md:p-1.5 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+                    className="p-2.5 md:p-1.5 text-fg-subtle hover:text-zinc-900 dark:hover:text-zinc-200"
                     title="Manage Teams"
                   >
                     <Settings size={14} />
@@ -237,7 +236,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                         onDragOver={handleDragOver}
                         onDrop={(e) => handleDrop(e, team.id)}
                         onClick={() => onChangeView(team.id)}
-                        className={`group w-full flex items-center gap-3 px-3 py-3 md:py-2 rounded-md text-sm font-medium transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${
+                        className={`group w-full flex items-center gap-3 px-3 py-3 md:py-2 rounded-md text-sm font-medium transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1 ${
                           isActive ? activeClass : inactiveClass
                         } ${isCollapsed ? 'justify-center px-0' : ''}`}
                         title={team.name}
@@ -253,12 +252,12 @@ const Sidebar: React.FC<SidebarProps> = ({
                           <div className="ml-auto flex items-center">
                             {(taskCounts[team.id] || 0) > 0 && (
                               <span
-                                className={`text-[0.625rem] font-medium px-1.5 py-0.5 rounded-full min-w-[1.25rem] text-center group-hover:hidden ${isActive ? activeBadgeClass : inactiveBadgeClass}`}
+                                className={`text-micro font-medium px-1.5 py-0.5 rounded-full min-w-[1.25rem] text-center group-hover:hidden ${isActive ? activeBadgeClass : inactiveBadgeClass}`}
                               >
                                 {taskCounts[team.id]}
                               </span>
                             )}
-                            <div className="hidden group-hover:block text-zinc-300 hover:text-zinc-500 dark:hover:text-zinc-200 cursor-grab active:cursor-grabbing">
+                            <div className="hidden group-hover:block text-zinc-300 hover:text-fg-secondary cursor-grab active:cursor-grabbing">
                               <GripVertical size={14} />
                             </div>
                           </div>
@@ -271,15 +270,15 @@ const Sidebar: React.FC<SidebarProps> = ({
           )}
         </div>
 
-        <div className="mt-auto p-2 pt-3 border-t border-zinc-200 dark:border-zinc-800 space-y-0.5 safe-b">
+        <div className="mt-auto p-2 pt-3 border-t border-line space-y-0.5 safe-b">
           {!isRelatedOnly && (
             <>
               <button
                 onClick={() => onChangeView('docs-kb')}
-                className={`w-full flex items-center gap-3 text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${
+                className={`w-full flex items-center gap-3 text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1 ${
                   currentView === 'docs-kb'
-                    ? 'bg-zinc-200/70 dark:bg-zinc-800 text-zinc-900 dark:text-white'
-                    : 'text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/50'
+                    ? 'bg-surface-stronger text-fg'
+                    : 'text-fg-muted hover:text-fg hover:bg-surface-strong'
                 } ${isCollapsed ? 'justify-center px-0' : ''}`}
                 title="Knowledge Base"
               >
@@ -292,10 +291,10 @@ const Sidebar: React.FC<SidebarProps> = ({
               </button>
               <button
                 onClick={() => onChangeView('docs-help')}
-                className={`w-full flex items-center gap-3 text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${
+                className={`w-full flex items-center gap-3 text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1 ${
                   currentView === 'docs-help'
-                    ? 'bg-zinc-200/70 dark:bg-zinc-800 text-zinc-900 dark:text-white'
-                    : 'text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/50'
+                    ? 'bg-surface-stronger text-fg'
+                    : 'text-fg-muted hover:text-fg hover:bg-surface-strong'
                 } ${isCollapsed ? 'justify-center px-0' : ''}`}
                 title="FAQ"
               >
@@ -309,10 +308,10 @@ const Sidebar: React.FC<SidebarProps> = ({
               {isAdmin(userRole) && (
                 <button
                   onClick={() => onChangeView('tools')}
-                  className={`w-full flex items-center gap-3 text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${
+                  className={`w-full flex items-center gap-3 text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1 ${
                     currentView === 'tools'
-                      ? 'bg-zinc-200/70 dark:bg-zinc-800 text-zinc-900 dark:text-white'
-                      : 'text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/50'
+                      ? 'bg-surface-stronger text-fg'
+                      : 'text-fg-muted hover:text-fg hover:bg-surface-strong'
                   } ${isCollapsed ? 'justify-center px-0' : ''}`}
                   title="Tools"
                 >
@@ -326,10 +325,10 @@ const Sidebar: React.FC<SidebarProps> = ({
               )}
               <button
                 onClick={() => onChangeView('equipment')}
-                className={`w-full flex items-center gap-3 text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${
+                className={`w-full flex items-center gap-3 text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1 ${
                   currentView === 'equipment'
-                    ? 'bg-zinc-200/70 dark:bg-zinc-800 text-zinc-900 dark:text-white'
-                    : 'text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/50'
+                    ? 'bg-surface-stronger text-fg'
+                    : 'text-fg-muted hover:text-fg hover:bg-surface-strong'
                 } ${isCollapsed ? 'justify-center px-0' : ''}`}
                 title="Equipment"
               >
@@ -340,17 +339,17 @@ const Sidebar: React.FC<SidebarProps> = ({
                   Equipment
                 </span>
                 {!isCollapsed && overdueEquipmentCount > 0 && (
-                  <span className="ml-auto text-[0.625rem] font-medium px-1.5 py-0.5 rounded-full min-w-[1.25rem] text-center bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">
+                  <span className="ml-auto text-micro font-medium px-1.5 py-0.5 rounded-full min-w-[1.25rem] text-center bg-danger-soft text-danger-strong">
                     {overdueEquipmentCount}
                   </span>
                 )}
               </button>
               <button
                 onClick={() => onChangeView('support')}
-                className={`w-full flex items-center gap-3 text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${
+                className={`w-full flex items-center gap-3 text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1 ${
                   currentView === 'support'
-                    ? 'bg-zinc-200/70 dark:bg-zinc-800 text-zinc-900 dark:text-white'
-                    : 'text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/50'
+                    ? 'bg-surface-stronger text-fg'
+                    : 'text-fg-muted hover:text-fg hover:bg-surface-strong'
                 } ${isCollapsed ? 'justify-center px-0' : ''}`}
                 title="Support"
               >
@@ -362,19 +361,19 @@ const Sidebar: React.FC<SidebarProps> = ({
                 </span>
                 {!isCollapsed && openTicketCount > 0 && (
                   <span
-                    className={`ml-auto text-[0.625rem] font-medium px-1.5 py-0.5 rounded-full min-w-[1.25rem] text-center ${currentView === 'support' ? activeBadgeClass : inactiveBadgeClass}`}
+                    className={`ml-auto text-micro font-medium px-1.5 py-0.5 rounded-full min-w-[1.25rem] text-center ${currentView === 'support' ? activeBadgeClass : inactiveBadgeClass}`}
                   >
                     {openTicketCount}
                   </span>
                 )}
               </button>
-              <div className="h-px bg-zinc-100 dark:bg-zinc-800/50 mx-2 my-1.5" />
+              <div className="h-px bg-surface-strong mx-2 my-1.5" />
               <button
                 onClick={() => onChangeView('bin')}
-                className={`w-full flex items-center gap-3 text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${
+                className={`w-full flex items-center gap-3 text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1 ${
                   currentView === 'bin'
-                    ? 'bg-zinc-200/70 dark:bg-zinc-800 text-zinc-900 dark:text-white'
-                    : 'text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/50'
+                    ? 'bg-surface-stronger text-fg'
+                    : 'text-fg-muted hover:text-fg hover:bg-surface-strong'
                 } ${isCollapsed ? 'justify-center px-0' : ''}`}
                 title="Bin"
               >
@@ -386,7 +385,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                 </span>
                 {!isCollapsed && deletedTaskCount > 0 && (
                   <span
-                    className={`ml-auto text-[0.625rem] font-medium px-1.5 py-0.5 rounded-full min-w-[1.25rem] text-center ${currentView === 'bin' ? activeBadgeClass : inactiveBadgeClass}`}
+                    className={`ml-auto text-micro font-medium px-1.5 py-0.5 rounded-full min-w-[1.25rem] text-center ${currentView === 'bin' ? activeBadgeClass : inactiveBadgeClass}`}
                   >
                     {deletedTaskCount}
                   </span>
@@ -396,7 +395,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           )}
           <button
             onClick={onOpenSettings}
-            className={`w-full flex items-center gap-3 text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800/50 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${isCollapsed ? 'justify-center px-0' : ''}`}
+            className={`w-full flex items-center gap-3 text-fg-muted hover:text-fg text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md hover:bg-surface-strong focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1 ${isCollapsed ? 'justify-center px-0' : ''}`}
             title="Settings"
           >
             <Settings size={18} />
@@ -408,7 +407,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           </button>
           <button
             onClick={onLogout}
-            className={`w-full flex items-center gap-3 text-zinc-500 hover:text-red-600 dark:text-zinc-400 dark:hover:text-red-400 text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md hover:bg-red-50 dark:hover:bg-red-900/10 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${isCollapsed ? 'justify-center px-0' : ''}`}
+            className={`w-full flex items-center gap-3 text-fg-muted hover:text-danger text-sm font-medium transition-colors px-3 py-3 md:py-2 rounded-md hover:bg-danger-soft focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1 ${isCollapsed ? 'justify-center px-0' : ''}`}
             title="Logout"
           >
             <LogOut size={18} />

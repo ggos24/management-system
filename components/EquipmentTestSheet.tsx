@@ -127,7 +127,7 @@ export const EquipmentTestSheet: React.FC<Props> = ({
     };
   }, [item.assetCode]);
 
-  if (!codes) return <p className="text-sm text-zinc-400 print:hidden">Generating test sheet…</p>;
+  if (!codes) return <p className="text-sm text-fg-subtle print:hidden">Generating test sheet…</p>;
 
   return (
     <div className="equipment-label-sheet tsheet">

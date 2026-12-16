@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Modal } from './Modal';
+import { Modal } from './ui/Modal';
 import { Button } from './ui';
 
 interface ConfirmDeleteModalProps {
@@ -48,7 +48,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
         </div>
       }
     >
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">{description}</p>
+      <p className="text-sm text-fg-muted">{description}</p>
     </Modal>
   );
 };

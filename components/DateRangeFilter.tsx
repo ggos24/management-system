@@ -150,7 +150,7 @@ const MiniCalendar: React.FC<{
 
   return (
     <div>
-      <p className="text-[0.625rem] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">{label}</p>
+      <p className="text-micro font-semibold uppercase tracking-wider text-fg-subtle mb-1.5">{label}</p>
       <div className="flex justify-between items-center mb-1.5">
         <button
           onClick={() => {
@@ -158,11 +158,11 @@ const MiniCalendar: React.FC<{
             m.setMonth(m.getMonth() - 1);
             setCurrentMonth(m);
           }}
-          className="p-0.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded text-zinc-500"
+          className="p-0.5 hover:bg-surface-strong rounded text-fg-muted"
         >
           <ChevronLeft size={12} />
         </button>
-        <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+        <span className="text-xs font-semibold text-fg-secondary">
           {currentMonth.toLocaleString('en-US', { month: 'short', year: 'numeric' })}
         </span>
         <button
@@ -171,14 +171,14 @@ const MiniCalendar: React.FC<{
             m.setMonth(m.getMonth() + 1);
             setCurrentMonth(m);
           }}
-          className="p-0.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded text-zinc-500"
+          className="p-0.5 hover:bg-surface-strong rounded text-fg-muted"
         >
           <ChevronRight size={12} />
         </button>
       </div>
       <div className="grid grid-cols-7 gap-0.5 text-center mb-0.5">
         {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
-          <span key={i} className="text-[0.625rem] text-zinc-400 font-medium">
+          <span key={i} className="text-micro text-fg-subtle font-medium">
             {d}
           </span>
         ))}
@@ -200,10 +200,10 @@ const MiniCalendar: React.FC<{
               onClick={() => handleClick(day)}
               className={`text-xs w-7 h-7 flex items-center justify-center rounded transition-colors ${
                 isSelected(day)
-                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 font-bold'
+                  ? 'bg-surface-inverse text-fg-inverse font-bold'
                   : isToday
-                    ? 'ring-1 ring-blue-500 text-blue-600 dark:text-blue-400 font-semibold hover:bg-blue-50 dark:hover:bg-blue-900/30'
-                    : 'hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
+                    ? 'ring-1 ring-focus text-info font-semibold hover:bg-info-soft'
+                    : 'hover:bg-surface-strong text-fg-muted'
               }`}
             >
               {day}
@@ -291,11 +291,11 @@ export const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
     <div className="relative" ref={triggerRef}>
       <button
         onClick={handleTriggerClick}
-        className="w-full flex items-center gap-1.5 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg min-h-[2rem] px-2.5 py-1.5 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors text-sm text-zinc-900 dark:text-zinc-100"
+        className="w-full flex items-center gap-1.5 bg-surface-raised border border-line-control rounded-lg min-h-[2rem] px-2.5 py-1.5 hover:bg-surface-hover transition-colors text-sm text-fg"
       >
-        <Calendar size={14} className="text-zinc-500 flex-shrink-0" />
+        <Calendar size={14} className="text-fg-muted flex-shrink-0" />
         <span className="flex-1 text-left">{displayLabel}</span>
-        <ChevronDown size={12} className="text-zinc-400 flex-shrink-0" />
+        <ChevronDown size={12} className="text-fg-subtle flex-shrink-0" />
       </button>
 
       {shouldRender &&
@@ -312,23 +312,21 @@ export const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
               maxHeight: dropdownPos.maxHeight,
               transform: dropdownPos.flipUp ? 'translateY(-100%)' : undefined,
             }}
-            className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl z-[10000] overflow-y-auto"
+            className="bg-surface border border-line rounded-lg shadow-xl z-popover overflow-y-auto"
           >
             {/* Tabs */}
-            <div className="flex border-b border-zinc-100 dark:border-zinc-800">
+            <div className="flex border-b border-line-subtle">
               {(['presets', 'custom'] as const).map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
                   className={`flex-1 text-xs font-semibold py-2.5 transition-colors relative ${
-                    activeTab === tab
-                      ? 'text-zinc-900 dark:text-white'
-                      : 'text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300'
+                    activeTab === tab ? 'text-fg' : 'text-fg-subtle hover:text-fg-secondary'
                   }`}
                 >
                   {tab === 'presets' ? 'Presets' : 'Custom Range'}
                   {activeTab === tab && (
-                    <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-zinc-900 dark:bg-white rounded-full" />
+                    <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-surface-inverse rounded-full" />
                   )}
                 </button>
               ))}
@@ -341,16 +339,12 @@ export const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
                   <button
                     key={p.key}
                     onClick={() => handlePreset(p)}
-                    className={`w-full text-left px-3 py-1.5 text-sm flex items-center justify-between hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors ${
-                      activePreset === p.key
-                        ? 'bg-zinc-50 dark:bg-zinc-800 font-semibold text-zinc-900 dark:text-white'
-                        : 'text-zinc-600 dark:text-zinc-400'
+                    className={`w-full text-left px-3 py-1.5 text-sm flex items-center justify-between hover:bg-surface-hover transition-colors ${
+                      activePreset === p.key ? 'bg-surface-hover font-semibold text-fg' : 'text-fg-muted'
                     }`}
                   >
                     <span>{p.label}</span>
-                    {activePreset === p.key && (
-                      <Check size={12} className="text-zinc-900 dark:text-white flex-shrink-0" />
-                    )}
+                    {activePreset === p.key && <Check size={12} className="text-fg flex-shrink-0" />}
                   </button>
                 ))}
               </div>
@@ -365,7 +359,7 @@ export const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
                   value={startDate}
                   onChange={(s) => onChange(s, endDate || s)}
                 />
-                <div className="border-t border-zinc-100 dark:border-zinc-800" />
+                <div className="border-t border-line-subtle" />
                 <MiniCalendar
                   key={`end-${endDate}`}
                   label="End Date"
@@ -375,7 +369,7 @@ export const DateRangeFilter: React.FC<DateRangeFilterProps> = ({
                 {startDate && endDate && (
                   <button
                     onClick={handleCustomApply}
-                    className="w-full text-center text-xs font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-lg py-2 hover:opacity-90 transition-opacity"
+                    className="w-full text-center text-xs font-semibold bg-surface-inverse text-fg-inverse rounded-lg py-2 hover:opacity-90 transition-opacity"
                   >
                     Apply
                   </button>

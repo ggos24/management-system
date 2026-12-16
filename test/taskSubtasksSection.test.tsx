@@ -39,7 +39,7 @@ describe('new task subtask draft', () => {
     fireEvent.click(screen.getByText('Unassigned'));
     fireEvent.change(await screen.findByPlaceholderText('Search...'), { target: { value: 'Anna' } });
     const selfOption = screen.getByText('Anna');
-    expect(selfOption.parentElement).toHaveClass('bg-blue-50');
+    expect(selfOption.parentElement).toHaveClass('bg-info-soft');
     fireEvent.click(selfOption);
 
     fireEvent.click(screen.getByRole('button', { name: 'Set start date' }));

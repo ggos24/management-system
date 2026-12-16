@@ -97,10 +97,10 @@ export const SimpleDatePicker: React.FC<SimpleDatePickerProps> = ({
       ) : (
         <button
           onClick={toggle}
-          className="w-full text-left px-3 py-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-sm outline-none focus:ring-1 focus:ring-zinc-400 text-zinc-900 dark:text-zinc-100 transition-colors flex items-center justify-between"
+          className="w-full text-left px-3 py-2 bg-surface-raised border border-line-control rounded-lg text-sm outline-none focus:ring-1 focus:ring-focus text-fg transition-colors flex items-center justify-between"
         >
           <span>{value ? formatDateEU(value) : placeholder}</span>
-          <Calendar size={14} className="text-zinc-400" />
+          <Calendar size={14} className="text-fg-subtle" />
         </button>
       )}
 
@@ -118,13 +118,13 @@ export const SimpleDatePicker: React.FC<SimpleDatePickerProps> = ({
               maxHeight: dropdownPos.maxHeight,
               transform: dropdownPos.flipUp ? 'translateY(-100%)' : undefined,
             }}
-            className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl z-[10000] p-3 overflow-y-auto"
+            className="bg-surface border border-line rounded-lg shadow-xl z-popover p-3 overflow-y-auto"
           >
             <div className="flex justify-between items-center mb-2">
               <IconButton size="sm" onClick={() => handleMonthChange(-1)} aria-label="Previous month">
                 <ChevronLeft size={16} />
               </IconButton>
-              <span className="text-xs font-semibold text-zinc-900 dark:text-white">
+              <span className="text-xs font-semibold text-fg">
                 {currentMonth.toLocaleString('en-US', { month: 'short', year: 'numeric' })}
               </span>
               <IconButton size="sm" onClick={() => handleMonthChange(1)} aria-label="Next month">
@@ -133,7 +133,7 @@ export const SimpleDatePicker: React.FC<SimpleDatePickerProps> = ({
             </div>
             <div className="grid grid-cols-7 gap-1 text-center mb-1">
               {WEEKDAYS_MON_INITIALS.map((d, i) => (
-                <span key={i} className="text-[0.6875rem] md:text-[0.625rem] text-zinc-400">
+                <span key={i} className="text-caption md:text-micro text-fg-subtle">
                   {d}
                 </span>
               ))}
@@ -153,7 +153,7 @@ export const SimpleDatePicker: React.FC<SimpleDatePickerProps> = ({
                   <button
                     key={i}
                     onClick={() => handleDateClick(day)}
-                    className={`text-sm md:text-xs w-9 h-9 md:w-7 md:h-7 flex items-center justify-center rounded transition-colors ${isSelected(day) ? 'bg-black text-white dark:bg-white dark:text-black font-bold' : isToday ? 'ring-1 ring-blue-500 text-blue-600 dark:text-blue-400 font-semibold hover:bg-blue-50 dark:hover:bg-blue-900/30' : 'hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300'}`}
+                    className={`text-sm md:text-xs w-9 h-9 md:w-7 md:h-7 flex items-center justify-center rounded transition-colors ${isSelected(day) ? 'bg-surface-inverse text-fg-inverse font-bold' : isToday ? 'ring-1 ring-focus text-info font-semibold hover:bg-info-soft' : 'hover:bg-surface-strong text-fg-secondary'}`}
                   >
                     {day}
                   </button>
@@ -161,11 +161,11 @@ export const SimpleDatePicker: React.FC<SimpleDatePickerProps> = ({
               })}
             </div>
             {value && (
-              <div className="mt-2 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+              <div className="mt-2 pt-2 border-t border-line">
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="w-full text-xs text-zinc-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded py-1.5 transition-colors"
+                  className="w-full text-xs text-fg-muted hover:text-danger hover:bg-danger-soft rounded py-1.5 transition-colors"
                 >
                   Clear date
                 </button>

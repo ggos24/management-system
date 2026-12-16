@@ -11,7 +11,7 @@ import { DocsTreeSidebar } from './DocsTreeSidebar';
 import { DocViewer } from './DocViewer';
 import { DocEditor } from './DocEditor';
 import { Button, Input } from './ui';
-import { Modal } from './Modal';
+import { Modal } from './ui/Modal';
 import { noAutofillProps } from '../lib/formAutofill';
 
 interface DocsViewProps {
@@ -131,15 +131,15 @@ export const DocsView: React.FC<DocsViewProps> = ({ section, docId, onNavigate }
   if (loading) {
     return (
       <div className="flex h-full">
-        <div className="w-64 border-r border-zinc-200 dark:border-zinc-800 p-4 space-y-3">
+        <div className="w-64 border-r border-line p-4 space-y-3">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-6 bg-zinc-50 dark:bg-zinc-800 rounded-lg animate-pulse" />
+            <div key={i} className="h-6 bg-surface-hover rounded-lg animate-pulse" />
           ))}
         </div>
         <div className="flex-1 p-8 space-y-4">
-          <div className="h-8 w-64 bg-zinc-50 dark:bg-zinc-800 rounded-lg animate-pulse" />
-          <div className="h-4 w-full bg-zinc-50 dark:bg-zinc-800 rounded-lg animate-pulse" />
-          <div className="h-4 w-3/4 bg-zinc-50 dark:bg-zinc-800 rounded-lg animate-pulse" />
+          <div className="h-8 w-64 bg-surface-hover rounded-lg animate-pulse" />
+          <div className="h-4 w-full bg-surface-hover rounded-lg animate-pulse" />
+          <div className="h-4 w-3/4 bg-surface-hover rounded-lg animate-pulse" />
         </div>
       </div>
     );
@@ -151,12 +151,12 @@ export const DocsView: React.FC<DocsViewProps> = ({ section, docId, onNavigate }
     <div className="flex flex-col md:flex-row h-full overflow-hidden">
       {/* Left: Tree sidebar — full width on mobile when nothing is open, fixed 256px on md+ */}
       <div
-        className={`${showContent ? 'hidden md:flex' : 'flex'} md:w-64 flex-shrink-0 border-b md:border-b-0 md:border-r border-zinc-200 dark:border-zinc-800 flex-col bg-zinc-50/50 dark:bg-zinc-900/50`}
+        className={`${showContent ? 'hidden md:flex' : 'flex'} md:w-64 flex-shrink-0 border-b md:border-b-0 md:border-r border-line flex-col bg-zinc-50/50 dark:bg-zinc-900/50`}
       >
-        <div className="p-3 border-b border-zinc-200 dark:border-zinc-800">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-white mb-2">{sectionTitle}</h2>
+        <div className="p-3 border-b border-line">
+          <h2 className="text-sm font-semibold text-fg mb-2">{sectionTitle}</h2>
           <div className="relative">
-            <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-400 z-10" />
+            <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-subtle z-10" />
             <Input
               value={treeFilter}
               onChange={(e) => setTreeFilter(e.target.value)}
@@ -215,7 +215,7 @@ export const DocsView: React.FC<DocsViewProps> = ({ section, docId, onNavigate }
             setMode('view');
             onNavigate(undefined);
           }}
-          className="md:hidden mb-3 -mx-2 px-2 py-1.5 flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 rounded w-fit"
+          className="md:hidden mb-3 -mx-2 px-2 py-1.5 flex items-center gap-1.5 text-sm text-fg-muted hover:text-fg rounded w-fit"
         >
           <ChevronLeft size={16} /> {sectionTitle}
         </button>
@@ -254,9 +254,7 @@ export const DocsView: React.FC<DocsViewProps> = ({ section, docId, onNavigate }
           <div className="max-w-3xl mx-auto">
             {/* Title */}
             <div className="flex items-start justify-between gap-4 mb-1">
-              <h1 className="text-2xl font-bold text-zinc-900 dark:text-white">
-                {activeDoc?.isFolder ? activeDoc.title : sectionTitle}
-              </h1>
+              <h1 className="text-2xl font-bold text-fg">{activeDoc?.isFolder ? activeDoc.title : sectionTitle}</h1>
               {activeDoc?.isFolder && isAdmin && (
                 <div className="flex items-center gap-1 flex-shrink-0">
                   <Button variant="ghost" size="sm" onClick={() => setMode('edit')}>
@@ -269,7 +267,7 @@ export const DocsView: React.FC<DocsViewProps> = ({ section, docId, onNavigate }
               )}
             </div>
             {!activeDoc && (
-              <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-6">
+              <p className="text-sm text-fg-muted mb-6">
                 {section === 'help'
                   ? 'Find answers and learn how to use the platform.'
                   : 'Guides, best practices, and resources for your team.'}
@@ -280,13 +278,13 @@ export const DocsView: React.FC<DocsViewProps> = ({ section, docId, onNavigate }
             {indexFolders.length === 0 && indexArticles.length === 0 ? (
               /* Truly empty */
               <div className="flex flex-col items-center justify-center py-20 text-center">
-                <div className="w-16 h-16 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mb-4">
-                  <FileText size={28} className="text-zinc-400" />
+                <div className="w-16 h-16 rounded-full bg-surface-strong flex items-center justify-center mb-4">
+                  <FileText size={28} className="text-fg-subtle" />
                 </div>
-                <h3 className="text-sm font-medium text-zinc-900 dark:text-white mb-1">
+                <h3 className="text-sm font-medium text-fg mb-1">
                   {activeDoc?.isFolder ? 'This folder is empty' : 'No articles yet'}
                 </h3>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 max-w-xs">
+                <p className="text-xs text-fg-muted max-w-xs">
                   {isAdmin ? 'Create your first article to get started.' : 'Check back later for new content.'}
                 </p>
                 {isAdmin && (
@@ -309,10 +307,10 @@ export const DocsView: React.FC<DocsViewProps> = ({ section, docId, onNavigate }
                             setMode('view');
                             onNavigate(folder.id);
                           }}
-                          className="group text-left p-4 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:border-zinc-300 dark:hover:border-zinc-600 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+                          className="group text-left p-4 rounded-lg border border-line-control hover:border-line-strong hover:bg-surface-hover transition-colors"
                         >
                           <div className="flex items-center gap-3 mb-2">
-                            <div className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-900/20 flex items-center justify-center">
+                            <div className="w-8 h-8 rounded-lg bg-warning-soft flex items-center justify-center">
                               {folder.icon ? (
                                 <IconComponent name={folder.icon} size={16} className="text-amber-500" />
                               ) : (
@@ -321,16 +319,14 @@ export const DocsView: React.FC<DocsViewProps> = ({ section, docId, onNavigate }
                             </div>
                             <ChevronRight
                               size={14}
-                              className="ml-auto text-zinc-300 dark:text-zinc-600 group-hover:text-zinc-400 transition-colors"
+                              className="ml-auto text-fg-faint group-hover:text-fg-subtle transition-colors"
                             />
                           </div>
-                          <div className="text-sm font-medium text-zinc-900 dark:text-white">{folder.title}</div>
+                          <div className="text-sm font-medium text-fg">{folder.title}</div>
                           {folder.description && (
-                            <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 line-clamp-2">
-                              {folder.description}
-                            </div>
+                            <div className="text-xs text-fg-muted mt-0.5 line-clamp-2">{folder.description}</div>
                           )}
-                          <div className="text-xs text-zinc-400 mt-0.5">
+                          <div className="text-xs text-fg-subtle mt-0.5">
                             {count} {count === 1 ? 'article' : 'articles'}
                           </div>
                         </button>
@@ -343,7 +339,7 @@ export const DocsView: React.FC<DocsViewProps> = ({ section, docId, onNavigate }
                 {indexArticles.length > 0 && (
                   <div>
                     {indexFolders.length > 0 && (
-                      <h2 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Articles</h2>
+                      <h2 className="text-xs font-semibold text-fg-subtle uppercase tracking-wider mb-2">Articles</h2>
                     )}
                     <div className="space-y-0.5">
                       {indexArticles.map((article) => (
@@ -353,22 +349,20 @@ export const DocsView: React.FC<DocsViewProps> = ({ section, docId, onNavigate }
                             setMode('view');
                             onNavigate(article.id);
                           }}
-                          className="w-full text-left flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors group"
+                          className="w-full text-left flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-hover transition-colors group"
                         >
-                          <FileText size={15} className="text-zinc-300 dark:text-zinc-600 flex-shrink-0 mt-0.5" />
+                          <FileText size={15} className="text-fg-faint flex-shrink-0 mt-0.5" />
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className="text-sm text-zinc-700 dark:text-zinc-300 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors truncate">
+                              <span className="text-sm text-fg-secondary group-hover:text-fg transition-colors truncate">
                                 {article.title}
                               </span>
-                              <span className="ml-auto text-[0.6875rem] text-zinc-300 dark:text-zinc-600 flex-shrink-0">
+                              <span className="ml-auto text-caption text-fg-faint flex-shrink-0">
                                 {formatDateEU(article.updatedAt)}
                               </span>
                             </div>
                             {article.description && (
-                              <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-0.5 truncate">
-                                {article.description}
-                              </p>
+                              <p className="text-xs text-fg-subtle mt-0.5 truncate">{article.description}</p>
                             )}
                           </div>
                         </button>
@@ -399,7 +393,7 @@ export const DocsView: React.FC<DocsViewProps> = ({ section, docId, onNavigate }
           </>
         }
       >
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm text-fg-muted">
           Are you sure you want to delete &quot;{deleteConfirm?.title}&quot;?
           {deleteConfirm?.isFolder && ' All articles inside this folder will also be deleted.'}
         </p>

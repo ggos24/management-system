@@ -48,17 +48,15 @@ const ToolbarButton: React.FC<{
       onClick();
     }}
     title={title}
-    className={`flex-shrink-0 w-9 h-9 md:w-auto md:h-auto md:p-1.5 flex items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1 ${
-      active
-        ? 'bg-zinc-200 dark:bg-zinc-600 text-zinc-900 dark:text-white'
-        : 'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700'
+    className={`flex-shrink-0 w-9 h-9 md:w-auto md:h-auto md:p-1.5 flex items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1 ${
+      active ? 'bg-zinc-200 dark:bg-zinc-600 text-fg' : 'text-fg-muted hover:bg-surface-stronger'
     }`}
   >
     {children}
   </button>
 );
 
-const Sep = () => <div className="w-px h-5 bg-zinc-200 dark:bg-zinc-700 mx-0.5" />;
+const Sep = () => <div className="w-px h-5 bg-surface-stronger mx-0.5" />;
 
 export const DocsEditor: React.FC<DocsEditorProps> = ({ content, onChange }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -147,9 +145,9 @@ export const DocsEditor: React.FC<DocsEditorProps> = ({ content, onChange }) => 
   if (!editor) return null;
 
   return (
-    <div className="border border-zinc-200 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-900 overflow-hidden focus-within:ring-1 focus-within:ring-zinc-400">
+    <div className="border border-line-control rounded-lg bg-surface overflow-hidden focus-within:ring-1 focus-within:ring-focus">
       {/* Toolbar — horizontal scroll on mobile, wraps on md+ */}
-      <div className="flex items-center gap-0.5 flex-nowrap overflow-x-auto md:flex-wrap border-b border-zinc-200 dark:border-zinc-700 p-1.5 bg-zinc-50 dark:bg-zinc-800/50 scrollbar-thin">
+      <div className="flex items-center gap-0.5 flex-nowrap overflow-x-auto md:flex-wrap border-b border-line-control p-1.5 bg-surface-hover scrollbar-thin">
         <ToolbarButton
           onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
           active={editor.isActive('heading', { level: 1 })}
@@ -242,13 +240,13 @@ export const DocsEditor: React.FC<DocsEditorProps> = ({ content, onChange }) => 
 
       {/* Bubble menu on text selection */}
       <BubbleMenu editor={editor}>
-        <div className="flex items-center gap-0.5 bg-zinc-900 dark:bg-zinc-100 rounded-lg p-1 shadow-lg">
+        <div className="flex items-center gap-0.5 bg-surface-inverse rounded-lg p-1 shadow-lg">
           <button
             onMouseDown={(e) => {
               e.preventDefault();
               editor.chain().focus().toggleBold().run();
             }}
-            className={`p-1 rounded ${editor.isActive('bold') ? 'bg-zinc-700 dark:bg-zinc-300' : ''} text-white dark:text-zinc-900`}
+            className={`p-1 rounded ${editor.isActive('bold') ? 'bg-zinc-700 dark:bg-zinc-300' : ''} text-fg-inverse`}
           >
             <Bold size={14} />
           </button>
@@ -257,7 +255,7 @@ export const DocsEditor: React.FC<DocsEditorProps> = ({ content, onChange }) => 
               e.preventDefault();
               editor.chain().focus().toggleItalic().run();
             }}
-            className={`p-1 rounded ${editor.isActive('italic') ? 'bg-zinc-700 dark:bg-zinc-300' : ''} text-white dark:text-zinc-900`}
+            className={`p-1 rounded ${editor.isActive('italic') ? 'bg-zinc-700 dark:bg-zinc-300' : ''} text-fg-inverse`}
           >
             <Italic size={14} />
           </button>
@@ -266,7 +264,7 @@ export const DocsEditor: React.FC<DocsEditorProps> = ({ content, onChange }) => 
               e.preventDefault();
               handleLink();
             }}
-            className={`p-1 rounded ${editor.isActive('link') ? 'bg-zinc-700 dark:bg-zinc-300' : ''} text-white dark:text-zinc-900`}
+            className={`p-1 rounded ${editor.isActive('link') ? 'bg-zinc-700 dark:bg-zinc-300' : ''} text-fg-inverse`}
           >
             <LinkIcon size={14} />
           </button>

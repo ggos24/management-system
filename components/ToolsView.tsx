@@ -82,9 +82,9 @@ export const ToolsView: React.FC = () => {
 
   return (
     <div className="h-full flex flex-col">
-      <div className="flex-shrink-0 border-b border-zinc-200 dark:border-zinc-800 px-4 md:px-6 py-3">
+      <div className="flex-shrink-0 border-b border-line px-4 md:px-6 py-3">
         <h1 className="text-lg font-semibold flex items-center gap-2">
-          <Wrench size={18} className="text-zinc-500" />
+          <Wrench size={18} className="text-fg-muted" />
           Tools
         </h1>
       </div>
@@ -110,15 +110,12 @@ export const ToolsView: React.FC = () => {
                 className="cursor-pointer group"
               >
                 <div className="flex items-start justify-between mb-3">
-                  <div className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300">
+                  <div className="w-10 h-10 rounded-lg bg-surface-strong flex items-center justify-center text-fg-secondary">
                     {tool.icon}
                   </div>
-                  <ChevronRight
-                    size={18}
-                    className="text-zinc-300 dark:text-zinc-600 group-hover:text-zinc-500 dark:group-hover:text-zinc-400 transition-colors"
-                  />
+                  <ChevronRight size={18} className="text-fg-faint group-hover:text-fg-muted transition-colors" />
                 </div>
-                <h2 className="text-sm font-semibold text-zinc-900 dark:text-white mb-1 flex items-center gap-2">
+                <h2 className="text-sm font-semibold text-fg mb-1 flex items-center gap-2">
                   {tool.title}
                   {flag && (
                     <Badge color={flag.color}>
@@ -126,7 +123,7 @@ export const ToolsView: React.FC = () => {
                     </Badge>
                   )}
                 </h2>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">{tool.description}</p>
+                <p className="text-xs text-fg-muted leading-relaxed">{tool.description}</p>
               </Card>
             );
           })}

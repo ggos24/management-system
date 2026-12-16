@@ -2,11 +2,12 @@ import React from 'react';
 import { cn } from '../../lib/cn';
 
 const buttonVariants = {
-  primary:
-    'bg-black dark:bg-white text-white dark:text-black font-semibold rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50',
-  ghost: 'font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors',
+  primary: 'bg-accent text-accent-fg font-semibold rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50',
+  secondary:
+    'bg-surface text-fg border border-line-control font-medium rounded-lg hover:bg-surface-hover transition-colors disabled:opacity-50',
+  ghost: 'font-medium text-fg-muted hover:text-fg transition-colors',
   danger: 'bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 disabled:opacity-50 transition-colors',
-  link: 'text-blue-600 hover:underline font-medium',
+  link: 'text-info hover:underline font-medium',
 };
 
 const buttonSizes = {
@@ -26,14 +27,14 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = 'primary', size = 'md', className, ...props }, ref) => {
-    const useTight = variant === 'primary' || variant === 'danger';
+    const useTight = variant === 'primary' || variant === 'secondary' || variant === 'danger';
     const sizeClass = useTight ? buttonSizes[size] : looseSizes[size];
 
     return (
       <button
         ref={ref}
         className={cn(
-          'inline-flex items-center justify-center cursor-pointer transition-transform duration-fast active:scale-[0.98] motion-reduce:active:scale-100 disabled:active:scale-100',
+          'inline-flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1 transition-transform duration-fast active:scale-[0.98] motion-reduce:active:scale-100 disabled:active:scale-100',
           buttonVariants[variant],
           sizeClass,
           className,
@@ -61,7 +62,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
       <button
         ref={ref}
         className={cn(
-          'hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full text-zinc-500 dark:text-zinc-400 transition-[color,background-color,transform] duration-fast active:scale-[0.92] motion-reduce:active:scale-100 disabled:active:scale-100 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-1',
+          'hover:bg-surface-strong rounded-full text-fg-muted transition-[color,background-color,transform] duration-fast active:scale-[0.92] motion-reduce:active:scale-100 disabled:active:scale-100 focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1',
           iconButtonSizes[size],
           className,
         )}

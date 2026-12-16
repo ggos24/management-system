@@ -1,14 +1,14 @@
 import React from 'react';
 import { Check, ChevronRight, ListChecks } from './icons';
 import type { Member, TaskSubtask } from '../types';
-import { Avatar } from './Avatar';
+import { Avatar } from './ui/Avatar';
 import { cn } from '../lib/cn';
 import { formatDateEU } from '../lib/utils';
 import { subtaskProgress } from '../lib/taskSubtasks';
 
 const Bar: React.FC<{ done: number; total: number }> = ({ done, total }) => (
   <span
-    className="block h-1 flex-1 max-w-48 rounded-full bg-zinc-200 dark:bg-zinc-700 overflow-hidden"
+    className="block h-1 flex-1 max-w-48 rounded-full bg-surface-stronger overflow-hidden"
     role="progressbar"
     aria-valuemin={0}
     aria-valuemax={total}
@@ -58,10 +58,10 @@ export const SubtaskSummaryBar: React.FC<{ subtasks: TaskSubtask[]; className?: 
   const { done, total } = subtaskProgress(subtasks);
   return (
     <div className={cn('flex items-center gap-3', className)}>
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted">
         <ListChecks size={14} className={done === total ? 'text-emerald-500' : undefined} />
         Subtasks{' '}
-        <span className="tabular-nums text-zinc-900 dark:text-zinc-100">
+        <span className="tabular-nums text-fg">
           {done}/{total}
         </span>
       </span>
@@ -95,15 +95,15 @@ export const SubtaskProgress: React.FC<{
       aria-label={`Subtasks: ${done} of ${total} done`}
       aria-expanded={expanded}
       className={cn(
-        'inline-flex items-center gap-1 whitespace-nowrap rounded px-1 py-0.5 text-xs font-medium tabular-nums transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800',
-        done === total ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-500 dark:text-zinc-400',
-        expanded && 'bg-zinc-100 dark:bg-zinc-800',
+        'inline-flex items-center gap-1 whitespace-nowrap rounded px-1 py-0.5 text-xs font-medium tabular-nums transition-colors hover:bg-surface-strong',
+        done === total ? 'text-success' : 'text-fg-muted',
+        expanded && 'bg-surface-strong',
         className,
       )}
     >
       <ChevronRight
         size={12}
-        className={cn('-mr-0.5 text-zinc-400 transition-transform duration-150', expanded && 'rotate-90')}
+        className={cn('-mr-0.5 text-fg-subtle transition-transform duration-150', expanded && 'rotate-90')}
       />
       <Ring done={done} total={total} /> {done}/{total}
     </button>
@@ -150,7 +150,7 @@ export const SubtaskList: React.FC<{
   onToggle: (id: string, completed: boolean) => void;
 }> = ({ subtasks, members, currentUserId, canEditAll, onToggle }) => (
   <ul
-    className="ml-3 space-y-0.5 border-l-2 border-zinc-200 pl-2 cursor-default dark:border-zinc-700"
+    className="ml-3 space-y-0.5 border-l-2 border-line-control pl-2 cursor-default"
     aria-label="Subtasks"
     onClick={(event) => event.stopPropagation()}
     onMouseDown={(event) => event.stopPropagation()}
@@ -168,21 +168,18 @@ export const SubtaskList: React.FC<{
       return (
         <li
           key={item.id}
-          className="flex items-center gap-2 rounded-md border border-zinc-200 bg-white px-2 py-1.5 text-xs dark:border-zinc-800 dark:bg-zinc-900"
+          className="flex items-center gap-2 rounded-md border border-line bg-surface px-2 py-1.5 text-xs"
         >
           <SubtaskCheckbox subtask={item} canToggle={canToggle} onToggle={onToggle} />
           <span
-            className={cn(
-              'min-w-0 flex-1 truncate text-zinc-800 dark:text-zinc-200',
-              item.completed && 'line-through text-zinc-400 dark:text-zinc-500',
-            )}
+            className={cn('min-w-0 flex-1 truncate text-fg-secondary', item.completed && 'line-through text-fg-subtle')}
             title={item.title}
           >
             {item.title}
           </span>
           {item.endDate && (
             <span
-              className="flex-shrink-0 tabular-nums text-[0.625rem] text-zinc-500 dark:text-zinc-400"
+              className="flex-shrink-0 tabular-nums text-micro text-fg-muted"
               title={`Due ${formatDateEU(item.endDate)}`}
             >
               {formatDateEU(item.endDate)}

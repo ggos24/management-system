@@ -29,20 +29,20 @@ import {
   History,
   Copy,
 } from './icons';
-import { Modal } from './Modal';
+import { Modal } from './ui/Modal';
 import { RichTextEditor, sanitizeRichTextHtml } from './RichTextEditor';
 import { MultiSelect, MultiSelectOptionGroup } from './MultiSelect';
 import { CustomSelect } from './CustomSelect';
 import { TagSelect } from './TagSelect';
 import { SimpleDatePicker } from './SimpleDatePicker';
-import { Avatar } from './Avatar';
+import { Avatar } from './ui/Avatar';
 import { TaskSubtasksSection } from './TaskSubtasksSection';
 import { SUBTASKS_ENABLED } from '../lib/features';
 import { Button, Input, Label, Divider } from './ui';
 import { useUiStore } from '../stores/uiStore';
 import { useDataStore, resolvePersonFieldConfig } from '../stores/dataStore';
 import { mergeTaskEdits, rebaseUntouched } from '../lib/taskMerge';
-import { AlertBanner } from './AlertBanner';
+import { AlertBanner } from './ui/AlertBanner';
 import { useAuthStore } from '../stores/authStore';
 import { Task, TaskSubtask, TaskComment, TaskActivity, CustomProperty } from '../types';
 import { cn } from '../lib/cn';
@@ -61,8 +61,8 @@ import { supabase } from '../lib/supabase';
 
 const ReadOnlyTaskField: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
   <div className="min-w-0 space-y-1">
-    <p className="text-[0.625rem] font-semibold uppercase tracking-wide text-zinc-400">{label}</p>
-    <div className="min-h-6 text-sm text-zinc-700 dark:text-zinc-300">{children}</div>
+    <p className="text-micro font-semibold uppercase tracking-wide text-fg-subtle">{label}</p>
+    <div className="min-h-6 text-sm text-fg-secondary">{children}</div>
   </div>
 );
 
@@ -689,7 +689,7 @@ export const TaskModal: React.FC = () => {
                   href={seg}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 dark:text-blue-400 underline hover:text-blue-800 dark:hover:text-blue-300 break-all"
+                  className="text-info underline hover:text-blue-800 dark:hover:text-blue-300 break-all"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {seg}
@@ -720,7 +720,7 @@ export const TaskModal: React.FC = () => {
   };
 
   const renderActivityDescription = (a: TaskActivity): React.ReactNode => {
-    const bold = (text: string) => <span className="font-medium text-zinc-700 dark:text-zinc-200">{text}</span>;
+    const bold = (text: string) => <span className="font-medium text-fg-secondary">{text}</span>;
     const formatDate = (v: string) => {
       try {
         return formatDateEU(v);
@@ -1002,13 +1002,13 @@ export const TaskModal: React.FC = () => {
 
   const renderReadOnlyPeople = (ids: string[] | undefined) => {
     const people = members.filter((member) => (ids || []).includes(member.id));
-    if (people.length === 0) return <span className="text-zinc-400">—</span>;
+    if (people.length === 0) return <span className="text-fg-subtle">—</span>;
     return (
       <div className="flex flex-wrap gap-1.5">
         {people.map((person) => (
           <span
             key={person.id}
-            className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 px-2 py-1 text-xs"
+            className="inline-flex items-center gap-1.5 rounded-full bg-surface-strong px-2 py-1 text-xs"
           >
             <Avatar src={person.avatar} alt={person.name} size="sm" className="!h-4 !w-4" />
             {person.name}
@@ -1029,22 +1029,19 @@ export const TaskModal: React.FC = () => {
       return values.length > 0 ? (
         <div className="flex flex-wrap gap-1">
           {values.map((item: string) => (
-            <span
-              key={item}
-              className="rounded bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-600 dark:text-zinc-300"
-            >
+            <span key={item} className="rounded bg-surface-strong px-1.5 py-0.5 text-xs text-fg-secondary">
               {item}
             </span>
           ))}
         </div>
       ) : (
-        <span className="text-zinc-400">—</span>
+        <span className="text-fg-subtle">—</span>
       );
     }
     if (property.type === 'date') {
-      return value ? formatDateEU(toDateOnly(String(value))) : <span className="text-zinc-400">—</span>;
+      return value ? formatDateEU(toDateOnly(String(value))) : <span className="text-fg-subtle">—</span>;
     }
-    return value ? String(value) : <span className="text-zinc-400">—</span>;
+    return value ? String(value) : <span className="text-fg-subtle">—</span>;
   };
 
   // Sits next to the title in both the editable and the read-only header, so one long
@@ -1055,7 +1052,7 @@ export const TaskModal: React.FC = () => {
       onClick={handleCopyTitle}
       title={titleCopied ? 'Title copied' : 'Copy title'}
       aria-label="Copy title"
-      className="mt-0.5 h-10 w-10 md:h-9 md:w-9 flex-shrink-0 flex items-center justify-center rounded-full text-zinc-400 hover:text-black dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+      className="mt-0.5 h-10 w-10 md:h-9 md:w-9 flex-shrink-0 flex items-center justify-center rounded-full text-fg-subtle hover:text-fg hover:bg-surface-strong transition-colors"
     >
       {titleCopied ? <CheckCircle size={18} className="text-emerald-500" /> : <Copy size={18} />}
     </button>
@@ -1072,7 +1069,7 @@ export const TaskModal: React.FC = () => {
             <button
               onClick={() => handleDeleteTask(taskModalData.id!)}
               aria-label="Delete Task"
-              className={`h-11 w-11 md:h-9 md:w-9 flex items-center justify-center text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-full transition-colors ${!taskModalData.id ? 'hidden' : ''}`}
+              className={`h-11 w-11 md:h-9 md:w-9 flex items-center justify-center text-red-400 hover:text-red-600 hover:bg-danger-soft rounded-full transition-colors ${!taskModalData.id ? 'hidden' : ''}`}
             >
               <Trash2 size={18} />
             </button>
@@ -1081,12 +1078,12 @@ export const TaskModal: React.FC = () => {
             <button
               onClick={handleShareTask}
               aria-label="Copy link"
-              className="h-11 w-11 md:h-9 md:w-9 flex items-center justify-center text-zinc-400 hover:text-black dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full transition-colors"
+              className="h-11 w-11 md:h-9 md:w-9 flex items-center justify-center text-fg-subtle hover:text-fg hover:bg-surface-strong rounded-full transition-colors"
             >
               {linkCopied ? <CheckCircle size={18} className="text-emerald-500" /> : <Share2 size={18} />}
             </button>
             {linkCopied && (
-              <div className="absolute top-full right-0 mt-1 px-2 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 rounded whitespace-nowrap">
+              <div className="absolute top-full right-0 mt-1 px-2 py-1 text-xs font-medium text-success-strong bg-success-soft border border-emerald-200 dark:border-emerald-800 rounded whitespace-nowrap">
                 Link copied
               </div>
             )}
@@ -1129,8 +1126,8 @@ export const TaskModal: React.FC = () => {
       <div className="flex flex-col gap-6">
         {/* Deleted task banner */}
         {taskModalData.deletedAt && (
-          <div className="flex items-center gap-3 px-4 py-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg">
-            <AlertTriangle size={16} className="text-amber-600 dark:text-amber-400 flex-shrink-0" />
+          <div className="flex items-center gap-3 px-4 py-3 bg-warning-soft border border-amber-200 dark:border-amber-800 rounded-lg">
+            <AlertTriangle size={16} className="text-warning flex-shrink-0" />
             <div className="flex-1 min-w-0">
               <p className="text-sm text-amber-800 dark:text-amber-300">
                 This task is in the bin.{' '}
@@ -1165,18 +1162,18 @@ export const TaskModal: React.FC = () => {
           {isRelatedOnly && (
             <div className="space-y-5">
               <div className="flex items-start gap-2">
-                <h2 className="min-w-0 flex-1 text-2xl font-bold wrap-anywhere text-zinc-900 dark:text-white">
+                <h2 className="min-w-0 flex-1 text-2xl font-bold wrap-anywhere text-fg">
                   {taskModalData.title || 'Untitled'}
                 </h2>
                 {copyTitleButton}
               </div>
               {readOnlyDescription.hasContent ? (
                 <div
-                  className="rte-content min-h-20 break-words text-sm text-zinc-700 dark:text-zinc-300 [&_a]:text-blue-500 [&_a]:underline [&_h2]:my-2 [&_h2]:text-xl [&_h2]:font-bold [&_h3]:my-1 [&_h3]:text-lg [&_h3]:font-semibold [&_ol]:ml-4 [&_ol]:list-decimal [&_ul]:ml-4 [&_ul]:list-disc"
+                  className="rte-content min-h-20 break-words text-sm text-fg-secondary [&_a]:text-blue-500 [&_a]:underline [&_h2]:my-2 [&_h2]:text-xl [&_h2]:font-bold [&_h3]:my-1 [&_h3]:text-lg [&_h3]:font-semibold [&_ol]:ml-4 [&_ol]:list-decimal [&_ul]:ml-4 [&_ul]:list-disc"
                   dangerouslySetInnerHTML={{ __html: readOnlyDescription.html }}
                 />
               ) : (
-                <div className="min-h-20 text-sm text-zinc-400">No description</div>
+                <div className="min-h-20 text-sm text-fg-subtle">No description</div>
               )}
               {SUBTASKS_ENABLED && (
                 <TaskSubtasksSection
@@ -1189,12 +1186,12 @@ export const TaskModal: React.FC = () => {
                   onDraftChange={setDraftSubtasks}
                 />
               )}
-              <div className="grid grid-cols-1 gap-5 rounded-lg border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-900/50 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 rounded-lg border border-line bg-surface-hover p-5 md:grid-cols-2">
                 <ReadOnlyTaskField label="Section">
                   {getStatusName(teamStatuses, contextTeamId, readOnlyStatusId ?? null) || '—'}
                 </ReadOnlyTaskField>
                 <ReadOnlyTaskField label="Content Type">
-                  {taskModalData.contentInfo?.type || <span className="text-zinc-400">—</span>}
+                  {taskModalData.contentInfo?.type || <span className="text-fg-subtle">—</span>}
                 </ReadOnlyTaskField>
                 {!authorCfg.hidden && (
                   <ReadOnlyTaskField label={authorCfg.label}>
@@ -1226,7 +1223,7 @@ export const TaskModal: React.FC = () => {
                     {taskModalData.startDate ? (
                       formatDateEU(toDateOnly(taskModalData.startDate))
                     ) : (
-                      <span className="text-zinc-400">—</span>
+                      <span className="text-fg-subtle">—</span>
                     )}
                   </ReadOnlyTaskField>
                 )}
@@ -1234,7 +1231,7 @@ export const TaskModal: React.FC = () => {
                   {taskModalData.dueDate ? (
                     formatDateEU(toDateOnly(taskModalData.dueDate))
                   ) : (
-                    <span className="text-zinc-400">—</span>
+                    <span className="text-fg-subtle">—</span>
                   )}
                 </ReadOnlyTaskField>
                 <ReadOnlyTaskField label="Placements">
@@ -1243,14 +1240,14 @@ export const TaskModal: React.FC = () => {
                       {taskModalData.placements.map((placement) => (
                         <span
                           key={placement}
-                          className="rounded bg-zinc-100 px-1.5 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                          className="rounded bg-surface-strong px-1.5 py-0.5 text-xs text-fg-secondary"
                         >
                           {placement}
                         </span>
                       ))}
                     </div>
                   ) : (
-                    <span className="text-zinc-400">—</span>
+                    <span className="text-fg-subtle">—</span>
                   )}
                 </ReadOnlyTaskField>
                 {readOnlyProperties.map((property) => (
@@ -1320,7 +1317,7 @@ export const TaskModal: React.FC = () => {
               />
             )}
 
-            <div className="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-lg p-5">
+            <div className="bg-surface-hover border border-line rounded-lg p-5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 md:gap-x-8 gap-y-4 md:gap-y-5">
                 <CustomSelect
                   icon={CheckCircle}
@@ -1423,12 +1420,10 @@ export const TaskModal: React.FC = () => {
                 {taskStartDateEnabled && (
                   <div className="space-y-1">
                     <div>
-                      <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                      <label className="text-xs font-medium text-fg-muted flex items-center gap-1.5">
                         <CalendarClock size={12} /> Start date
                       </label>
-                      <p className="text-[0.625rem] text-zinc-400 dark:text-zinc-500 mt-0.5">
-                        When work on this task begins
-                      </p>
+                      <p className="text-micro text-fg-subtle mt-0.5">When work on this task begins</p>
                     </div>
                     <SimpleDatePicker
                       value={toDateOnly(taskModalData.startDate || '')}
@@ -1446,12 +1441,10 @@ export const TaskModal: React.FC = () => {
                 )}
                 <div className="space-y-1">
                   <div>
-                    <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                    <label className="text-xs font-medium text-fg-muted flex items-center gap-1.5">
                       <Calendar size={12} /> Due date
                     </label>
-                    <p className="text-[0.625rem] text-zinc-400 dark:text-zinc-500 mt-0.5">
-                      When this task should be finished
-                    </p>
+                    <p className="text-micro text-fg-subtle mt-0.5">When this task should be finished</p>
                   </div>
                   <SimpleDatePicker
                     value={toDateOnly(taskModalData.dueDate)}
@@ -1516,13 +1509,13 @@ export const TaskModal: React.FC = () => {
                 {!taskModalData.id && pendingLinkedTeamIds.length > 0 && (
                   <div className="md:col-span-2">
                     <div className="flex flex-wrap gap-1.5 items-center">
-                      <span className="text-xs text-zinc-400">Will also appear in:</span>
+                      <span className="text-xs text-fg-subtle">Will also appear in:</span>
                       {pendingLinkedTeamIds.map((teamId) => {
                         const team = teams.find((t) => t.id === teamId);
                         return team ? (
                           <span
                             key={teamId}
-                            className="inline-flex items-center text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 rounded-full px-2 py-0.5"
+                            className="inline-flex items-center text-xs bg-info-soft text-info-strong border border-blue-200 dark:border-blue-800 rounded-full px-2 py-0.5"
                           >
                             {team.name}
                           </span>
@@ -1535,10 +1528,10 @@ export const TaskModal: React.FC = () => {
                 {/* Workspace status overview card */}
                 {taskModalData.id && taskTeamLinks.filter((l) => l.taskId === taskModalData.id).length > 0 && (
                   <div className="md:col-span-2">
-                    <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 mb-2">
+                    <label className="text-xs font-medium text-fg-muted flex items-center gap-1.5 mb-2">
                       <Link2 size={12} /> Section per Team
                     </label>
-                    <div className="border border-zinc-200 dark:border-zinc-700 rounded-lg divide-y divide-zinc-100 dark:divide-zinc-800">
+                    <div className="border border-line-control rounded-lg divide-y divide-line-subtle">
                       {/* Home workspace */}
                       {(() => {
                         const homeTeam = teams.find((t) => t.id === taskModalData.teamId);
@@ -1546,11 +1539,9 @@ export const TaskModal: React.FC = () => {
                         const homeStatusName = getStatusName(teamStatuses, homeTeam.id, taskModalData.statusId ?? null);
                         return (
                           <div className="flex items-center justify-between px-3 py-2">
-                            <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
-                              {homeTeam.name}
-                            </span>
+                            <span className="text-sm font-medium text-fg-secondary">{homeTeam.name}</span>
                             <span
-                              className={`text-[0.6875rem] font-medium rounded-full px-2 py-0.5 border ${getStatusColor(homeStatusName)}`}
+                              className={`text-caption font-medium rounded-full px-2 py-0.5 border ${getStatusColor(homeStatusName)}`}
                             >
                               {homeStatusName}
                             </span>
@@ -1566,11 +1557,9 @@ export const TaskModal: React.FC = () => {
                           const linkStatusName = getStatusName(teamStatuses, linkedTeam.id, link.statusId);
                           return (
                             <div key={link.id} className="flex items-center justify-between px-3 py-2">
-                              <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
-                                {linkedTeam.name}
-                              </span>
+                              <span className="text-sm font-medium text-fg-secondary">{linkedTeam.name}</span>
                               <span
-                                className={`text-[0.6875rem] font-medium rounded-full px-2 py-0.5 border ${getStatusColor(linkStatusName)}`}
+                                className={`text-caption font-medium rounded-full px-2 py-0.5 border ${getStatusColor(linkStatusName)}`}
                               >
                                 {linkStatusName}
                               </span>
@@ -1612,7 +1601,7 @@ export const TaskModal: React.FC = () => {
                         {editingPropId === prop.id ? (
                           <input
                             autoFocus
-                            className="text-xs font-medium bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1.5 py-0.5 outline-none w-full"
+                            className="text-xs font-medium bg-surface-raised border border-line-strong rounded px-1.5 py-0.5 outline-none w-full"
                             value={editingPropName}
                             onChange={(e) => setEditingPropName(e.target.value)}
                             onBlur={() => {
@@ -1638,7 +1627,7 @@ export const TaskModal: React.FC = () => {
                             }}
                           />
                         ) : (
-                          <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 capitalize">
+                          <label className="text-xs font-medium text-fg-muted flex items-center gap-1.5 capitalize">
                             {prop.name}
                           </label>
                         )}
@@ -1648,26 +1637,26 @@ export const TaskModal: React.FC = () => {
                               e.stopPropagation();
                               setPropMenuId(propMenuId === prop.id ? null : prop.id);
                             }}
-                            className="opacity-100 md:opacity-0 md:group-hover/prop:opacity-100 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 transition-opacity p-0.5"
+                            className="opacity-100 md:opacity-0 md:group-hover/prop:opacity-100 text-fg-subtle hover:text-fg-secondary transition-opacity p-0.5"
                           >
                             <MoreHorizontal size={14} />
                           </button>
                         )}
                       </div>
                       {propMenuId === prop.id && (
-                        <div className="absolute right-0 top-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl z-50 py-1 w-44">
+                        <div className="absolute right-0 top-5 bg-surface border border-line rounded-lg shadow-xl z-50 py-1 w-44">
                           <button
                             onClick={() => {
                               setEditingPropId(prop.id);
                               setEditingPropName(prop.name);
                               setPropMenuId(null);
                             }}
-                            className="w-full text-left px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 text-xs"
+                            className="w-full text-left px-3 py-1.5 hover:bg-surface-strong flex items-center gap-2 text-xs"
                           >
                             <Edit2 size={12} /> Rename
                           </button>
                           <Divider className="my-1" />
-                          <p className="px-3 py-1 text-[0.625rem] font-semibold text-zinc-400 uppercase">Change Type</p>
+                          <p className="px-3 py-1 text-micro font-semibold text-fg-subtle uppercase">Change Type</p>
                           {[
                             { type: 'text' as const, icon: Type, label: 'Text' },
                             { type: 'select' as const, icon: ListIcon, label: 'Select' },
@@ -1681,7 +1670,7 @@ export const TaskModal: React.FC = () => {
                                 updateProperty(propsTeamId, { ...prop, type });
                                 setPropMenuId(null);
                               }}
-                              className={`w-full text-left px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 text-xs ${prop.type === type ? 'text-black dark:text-white font-medium' : ''}`}
+                              className={`w-full text-left px-3 py-1.5 hover:bg-surface-strong flex items-center gap-2 text-xs ${prop.type === type ? 'text-fg font-medium' : ''}`}
                             >
                               <Icon size={12} /> {label} {prop.type === type && '(current)'}
                             </button>
@@ -1694,7 +1683,7 @@ export const TaskModal: React.FC = () => {
                               }
                               setPropMenuId(null);
                             }}
-                            className="w-full text-left px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 text-xs text-red-500"
+                            className="w-full text-left px-3 py-1.5 hover:bg-surface-strong flex items-center gap-2 text-xs text-red-500"
                           >
                             <Trash2 size={12} /> Delete
                           </button>
@@ -1787,12 +1776,12 @@ export const TaskModal: React.FC = () => {
                 {!isRelatedOnly && (
                   <div className="md:col-span-2 relative">
                     {isAddPropertyOpen ? (
-                      <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg p-3 space-y-2">
+                      <div className="bg-surface border border-line rounded-lg p-3 space-y-2">
                         <div className="flex items-center justify-between">
-                          <h4 className="text-xs font-semibold text-zinc-900 dark:text-white">New Property</h4>
+                          <h4 className="text-xs font-semibold text-fg">New Property</h4>
                           <button
                             onClick={() => setIsAddPropertyOpen(false)}
-                            className="text-zinc-400 hover:text-zinc-600"
+                            className="text-fg-subtle hover:text-zinc-600"
                           >
                             <X size={14} />
                           </button>
@@ -1814,7 +1803,7 @@ export const TaskModal: React.FC = () => {
                             <button
                               key={type}
                               onClick={() => setNewPropType(type)}
-                              className={`w-full text-left px-2 py-1.5 rounded text-xs flex items-center gap-2 ${newPropType === type ? 'bg-zinc-100 dark:bg-zinc-800 font-medium' : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/50'}`}
+                              className={`w-full text-left px-2 py-1.5 rounded text-xs flex items-center gap-2 ${newPropType === type ? 'bg-surface-strong font-medium' : 'hover:bg-surface-hover'}`}
                             >
                               <Icon size={12} /> {label}
                             </button>
@@ -1848,7 +1837,7 @@ export const TaskModal: React.FC = () => {
                     ) : (
                       <button
                         onClick={() => setIsAddPropertyOpen(true)}
-                        className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 font-medium transition-colors"
+                        className="flex items-center gap-1.5 text-xs text-fg-subtle hover:text-fg-secondary font-medium transition-colors"
                       >
                         <Plus size={14} /> Add Property
                       </button>
@@ -1863,14 +1852,14 @@ export const TaskModal: React.FC = () => {
           {taskModalData.id && (
             <div className="space-y-3">
               {/* Tab switcher */}
-              <div className="flex items-center gap-1 border-b border-zinc-200 dark:border-zinc-800">
+              <div className="flex items-center gap-1 border-b border-line">
                 <button
                   onClick={() => setActiveTab('comments')}
                   className={cn(
                     'flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border-b-2 -mb-px transition-colors',
                     activeTab === 'comments'
-                      ? 'border-zinc-900 dark:border-white text-zinc-900 dark:text-white'
-                      : 'border-transparent text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300',
+                      ? 'border-line-inverse text-fg'
+                      : 'border-transparent text-fg-subtle hover:text-fg-secondary',
                   )}
                 >
                   <MessageSquare size={12} /> Comments{comments.length > 0 ? ` (${comments.length})` : ''}
@@ -1880,8 +1869,8 @@ export const TaskModal: React.FC = () => {
                   className={cn(
                     'flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border-b-2 -mb-px transition-colors',
                     activeTab === 'activity'
-                      ? 'border-zinc-900 dark:border-white text-zinc-900 dark:text-white'
-                      : 'border-transparent text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300',
+                      ? 'border-line-inverse text-fg'
+                      : 'border-transparent text-fg-subtle hover:text-fg-secondary',
                   )}
                 >
                   <History size={12} /> Activity
@@ -1894,9 +1883,9 @@ export const TaskModal: React.FC = () => {
                   {/* Comment list */}
                   <div className="max-h-[min(300px,50dvh)] overflow-y-auto custom-scrollbar space-y-3">
                     {isLoadingComments ? (
-                      <p className="text-xs text-zinc-400 italic py-4 text-center">Loading comments...</p>
+                      <p className="text-xs text-fg-subtle italic py-4 text-center">Loading comments...</p>
                     ) : comments.length === 0 ? (
-                      <p className="text-xs text-zinc-400 italic py-4 text-center">No comments yet</p>
+                      <p className="text-xs text-fg-subtle italic py-4 text-center">No comments yet</p>
                     ) : (
                       comments.map((c) => (
                         <div key={c.id} className="flex gap-2.5 group/comment">
@@ -1908,14 +1897,12 @@ export const TaskModal: React.FC = () => {
                           />
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-0.5">
-                              <span className="text-xs font-semibold text-zinc-900 dark:text-white">{c.userName}</span>
-                              <span className="text-[0.6875rem] md:text-[0.625rem] text-zinc-400">
+                              <span className="text-xs font-semibold text-fg">{c.userName}</span>
+                              <span className="text-caption md:text-micro text-fg-subtle">
                                 {formatCommentTime(c.createdAt)}
                               </span>
                               {c.updatedAt && (
-                                <span className="text-[0.6875rem] md:text-[0.625rem] text-zinc-400 italic">
-                                  (edited)
-                                </span>
+                                <span className="text-caption md:text-micro text-fg-subtle italic">(edited)</span>
                               )}
                               {currentUser &&
                                 (currentUser.id === c.userId || (!isRelatedOnly && currentUser.role === 'admin')) && (
@@ -1928,14 +1915,14 @@ export const TaskModal: React.FC = () => {
                                           setEditingMentionIds(c.mentionedIds || []);
                                           setShowEditingMentionDropdown(false);
                                         }}
-                                        className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300"
+                                        className="text-fg-subtle hover:text-fg-secondary"
                                       >
                                         <Edit2 size={12} />
                                       </button>
                                     )}
                                     <button
                                       onClick={() => handleDeleteComment(c.id)}
-                                      className="text-zinc-400 hover:text-red-500"
+                                      className="text-fg-subtle hover:text-red-500"
                                     >
                                       <Trash2 size={12} />
                                     </button>
@@ -1947,7 +1934,7 @@ export const TaskModal: React.FC = () => {
                                 <textarea
                                   ref={editingCommentInputRef}
                                   autoFocus
-                                  className="w-full p-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs outline-none focus:ring-1 focus:ring-zinc-400 resize-none"
+                                  className="w-full p-2 bg-surface-raised border border-line-control rounded-lg text-xs outline-none focus:ring-1 focus:ring-focus resize-none"
                                   rows={2}
                                   value={editingCommentText}
                                   onChange={handleEditingCommentInput}
@@ -1963,16 +1950,16 @@ export const TaskModal: React.FC = () => {
                                   }}
                                 />
                                 {showEditingMentionDropdown && filteredEditingMembers.length > 0 && (
-                                  <div className="absolute left-0 bottom-full mb-1 w-56 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl z-50 max-h-40 overflow-y-auto">
+                                  <div className="absolute left-0 bottom-full mb-1 w-56 bg-surface border border-line rounded-lg shadow-xl z-50 max-h-40 overflow-y-auto">
                                     {filteredEditingMembers.map((member) => (
                                       <button
                                         key={member.id}
                                         type="button"
                                         onClick={() => insertEditingMention(member)}
-                                        className="w-full text-left px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 text-xs"
+                                        className="w-full text-left px-3 py-1.5 hover:bg-surface-strong flex items-center gap-2 text-xs"
                                       >
                                         <Avatar src={member.avatar} alt={member.name} size="sm" />
-                                        <span className="text-zinc-900 dark:text-white">{member.name}</span>
+                                        <span className="text-fg">{member.name}</span>
                                       </button>
                                     ))}
                                   </div>
@@ -1995,7 +1982,7 @@ export const TaskModal: React.FC = () => {
                                 </div>
                               </div>
                             ) : (
-                              <p className="text-xs text-zinc-700 dark:text-zinc-300 whitespace-pre-wrap break-words">
+                              <p className="text-xs text-fg-secondary whitespace-pre-wrap break-words">
                                 {renderCommentContent(c.content, c.mentionedIds || [])}
                               </p>
                             )}
@@ -2019,7 +2006,7 @@ export const TaskModal: React.FC = () => {
                     <div className="flex-1 space-y-2 relative">
                       <textarea
                         ref={commentInputRef}
-                        className="w-full p-2.5 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-lg text-xs outline-none focus:ring-1 focus:ring-zinc-400 focus:border-zinc-400 resize-none placeholder-zinc-400"
+                        className="w-full p-2.5 bg-surface-muted border border-line-control rounded-lg text-xs outline-none focus:ring-1 focus:ring-focus focus:border-zinc-400 resize-none placeholder-fg-subtle"
                         rows={2}
                         placeholder="Write a comment... Use @ to mention someone"
                         value={commentText}
@@ -2033,16 +2020,16 @@ export const TaskModal: React.FC = () => {
                       />
                       {/* @mention dropdown */}
                       {showMentionDropdown && filteredMembers.length > 0 && (
-                        <div className="absolute left-0 bottom-full mb-1 w-56 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl z-50 max-h-40 overflow-y-auto">
+                        <div className="absolute left-0 bottom-full mb-1 w-56 bg-surface border border-line rounded-lg shadow-xl z-50 max-h-40 overflow-y-auto">
                           {filteredMembers.map((m) => (
                             <button
                               key={m.id}
                               type="button"
                               onClick={() => insertMention(m)}
-                              className="w-full text-left px-3 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 text-xs"
+                              className="w-full text-left px-3 py-1.5 hover:bg-surface-strong flex items-center gap-2 text-xs"
                             >
                               <Avatar src={m.avatar} alt={m.name} size="sm" />
-                              <span className="text-zinc-900 dark:text-white">{m.name}</span>
+                              <span className="text-fg">{m.name}</span>
                             </button>
                           ))}
                         </div>
@@ -2051,7 +2038,7 @@ export const TaskModal: React.FC = () => {
                         <button
                           onClick={handleAddComment}
                           disabled={!commentText.trim()}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-xs font-medium rounded-lg hover:bg-zinc-800 dark:hover:bg-zinc-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-inverse text-fg-inverse text-xs font-medium rounded-lg hover:bg-zinc-800 dark:hover:bg-zinc-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                         >
                           <Send size={12} />
                           Send
@@ -2066,9 +2053,9 @@ export const TaskModal: React.FC = () => {
               {activeTab === 'activity' && (
                 <div className="max-h-[min(300px,50dvh)] overflow-y-auto custom-scrollbar space-y-2.5">
                   {isLoadingActivities ? (
-                    <p className="text-xs text-zinc-400 italic py-4 text-center">Loading activity...</p>
+                    <p className="text-xs text-fg-subtle italic py-4 text-center">Loading activity...</p>
                   ) : visibleActivities.length === 0 ? (
-                    <p className="text-xs text-zinc-400 italic py-4 text-center">No activity yet</p>
+                    <p className="text-xs text-fg-subtle italic py-4 text-center">No activity yet</p>
                   ) : (
                     visibleActivities.map((a) => (
                       <div key={a.id} className="flex gap-2.5 items-start">
@@ -2080,12 +2067,10 @@ export const TaskModal: React.FC = () => {
                         />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-baseline gap-2 flex-wrap">
-                            <span className="text-xs font-semibold text-zinc-900 dark:text-white">{a.userName}</span>
-                            <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                              {renderActivityDescription(a)}
-                            </span>
+                            <span className="text-xs font-semibold text-fg">{a.userName}</span>
+                            <span className="text-xs text-fg-muted">{renderActivityDescription(a)}</span>
                           </div>
-                          <span className="text-[0.625rem] text-zinc-400">{formatCommentTime(a.createdAt)}</span>
+                          <span className="text-micro text-fg-subtle">{formatCommentTime(a.createdAt)}</span>
                         </div>
                       </div>
                     ))
@@ -2099,7 +2084,7 @@ export const TaskModal: React.FC = () => {
             <Label variant="section" className="flex items-center gap-2">
               <LinkIcon size={12} /> Links
               {taskModalData.links && taskModalData.links.length > 0 && (
-                <span className="text-[0.625rem] text-zinc-400 font-normal">({taskModalData.links.length})</span>
+                <span className="text-micro text-fg-subtle font-normal">({taskModalData.links.length})</span>
               )}
             </Label>
 
@@ -2108,10 +2093,7 @@ export const TaskModal: React.FC = () => {
               <div className="space-y-1.5">
                 {taskModalData.links.map((link, idx) =>
                   !isRelatedOnly && editingLinkIdx === idx ? (
-                    <div
-                      key={idx}
-                      className="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-lg p-2.5 space-y-2"
-                    >
+                    <div key={idx} className="bg-surface-hover border border-line rounded-lg p-2.5 space-y-2">
                       <Input
                         placeholder="Title (optional)"
                         value={editLinkTitle}
@@ -2139,20 +2121,20 @@ export const TaskModal: React.FC = () => {
                   ) : (
                     <div
                       key={idx}
-                      className="flex items-center gap-2 px-2.5 py-2 rounded-lg border border-zinc-100 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900/50 group/link transition-colors"
+                      className="flex items-center gap-2 px-2.5 py-2 rounded-lg border border-line-subtle hover:bg-surface-hover group/link transition-colors"
                     >
-                      <LinkIcon size={14} className="text-zinc-400 flex-shrink-0" />
+                      <LinkIcon size={14} className="text-fg-subtle flex-shrink-0" />
                       <div className="flex-1 min-w-0">
                         <a
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline truncate block"
+                          className="text-xs font-medium text-info hover:underline truncate block"
                           onClick={(e) => e.stopPropagation()}
                         >
                           {link.title || link.url}
                         </a>
-                        {link.title && <span className="text-[0.625rem] text-zinc-400 truncate block">{link.url}</span>}
+                        {link.title && <span className="text-micro text-fg-subtle truncate block">{link.url}</span>}
                       </div>
                       {!isRelatedOnly && (
                         <div className="flex items-center gap-0.5 opacity-100 md:opacity-0 md:group-hover/link:opacity-100 transition-opacity flex-shrink-0">
@@ -2162,13 +2144,13 @@ export const TaskModal: React.FC = () => {
                               setEditLinkTitle(link.title);
                               setEditLinkUrl(link.url);
                             }}
-                            className="p-1 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 rounded"
+                            className="p-1 text-fg-subtle hover:text-fg-secondary rounded"
                           >
                             <Edit2 size={12} />
                           </button>
                           <button
                             onClick={() => handleRemoveLink(idx)}
-                            className="p-1 text-zinc-400 hover:text-red-500 rounded"
+                            className="p-1 text-fg-subtle hover:text-red-500 rounded"
                           >
                             <X size={12} />
                           </button>
@@ -2183,7 +2165,7 @@ export const TaskModal: React.FC = () => {
             {/* Add link form */}
             {!isRelatedOnly &&
               (isAddingLink ? (
-                <div className="bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-lg p-2.5 space-y-2">
+                <div className="bg-surface-hover border border-line rounded-lg p-2.5 space-y-2">
                   <Input
                     placeholder="https://..."
                     value={newLinkUrl}
@@ -2226,7 +2208,7 @@ export const TaskModal: React.FC = () => {
               ) : (
                 <button
                   onClick={() => setIsAddingLink(true)}
-                  className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300 font-medium transition-colors"
+                  className="flex items-center gap-1.5 text-xs text-fg-subtle hover:text-fg-secondary font-medium transition-colors"
                 >
                   <Plus size={14} /> Add Link
                 </button>
@@ -2252,9 +2234,7 @@ export const TaskModal: React.FC = () => {
           </>
         }
       >
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          This task will be moved to the bin and can be restored within 30 days.
-        </p>
+        <p className="text-sm text-fg-muted">This task will be moved to the bin and can be restored within 30 days.</p>
       </Modal>
 
       {/* Unsaved Changes Confirmation Modal */}
@@ -2286,9 +2266,7 @@ export const TaskModal: React.FC = () => {
           </>
         }
       >
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          You have unsaved changes. Would you like to save them before closing?
-        </p>
+        <p className="text-sm text-fg-muted">You have unsaved changes. Would you like to save them before closing?</p>
       </Modal>
     </Modal>
   );

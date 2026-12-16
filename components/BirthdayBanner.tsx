@@ -3,7 +3,7 @@ import { Cake, X } from './icons';
 import { useAuthStore } from '../stores/authStore';
 import { useDataStore } from '../stores/dataStore';
 import { isBirthdayOn } from '../lib/birthday';
-import { Avatar } from './Avatar';
+import { Avatar } from './ui/Avatar';
 
 /** Past this the faces just crowd the strip — the message still names everyone. */
 const MAX_AVATARS = 3;

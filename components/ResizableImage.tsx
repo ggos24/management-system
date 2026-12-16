@@ -79,14 +79,14 @@ const ImageNodeView: React.FC<{
           alt={alt || ''}
           title={title || undefined}
           className={`block w-full h-auto rounded-lg ${
-            selected ? 'ring-2 ring-blue-500' : ''
+            selected ? 'ring-2 ring-focus' : ''
           } ${resizing ? 'pointer-events-none select-none' : ''}`}
           draggable={false}
         />
 
         {/* Toolbar — visible on selection */}
         {selected && (
-          <div className="absolute -top-10 left-1/2 -translate-x-1/2 flex items-center gap-0.5 bg-zinc-900 dark:bg-zinc-100 rounded-lg p-1 shadow-lg z-10 whitespace-nowrap">
+          <div className="absolute -top-10 left-1/2 -translate-x-1/2 flex items-center gap-0.5 bg-surface-inverse rounded-lg p-1 shadow-lg z-10 whitespace-nowrap">
             {/* Size presets */}
             {SIZE_PRESETS.map((preset) => (
               <button
@@ -97,8 +97,8 @@ const ImageNodeView: React.FC<{
                 }}
                 className={`px-1.5 py-0.5 rounded text-xs font-medium transition-colors ${
                   width === preset.value || (!width && preset.value === 100)
-                    ? 'bg-zinc-700 dark:bg-zinc-300 text-white dark:text-zinc-900'
-                    : 'text-zinc-400 dark:text-zinc-600 hover:text-white dark:hover:text-zinc-900'
+                    ? 'bg-zinc-700 dark:bg-zinc-300 text-fg-inverse'
+                    : 'text-zinc-400 dark:text-zinc-600 hover:text-fg-inverse'
                 }`}
               >
                 {preset.label}
@@ -117,8 +117,8 @@ const ImageNodeView: React.FC<{
                 }}
                 className={`p-1 rounded transition-colors ${
                   (align || 'center') === value
-                    ? 'bg-zinc-700 dark:bg-zinc-300 text-white dark:text-zinc-900'
-                    : 'text-zinc-400 dark:text-zinc-600 hover:text-white dark:hover:text-zinc-900'
+                    ? 'bg-zinc-700 dark:bg-zinc-300 text-fg-inverse'
+                    : 'text-zinc-400 dark:text-zinc-600 hover:text-fg-inverse'
                 }`}
               >
                 <Icon size={12} />

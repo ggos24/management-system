@@ -1,18 +1,135 @@
 @import 'tailwindcss';
 
+/*
+ * ─── Design tokens ───────────────────────────────────────────────────────────
+ * Three layers (see DESIGN_SYSTEM.md):
+ *   1. primitives  – Tailwind's own palette (zinc, red, …) and spacing scale
+ *   2. semantic    – roles below (canvas, surface, fg, line, accent, danger…), one value per theme
+ *   3. components  – components/ui/* use only the roles
+ * Feature code uses the role classes (bg-surface, text-fg-muted, border-line…),
+ * never raw zinc-* / hex, so a theme or brand change happens here only.
+ */
+:root {
+  /* Backgrounds */
+  --ds-canvas: #fff; /* page */
+  --ds-surface: #fff; /* cards, modals, panels */
+  --ds-surface-raised: #fff; /* popovers, menus, dropdowns */
+  --ds-surface-muted: var(--color-zinc-50); /* inputs, sunken areas */
+  --ds-surface-hover: var(--color-zinc-50); /* row / item hover */
+  --ds-surface-strong: var(--color-zinc-100); /* selected item, chip, hover on surface */
+  --ds-surface-stronger: var(--color-zinc-200); /* pressed, tracks, avatar placeholder */
+  --ds-surface-inverse: var(--color-zinc-900); /* primary button, tooltip */
+  /* Text */
+  --ds-fg: var(--color-zinc-900);
+  --ds-fg-secondary: var(--color-zinc-600);
+  --ds-fg-muted: var(--color-zinc-500);
+  --ds-fg-subtle: var(--color-zinc-400); /* icons, hints */
+  --ds-fg-faint: var(--color-zinc-300); /* disabled, placeholders on dark fills */
+  --ds-fg-inverse: #fff;
+  /* Lines */
+  --ds-line: var(--color-zinc-200);
+  --ds-line-control: var(--color-zinc-200); /* input / control borders */
+  --ds-line-subtle: var(--color-zinc-100); /* dividers inside a surface */
+  --ds-line-strong: var(--color-zinc-300);
+  --ds-line-inverse: var(--color-zinc-900);
+  --ds-focus: var(--color-zinc-400);
+  /* Accent — the brand colour. Black/white for now: change these two lines to brand the app. */
+  --ds-accent: var(--color-zinc-900);
+  --ds-accent-fg: #fff;
+  /* Status */
+  --ds-danger: var(--color-red-600); /* text, icons */
+  --ds-danger-strong: var(--color-red-700); /* text on danger-soft */
+  --ds-danger-soft: var(--color-red-50); /* tinted background */
+  --ds-success: var(--color-emerald-600); /* text, icons */
+  --ds-success-strong: var(--color-emerald-700); /* text on success-soft */
+  --ds-success-soft: var(--color-emerald-50); /* tinted background */
+  --ds-warning: var(--color-amber-600); /* text, icons */
+  --ds-warning-strong: var(--color-amber-700); /* text on warning-soft */
+  --ds-warning-soft: var(--color-amber-50); /* tinted background */
+  --ds-info: var(--color-blue-600); /* text, icons */
+  --ds-info-strong: var(--color-blue-700); /* text on info-soft */
+  --ds-info-soft: var(--color-blue-50); /* tinted background */
+}
+.dark {
+  --ds-canvas: #000;
+  --ds-surface: var(--color-zinc-900);
+  --ds-surface-raised: var(--color-zinc-800);
+  --ds-surface-muted: var(--color-zinc-900);
+  --ds-surface-hover: color-mix(in oklab, var(--color-zinc-800) 50%, transparent);
+  --ds-surface-strong: var(--color-zinc-800);
+  --ds-surface-stronger: var(--color-zinc-700);
+  --ds-surface-inverse: #fff;
+  --ds-fg: #fff;
+  --ds-fg-secondary: var(--color-zinc-300);
+  --ds-fg-muted: var(--color-zinc-400);
+  --ds-fg-subtle: var(--color-zinc-400);
+  --ds-fg-faint: var(--color-zinc-600);
+  --ds-fg-inverse: var(--color-zinc-900);
+  --ds-line: var(--color-zinc-800);
+  --ds-line-control: var(--color-zinc-700);
+  --ds-line-subtle: var(--color-zinc-800);
+  --ds-line-strong: var(--color-zinc-700);
+  --ds-line-inverse: #fff;
+  --ds-accent: #fff;
+  --ds-accent-fg: var(--color-zinc-900);
+  --ds-danger: var(--color-red-400);
+  --ds-danger-strong: var(--color-red-300);
+  --ds-danger-soft: color-mix(in oklab, var(--color-red-900) 20%, transparent);
+  --ds-success: var(--color-emerald-400);
+  --ds-success-strong: var(--color-emerald-300);
+  --ds-success-soft: color-mix(in oklab, var(--color-emerald-900) 20%, transparent);
+  --ds-warning: var(--color-amber-400);
+  --ds-warning-strong: var(--color-amber-300);
+  --ds-warning-soft: color-mix(in oklab, var(--color-amber-900) 20%, transparent);
+  --ds-info: var(--color-blue-400);
+  --ds-info-strong: var(--color-blue-300);
+  --ds-info-soft: color-mix(in oklab, var(--color-blue-900) 20%, transparent);
+}
+
+/* Roles exposed as Tailwind colours: bg-surface, text-fg-muted, border-line, ring-focus… */
+@theme inline {
+  --color-canvas: var(--ds-canvas);
+  --color-surface: var(--ds-surface);
+  --color-surface-raised: var(--ds-surface-raised);
+  --color-surface-muted: var(--ds-surface-muted);
+  --color-surface-hover: var(--ds-surface-hover);
+  --color-surface-strong: var(--ds-surface-strong);
+  --color-surface-stronger: var(--ds-surface-stronger);
+  --color-surface-inverse: var(--ds-surface-inverse);
+  --color-fg: var(--ds-fg);
+  --color-fg-secondary: var(--ds-fg-secondary);
+  --color-fg-muted: var(--ds-fg-muted);
+  --color-fg-subtle: var(--ds-fg-subtle);
+  --color-fg-faint: var(--ds-fg-faint);
+  --color-fg-inverse: var(--ds-fg-inverse);
+  --color-line: var(--ds-line);
+  --color-line-control: var(--ds-line-control);
+  --color-line-subtle: var(--ds-line-subtle);
+  --color-line-strong: var(--ds-line-strong);
+  --color-line-inverse: var(--ds-line-inverse);
+  --color-focus: var(--ds-focus);
+  --color-accent: var(--ds-accent);
+  --color-accent-fg: var(--ds-accent-fg);
+  --color-danger: var(--ds-danger);
+  --color-danger-strong: var(--ds-danger-strong);
+  --color-danger-soft: var(--ds-danger-soft);
+  --color-success: var(--ds-success);
+  --color-success-strong: var(--ds-success-strong);
+  --color-success-soft: var(--ds-success-soft);
+  --color-warning: var(--ds-warning);
+  --color-warning-strong: var(--ds-warning-strong);
+  --color-warning-soft: var(--ds-warning-soft);
+  --color-info: var(--ds-info);
+  --color-info-strong: var(--ds-info-strong);
+  --color-info-soft: var(--ds-info-soft);
+}
+
 @theme {
   --font-sans: 'Inter', sans-serif;
-  --color-brand-50: #fafafa;
-  --color-brand-100: #f4f4f5;
-  --color-brand-200: #e4e4e7;
-  --color-brand-300: #d4d4d8;
-  --color-brand-400: #a1a1aa;
-  --color-brand-500: #71717a;
-  --color-brand-600: #52525b;
-  --color-brand-700: #3f3f46;
-  --color-brand-800: #27272a;
-  --color-brand-900: #18181b;
-  --color-brand-950: #09090b;
+
+  /* Small text sizes below Tailwind's text-xs (12px). In rem, so they follow the interface size. */
+  --text-caption: 0.6875rem; /* 11px: meta lines, table headers */
+  --text-micro: 0.625rem; /* 10px: badges, counters */
 
   /* Motion tokens */
   --duration-fast: 120ms;
@@ -81,9 +198,17 @@
 
 @utility focus-ring {
   &:focus-visible {
-    outline: 2px solid var(--color-brand-400);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
+}
+
+/* Stacking layers: popovers (menus, selects, date pickers) open above modals. */
+@utility z-modal {
+  z-index: 9999;
+}
+@utility z-popover {
+  z-index: 10000;
 }
 
 @utility safe-b {
@@ -176,7 +301,7 @@
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   letter-spacing: -0.025em;
 }
 

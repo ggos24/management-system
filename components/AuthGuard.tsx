@@ -50,15 +50,15 @@ export const AuthGuard: React.FC = () => {
   // they do not use the web app.
   if (telegramGate) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-black p-4">
+      <div className="min-h-screen flex items-center justify-center bg-surface-muted p-4">
         <div className="text-center max-w-sm">
-          <div className="w-12 h-12 bg-zinc-900 dark:bg-white rounded-lg mx-auto mb-4 flex items-center justify-center">
-            <Send size={22} className="text-white dark:text-black" />
+          <div className="w-12 h-12 bg-surface-inverse rounded-lg mx-auto mb-4 flex items-center justify-center">
+            <Send size={22} className="text-fg-inverse" />
           </div>
-          <h1 className="text-xl font-bold text-zinc-900 dark:text-white mb-2">
+          <h1 className="text-xl font-bold text-fg mb-2">
             {telegramGate === 'not_linked' ? 'Telegram not linked' : 'No access'}
           </h1>
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-fg-muted">
             {telegramGate === 'not_linked'
               ? 'This Telegram account is not connected to a UNITIES profile yet. Ask an admin to send you a link code, then open this app again.'
               : 'Your profile does not have access to the equipment tool. Ask an admin if you think this is wrong.'}

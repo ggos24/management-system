@@ -61,9 +61,7 @@ const TreeItem: React.FC<{
           onSelect(node.doc);
         }}
         className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-sm transition-colors ${
-          isActive
-            ? 'bg-zinc-200 dark:bg-zinc-700 text-zinc-900 dark:text-white font-medium'
-            : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-800'
+          isActive ? 'bg-surface-stronger text-fg font-medium' : 'text-fg-muted hover:bg-surface-hover'
         }`}
         style={{ paddingLeft: `${8 + depth * 16}px` }}
       >
@@ -71,9 +69,9 @@ const TreeItem: React.FC<{
           <>
             {hasChildren ? (
               expanded ? (
-                <ChevronDown size={14} className="flex-shrink-0 text-zinc-400" />
+                <ChevronDown size={14} className="flex-shrink-0 text-fg-subtle" />
               ) : (
-                <ChevronRight size={14} className="flex-shrink-0 text-zinc-400" />
+                <ChevronRight size={14} className="flex-shrink-0 text-fg-subtle" />
               )
             ) : (
               <span className="w-3.5" />
@@ -89,7 +87,7 @@ const TreeItem: React.FC<{
         ) : (
           <>
             <span className="w-3.5" />
-            <FileText size={14} className="flex-shrink-0 text-zinc-400" />
+            <FileText size={14} className="flex-shrink-0 text-fg-subtle" />
           </>
         )}
         <span className="truncate">{node.doc.title}</span>
@@ -106,7 +104,7 @@ export const DocsTreeSidebar: React.FC<DocsTreeSidebarProps> = ({ docs, activeId
   const tree = useMemo(() => buildTree(docs, filter), [docs, filter]);
 
   if (tree.length === 0) {
-    return <div className="px-3 py-6 text-center text-xs text-zinc-400">No articles found</div>;
+    return <div className="px-3 py-6 text-center text-xs text-fg-subtle">No articles found</div>;
   }
 
   return (

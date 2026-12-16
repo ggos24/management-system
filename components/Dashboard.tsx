@@ -15,7 +15,7 @@ import { Task, Member, Absence, Team, TeamStatus } from '../types';
 import { Briefcase, TrendingUp, TrendingDown, Minus } from './icons';
 import { CustomSelect } from './CustomSelect';
 import { DateRangeFilter } from './DateRangeFilter';
-import { Avatar } from './Avatar';
+import { Avatar } from './ui/Avatar';
 import { Card } from './ui';
 import { getStatusHexColor } from '../constants';
 import { formatDateRangeEU, getDateDiffFromToday, toDateOnly } from '../lib/utils';
@@ -50,16 +50,16 @@ const TrendBadge: React.FC<{ value: number | null; invertColor?: boolean; suffix
   const rounded = Math.round(value);
   if (rounded === 0)
     return (
-      <span className="inline-flex items-center gap-0.5 text-[0.625rem] font-medium text-zinc-400 mt-1">
+      <span className="inline-flex items-center gap-0.5 text-micro font-medium text-fg-subtle mt-1">
         <Minus size={10} />0{suffix}
       </span>
     );
   const isPositive = rounded > 0;
   const isGood = invertColor ? !isPositive : isPositive;
-  const colorClass = isGood ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400';
+  const colorClass = isGood ? 'text-success' : 'text-danger';
   const Icon = isPositive ? TrendingUp : TrendingDown;
   return (
-    <span className={`inline-flex items-center gap-0.5 text-[0.625rem] font-medium mt-1 ${colorClass}`}>
+    <span className={`inline-flex items-center gap-0.5 text-micro font-medium mt-1 ${colorClass}`}>
       <Icon size={10} />
       {isPositive ? '+' : ''}
       {rounded}
@@ -318,7 +318,7 @@ const Dashboard: React.FC<DashboardProps> = ({ tasks, members, absences, teams, 
   const teamLabel = teamFilter === ALL_TEAMS ? 'All Teams' : teams.find((t) => t.id === teamFilter)?.name;
 
   return (
-    <div className="p-3 md:p-6 space-y-6 animate-fade-in bg-white dark:bg-black h-full overflow-y-auto custom-scrollbar font-sans">
+    <div className="p-3 md:p-6 space-y-6 animate-fade-in bg-canvas h-full overflow-y-auto custom-scrollbar font-sans">
       {/* CSS custom properties for dark-mode-aware tooltip */}
       <style>{`
         :root {
@@ -333,9 +333,9 @@ const Dashboard: React.FC<DashboardProps> = ({ tasks, members, absences, teams, 
 
       <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-900 dark:text-white tracking-tight">Dashboard</h1>
-          <p className="text-zinc-500 text-sm mt-1">
-            Overview for <span className="font-semibold text-zinc-900 dark:text-zinc-300">{teamLabel}</span>
+          <h1 className="text-2xl font-bold text-fg tracking-tight">Dashboard</h1>
+          <p className="text-fg-muted text-sm mt-1">
+            Overview for <span className="font-semibold text-fg">{teamLabel}</span>
           </p>
         </div>
         <div className="w-full md:w-auto flex flex-col sm:flex-row flex-wrap gap-2 md:gap-3 md:items-center">
@@ -367,10 +367,8 @@ const Dashboard: React.FC<DashboardProps> = ({ tasks, members, absences, teams, 
           padding="lg"
           className="flex flex-col items-center justify-center text-center h-auto min-h-28 md:h-36 p-4 md:p-6"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-white mb-1">{metrics.active}</h2>
-          <p className="text-[0.625rem] md:text-xs font-semibold uppercase tracking-wider text-zinc-500">
-            Active Tasks
-          </p>
+          <h2 className="text-3xl md:text-4xl font-bold text-fg mb-1">{metrics.active}</h2>
+          <p className="text-micro md:text-xs font-semibold uppercase tracking-wider text-fg-muted">Active Tasks</p>
           <TrendBadge value={metrics.trends.active} />
         </Card>
 
@@ -378,8 +376,8 @@ const Dashboard: React.FC<DashboardProps> = ({ tasks, members, absences, teams, 
           padding="lg"
           className="flex flex-col items-center justify-center text-center h-auto min-h-28 md:h-36 p-4 md:p-6"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-white mb-1">{metrics.completed}</h2>
-          <p className="text-[0.625rem] md:text-xs font-semibold uppercase tracking-wider text-zinc-500">Completed</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-fg mb-1">{metrics.completed}</h2>
+          <p className="text-micro md:text-xs font-semibold uppercase tracking-wider text-fg-muted">Completed</p>
           <TrendBadge value={metrics.trends.completed} />
         </Card>
 
@@ -387,12 +385,12 @@ const Dashboard: React.FC<DashboardProps> = ({ tasks, members, absences, teams, 
           padding="lg"
           className="flex flex-col items-center justify-center text-center h-auto min-h-28 md:h-36 p-4 md:p-6"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-red-600 dark:text-red-400 mb-1">{metrics.overdue}</h2>
-          <p className="text-[0.625rem] md:text-xs font-semibold uppercase tracking-wider text-zinc-500">Overdue</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-danger mb-1">{metrics.overdue}</h2>
+          <p className="text-micro md:text-xs font-semibold uppercase tracking-wider text-fg-muted">Overdue</p>
           <div className="flex items-center gap-2 mt-1 flex-wrap justify-center">
             <TrendBadge value={metrics.trends.overdue} invertColor />
             {metrics.avgOverdueDays > 0 && (
-              <span className="text-[0.625rem] text-zinc-400">avg {metrics.avgOverdueDays}d</span>
+              <span className="text-micro text-fg-subtle">avg {metrics.avgOverdueDays}d</span>
             )}
           </div>
         </Card>
@@ -401,12 +399,10 @@ const Dashboard: React.FC<DashboardProps> = ({ tasks, members, absences, teams, 
           padding="lg"
           className="flex flex-col items-center justify-center text-center h-auto min-h-28 md:h-36 p-4 md:p-6"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 dark:text-white mb-1">
+          <h2 className="text-3xl md:text-4xl font-bold text-fg mb-1">
             {metrics.onTimeRate !== null ? `${metrics.onTimeRate}%` : '\u2014'}
           </h2>
-          <p className="text-[0.625rem] md:text-xs font-semibold uppercase tracking-wider text-zinc-500">
-            On-Time Rate
-          </p>
+          <p className="text-micro md:text-xs font-semibold uppercase tracking-wider text-fg-muted">On-Time Rate</p>
           <TrendBadge value={metrics.trends.onTimeRate} suffix="pp" />
         </Card>
       </div>
@@ -415,27 +411,25 @@ const Dashboard: React.FC<DashboardProps> = ({ tasks, members, absences, teams, 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Donut chart */}
         <Card padding="lg" className="h-auto md:h-[400px] flex flex-col">
-          <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-4 md:mb-6">Task Statuses</h3>
+          <h3 className="text-lg font-semibold text-fg mb-4 md:mb-6">Task Statuses</h3>
           <div className="flex flex-col md:flex-row flex-1 overflow-hidden gap-4 md:gap-0">
             <div className="w-full md:w-1/2 md:pr-4 overflow-y-auto custom-scrollbar space-y-1 order-2 md:order-1">
               {pieData.map((entry) => (
                 <div
                   key={entry.name}
-                  className="flex items-center justify-between px-2 py-1.5 rounded hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+                  className="flex items-center justify-between px-2 py-1.5 rounded hover:bg-surface-hover transition-colors"
                 >
                   <div className="flex items-center gap-2.5">
                     <div
                       className="w-2.5 h-2.5 rounded-full flex-shrink-0"
                       style={{ backgroundColor: getStatusHexColor(entry.name) }}
                     />
-                    <span className="text-sm text-zinc-700 dark:text-zinc-300">{entry.name}</span>
+                    <span className="text-sm text-fg-secondary">{entry.name}</span>
                   </div>
-                  <span className="text-sm font-semibold text-zinc-900 dark:text-white tabular-nums">
-                    {entry.value}
-                  </span>
+                  <span className="text-sm font-semibold text-fg tabular-nums">{entry.value}</span>
                 </div>
               ))}
-              {pieData.length === 0 && <p className="text-sm text-zinc-400 italic px-2">No tasks found.</p>}
+              {pieData.length === 0 && <p className="text-sm text-fg-subtle italic px-2">No tasks found.</p>}
             </div>
             <div className="w-full md:w-1/2 h-64 md:h-full order-1 md:order-2">
               <ResponsiveContainer width="100%" height="100%">
@@ -487,26 +481,26 @@ const Dashboard: React.FC<DashboardProps> = ({ tasks, members, absences, teams, 
         {/* Workload */}
         <Card padding="lg" className="h-[400px] flex flex-col">
           <div className="flex justify-between items-baseline mb-6">
-            <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">Team Workload</h3>
-            <span className="text-xs text-zinc-400">Primary owner</span>
+            <h3 className="text-lg font-semibold text-fg">Team Workload</h3>
+            <span className="text-xs text-fg-subtle">Primary owner</span>
           </div>
           <div className="flex-1 overflow-y-auto custom-scrollbar space-y-3 pr-2">
             {workloadData.map(({ member, total, statusCounts, overdueCount }) => (
               <div
                 key={member.id}
-                className={`flex items-start gap-3 p-3 rounded-lg border border-zinc-100 dark:border-zinc-800/50 hover:bg-zinc-50 dark:hover:bg-zinc-800/30 transition-colors`}
+                className={`flex items-start gap-3 p-3 rounded-lg border border-line-subtle hover:bg-surface-hover transition-colors`}
               >
                 <Avatar src={member.avatar} alt={member.name} size="lg" />
                 <div className="flex-1 min-w-0">
                   <div className="flex justify-between items-center mb-1.5">
-                    <h4 className="text-sm font-semibold text-zinc-900 dark:text-white truncate">{member.name}</h4>
+                    <h4 className="text-sm font-semibold text-fg truncate">{member.name}</h4>
                     <div className="flex gap-1.5 flex-shrink-0">
                       {overdueCount > 0 && (
-                        <span className="text-[0.625rem] font-semibold bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 px-1.5 py-0.5 rounded-full">
+                        <span className="text-micro font-semibold bg-danger-soft text-danger-strong px-1.5 py-0.5 rounded-full">
                           {overdueCount} overdue
                         </span>
                       )}
-                      <span className="text-[0.625rem] font-semibold bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300 px-1.5 py-0.5 rounded-full tabular-nums">
+                      <span className="text-micro font-semibold bg-surface-strong text-fg-secondary px-1.5 py-0.5 rounded-full tabular-nums">
                         {total}
                       </span>
                     </div>
@@ -533,7 +527,7 @@ const Dashboard: React.FC<DashboardProps> = ({ tasks, members, absences, teams, 
                     {Object.entries(statusCounts).map(([status, count]) => (
                       <div
                         key={status}
-                        className="flex items-center gap-1 bg-zinc-50 dark:bg-zinc-800/50 px-1.5 py-0.5 rounded text-[0.625rem] text-zinc-600 dark:text-zinc-400"
+                        className="flex items-center gap-1 bg-surface-hover px-1.5 py-0.5 rounded text-micro text-fg-muted"
                       >
                         <div
                           className="w-1.5 h-1.5 rounded-full flex-shrink-0"
@@ -547,7 +541,7 @@ const Dashboard: React.FC<DashboardProps> = ({ tasks, members, absences, teams, 
               </div>
             ))}
             {workloadData.length === 0 && (
-              <div className="text-center text-zinc-400 py-10 text-sm">No team members assigned tasks.</div>
+              <div className="text-center text-fg-subtle py-10 text-sm">No team members assigned tasks.</div>
             )}
           </div>
         </Card>
@@ -556,8 +550,8 @@ const Dashboard: React.FC<DashboardProps> = ({ tasks, members, absences, teams, 
       {/* Completed tasks chart */}
       <Card padding="lg" className="h-[400px] flex flex-col">
         <div className="flex justify-between items-center mb-6">
-          <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">Tasks Completed</h3>
-          <span className="bg-zinc-100 dark:bg-zinc-800 px-3 py-1 rounded-md text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+          <h3 className="text-lg font-semibold text-fg">Tasks Completed</h3>
+          <span className="bg-surface-strong px-3 py-1 rounded-md text-xs font-semibold text-fg-muted">
             {startDate && endDate ? formatDateRangeEU(startDate, endDate) : 'All Time'}
           </span>
         </div>

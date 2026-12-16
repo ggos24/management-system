@@ -86,19 +86,19 @@ export const DocEditor: React.FC<DocEditorProps> = ({ doc, folders, onSave, onCa
             <button
               type="button"
               onClick={() => setIconPickerOpen(!iconPickerOpen)}
-              className="h-10 w-10 flex items-center justify-center border border-zinc-300 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors flex-shrink-0"
+              className="h-10 w-10 flex items-center justify-center border border-line-strong rounded-lg bg-surface-raised text-fg-secondary hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors flex-shrink-0"
               title="Choose icon"
             >
               {icon ? <IconComponent name={icon} size={18} /> : <Folder size={18} />}
             </button>
             {iconPickerOpen && (
-              <div className="absolute top-12 left-0 w-64 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl z-50 p-2 grid grid-cols-6 gap-1">
+              <div className="absolute top-12 left-0 w-64 bg-surface border border-line rounded-lg shadow-xl z-50 p-2 grid grid-cols-6 gap-1">
                 <button
                   onClick={() => {
                     setIcon(null);
                     setIconPickerOpen(false);
                   }}
-                  className={`p-2 rounded-md transition-colors ${!icon ? 'bg-zinc-200 dark:bg-zinc-700' : 'hover:bg-zinc-100 dark:hover:bg-zinc-800'} text-zinc-600 dark:text-zinc-300`}
+                  className={`p-2 rounded-md transition-colors ${!icon ? 'bg-surface-stronger' : 'hover:bg-surface-strong'} text-fg-secondary`}
                   title="Default folder icon"
                 >
                   <Folder size={16} />
@@ -110,7 +110,7 @@ export const DocEditor: React.FC<DocEditorProps> = ({ doc, folders, onSave, onCa
                       setIcon(ic);
                       setIconPickerOpen(false);
                     }}
-                    className={`p-2 rounded-md transition-colors ${icon === ic ? 'bg-zinc-200 dark:bg-zinc-700' : 'hover:bg-zinc-100 dark:hover:bg-zinc-800'} text-zinc-600 dark:text-zinc-300`}
+                    className={`p-2 rounded-md transition-colors ${icon === ic ? 'bg-surface-stronger' : 'hover:bg-surface-strong'} text-fg-secondary`}
                     title={ic}
                   >
                     <IconComponent name={ic} size={16} />
@@ -125,7 +125,7 @@ export const DocEditor: React.FC<DocEditorProps> = ({ doc, folders, onSave, onCa
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder={isFolderMode ? 'Folder name...' : 'Article title...'}
-          className="flex-1 text-2xl font-bold bg-transparent border-none outline-none text-zinc-900 dark:text-white placeholder:text-zinc-400"
+          className="flex-1 text-2xl font-bold bg-transparent border-none outline-none text-fg placeholder:text-fg-subtle"
           autoFocus
         />
       </div>
@@ -136,7 +136,7 @@ export const DocEditor: React.FC<DocEditorProps> = ({ doc, folders, onSave, onCa
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         placeholder="Short description (optional)"
-        className="w-full text-sm bg-transparent border-none outline-none text-zinc-500 dark:text-zinc-400 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 mb-4"
+        className="w-full text-sm bg-transparent border-none outline-none text-fg-muted placeholder:text-zinc-400 dark:placeholder:text-zinc-600 mb-4"
       />
 
       {/* Parent folder selector */}

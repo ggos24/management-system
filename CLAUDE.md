@@ -167,22 +167,18 @@ Schedule management (shifts, absences for others) is admin-only. Non-admins can 
 | DB functions  | `fetch*/upsert*/sync*/delete*/update*`                           | `fetchTasks`, `upsertTask`                          |
 | Types         | PascalCase interfaces, camelCase props                           | `interface Task { teamId: string }`                 |
 | DB columns    | snake_case (mapped in database.ts)                               | `team_id` → `teamId`                                |
-| CSS           | Tailwind utility-first, zinc neutrals, dark: variants everywhere | —                                                   |
+| CSS           | Tailwind utility-first, semantic role classes (DESIGN_SYSTEM.md) | `bg-surface text-fg-muted border-line`              |
 
 ## Styling Rules
 
 - **Tailwind CSS v4** — uses `@import 'tailwindcss'`, `@theme {}`, `@variant dark` in `app.css`
 - **Dark mode**: Class-based (`.dark` on `<html>`), toggled in uiStore. Always include `dark:` variants.
-- **Color palette**: Zinc for neutrals. Brand accents via constants.ts status/priority maps.
-- **UI primitives** in `components/ui/`: Use these instead of duplicating inline classes.
-  - `<Button variant="primary|ghost|danger|link" size="sm|md">`
-  - `<IconButton>` for icon-only buttons
-  - `<Input>` for text inputs
-  - `<Label variant="form|section">` for labels
-  - `<Badge color="zinc|emerald|red|blue|amber|purple">` for status badges
-  - `<Card padding="none|sm|md|lg" hoverable>` for card surfaces
-  - `<FormField label="..." required>` for label+input wrappers
-  - `<Divider orientation="horizontal|vertical">` for separators
+- **Design system**: read `DESIGN_SYSTEM.md` before touching UI. Colours come from semantic role classes defined in `app.css` (`bg-surface`, `text-fg-muted`, `border-line`, `ring-focus`, `text-danger`…); they switch with the theme by themselves, so they need no `dark:` variant. Don't add raw `zinc-*` classes or hex colours in feature code (ESLint warns). Live reference: `/dev/ui` in `npm run dev`.
+- **UI primitives** in `components/ui/` (import from `components/ui`): use these instead of duplicating inline classes.
+  - `<Button variant="primary|secondary|ghost|danger|link" size="sm|md">`, `<IconButton>`
+  - `<Input>`, `<Label variant="form|section">`, `<FormField label="..." required>`, `<Toggle>`
+  - `<Badge color="zinc|emerald|red|blue|amber|purple">`, `<Card padding hoverable>`, `<Divider>`, `<Avatar>`
+  - `<Modal>`, `<AlertBanner>`, `<Tabs>` (settings-style tab list), `<SegmentedControl variant="track|ghost">` (view/mode switch)
 - **AlertBanner pattern** (variant map + props): Follow this for any new component with variants.
 - **Font**: Inter (Google Fonts)
 - **Icons**: import from `./icons`, never from `lucide-react` (the package is removed). `components/icons.tsx` maps each Lucide-style name (`Trash2`, `Plus`, `X`…) to a Material Symbol (Outlined, weight 400, grade 0, optical size 20; font loaded in `index.html`, styled by `.material-symbol` in `app.css`). Icons are font glyphs rendered as `<span>`, not `<svg>`: size them with the `size` prop (px, converted to rem), not `h-*/w-*` classes. New icon: pick a name on fonts.google.com/icons and add one `createIcon('<symbol_name>', '<ExportName>')` line. Team/doc icons are stored in the DB by these export names (see `IconComponent.tsx`), so don't rename existing exports.
@@ -269,7 +265,7 @@ Minimal test coverage. Vitest with jsdom and Testing Library. Run with `npm run 
 
 1. Create `components/YourComponent.tsx` with `React.FC<Props>` and named export
 2. Use UI primitives from `components/ui/` instead of inline Tailwind for buttons, inputs, labels, badges, cards, dividers
-3. Always include dark mode variants (`dark:bg-zinc-900`, `dark:text-white`, etc.)
+3. Use role classes (`bg-surface`, `text-fg`) — they cover dark mode; a raw colour that has no role yet needs its `dark:` pair
 
 ### Adding a New Route/View
 

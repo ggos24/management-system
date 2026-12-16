@@ -17,8 +17,8 @@ export const AppearanceSettings: React.FC = () => {
   return (
     <div className="space-y-6">
       <fieldset className="space-y-3">
-        <legend className="text-xs font-semibold text-zinc-500 uppercase">Interface size</legend>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+        <legend className="text-xs font-semibold text-fg-muted uppercase">Interface size</legend>
+        <p className="text-sm text-fg-muted">
           Makes text, icons and spacing bigger across the whole app. Saved to your account, so it applies on every
           device you sign in on.
         </p>
@@ -31,9 +31,7 @@ export const AppearanceSettings: React.FC = () => {
                 className={cn(
                   'relative flex flex-col items-center justify-end gap-2 rounded-lg border px-3 pt-4 pb-3 cursor-pointer transition-colors',
                   'has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-zinc-400 has-[:focus-visible]:ring-offset-1',
-                  selected
-                    ? 'border-zinc-900 bg-zinc-50 dark:border-white dark:bg-zinc-800'
-                    : 'border-zinc-200 hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800/50',
+                  selected ? 'border-line-inverse bg-surface-hover' : 'border-line-control hover:bg-surface-hover',
                 )}
               >
                 <input
@@ -48,20 +46,18 @@ export const AppearanceSettings: React.FC = () => {
                     independent of the size currently applied. */}
                 <span
                   aria-hidden="true"
-                  className="font-semibold leading-none text-zinc-900 dark:text-white"
+                  className="font-semibold leading-none text-fg"
                   style={{ fontSize: `${(18 * option.value) / 100}px` }}
                 >
                   Aa
                 </span>
-                <span className="text-xs font-medium text-zinc-900 dark:text-white">{option.label}</span>
-                <span className="text-xs text-zinc-500 dark:text-zinc-400">{option.value}%</span>
+                <span className="text-xs font-medium text-fg">{option.label}</span>
+                <span className="text-xs text-fg-muted">{option.value}%</span>
               </label>
             );
           })}
         </div>
-        <p className="text-xs text-zinc-500 dark:text-zinc-400">
-          Your browser zoom (Ctrl/⌘ + and −) still works on top of this setting.
-        </p>
+        <p className="text-xs text-fg-muted">Your browser zoom (Ctrl/⌘ + and −) still works on top of this setting.</p>
       </fieldset>
     </div>
   );

@@ -29,7 +29,7 @@ interface FetchedCard extends Partial<DigestCard> {
 
 const DRAFT_KEY = 'u24-email-digest-draft';
 const textareaClass =
-  'w-full px-3 py-2 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-lg outline-none focus:ring-1 focus:ring-zinc-400 text-base md:text-sm text-zinc-900 dark:text-white resize-y';
+  'w-full px-3 py-2 bg-surface-muted border border-line-control rounded-lg outline-none focus:ring-1 focus:ring-focus text-base md:text-sm text-fg resize-y';
 
 interface Draft {
   urlsText: string;
@@ -250,16 +250,16 @@ export const EmailTemplateGenerator: React.FC = () => {
   return (
     <div className="h-full flex flex-col">
       {/* Header */}
-      <div className="flex-shrink-0 border-b border-zinc-200 dark:border-zinc-800 px-4 md:px-6 py-3 flex items-center gap-3">
+      <div className="flex-shrink-0 border-b border-line px-4 md:px-6 py-3 flex items-center gap-3">
         <button
           onClick={() => navigate('/tools')}
-          className="p-1.5 -ml-1.5 rounded-md text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800"
+          className="p-1.5 -ml-1.5 rounded-md text-fg-muted hover:text-fg hover:bg-surface-strong"
           title="Back to Tools"
         >
           <ArrowLeft size={18} />
         </button>
         <h1 className="text-lg font-semibold">Email Template Generator</h1>
-        <span className="text-xs text-zinc-400 hidden sm:inline">Weekly Digest</span>
+        <span className="text-xs text-fg-subtle hidden sm:inline">Weekly Digest</span>
       </div>
 
       <div className="flex-1 overflow-y-auto">
@@ -284,7 +284,7 @@ export const EmailTemplateGenerator: React.FC = () => {
                   <button
                     key={i}
                     onClick={() => setSubject(s)}
-                    className="text-xs px-2.5 py-1 rounded-full border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-500"
+                    className="text-xs px-2.5 py-1 rounded-full border border-line-control text-fg-secondary hover:border-zinc-400 dark:hover:border-zinc-500"
                   >
                     {s}
                   </button>
@@ -314,7 +314,7 @@ export const EmailTemplateGenerator: React.FC = () => {
           {/* Step 2: intro */}
           <section className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-zinc-500 uppercase tracking-wide">Intro</span>
+              <span className="text-xs font-medium text-fg-muted uppercase tracking-wide">Intro</span>
               <Button variant="ghost" size="sm" onClick={handleAiDraft} disabled={drafting}>
                 {drafting ? (
                   <Loader2 size={14} className="animate-spin mr-1.5" />
@@ -336,30 +336,27 @@ export const EmailTemplateGenerator: React.FC = () => {
           {/* Step 3: cards */}
           {cards.length > 0 && (
             <section className="space-y-3">
-              <span className="text-xs font-medium text-zinc-500 uppercase tracking-wide">
+              <span className="text-xs font-medium text-fg-muted uppercase tracking-wide">
                 Article cards ({cards.length})
               </span>
               {cards.map((card, idx) => (
-                <div
-                  key={card.id}
-                  className="border border-zinc-200 dark:border-zinc-800 rounded-lg p-3 space-y-3 bg-white dark:bg-zinc-900"
-                >
+                <div key={card.id} className="border border-line rounded-lg p-3 space-y-3 bg-surface">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold text-zinc-400 w-5">{idx + 1}</span>
+                    <span className="text-xs font-semibold text-fg-subtle w-5">{idx + 1}</span>
                     {card.cover ? (
                       <img
                         src={card.cover}
                         alt=""
-                        className="w-16 h-9 object-cover rounded border border-zinc-200 dark:border-zinc-700"
+                        className="w-16 h-9 object-cover rounded border border-line-control"
                       />
                     ) : (
-                      <div className="w-16 h-9 rounded bg-zinc-100 dark:bg-zinc-800" />
+                      <div className="w-16 h-9 rounded bg-surface-strong" />
                     )}
-                    <span className="text-xs text-zinc-500 truncate flex-1">{card.section}</span>
+                    <span className="text-xs text-fg-muted truncate flex-1">{card.section}</span>
                     <button
                       onClick={() => moveCard(card.id, -1)}
                       disabled={idx === 0}
-                      className="p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 disabled:opacity-30"
+                      className="p-1 text-fg-subtle hover:text-fg-secondary disabled:opacity-30"
                       title="Move up"
                     >
                       <ArrowUp size={14} />
@@ -367,14 +364,14 @@ export const EmailTemplateGenerator: React.FC = () => {
                     <button
                       onClick={() => moveCard(card.id, 1)}
                       disabled={idx === cards.length - 1}
-                      className="p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 disabled:opacity-30"
+                      className="p-1 text-fg-subtle hover:text-fg-secondary disabled:opacity-30"
                       title="Move down"
                     >
                       <ArrowDown size={14} />
                     </button>
                     <button
                       onClick={() => removeCard(card.id)}
-                      className="p-1 text-zinc-400 hover:text-red-500"
+                      className="p-1 text-fg-subtle hover:text-red-500"
                       title="Remove"
                     >
                       <Trash2 size={14} />
@@ -437,17 +434,17 @@ export const EmailTemplateGenerator: React.FC = () => {
           )}
 
           {/* Step 4: generate */}
-          <section className="space-y-3 border-t border-zinc-200 dark:border-zinc-800 pt-5">
-            <label className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-300 cursor-pointer">
+          <section className="space-y-3 border-t border-line pt-5">
+            <label className="flex items-center gap-2 text-sm text-fg-secondary cursor-pointer">
               <input
                 type="checkbox"
                 checked={optimizeImages}
                 onChange={(e) => setOptimizeImages(e.target.checked)}
-                className="rounded border-zinc-300 dark:border-zinc-600"
+                className="rounded border-line-strong"
               />
               Optimize images &amp; host them on Supabase
             </label>
-            <p className="text-xs text-zinc-400 -mt-1">
+            <p className="text-xs text-fg-subtle -mt-1">
               SendPulse has no public image-upload API, so optimized covers/headshots are self-hosted on Supabase
               Storage. Uncheck to embed united24media.com CDN URLs directly.
             </p>
@@ -465,16 +462,16 @@ export const EmailTemplateGenerator: React.FC = () => {
           {generatedHtml && (
             <section className="space-y-3">
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <div className="inline-flex rounded-lg border border-zinc-200 dark:border-zinc-700 overflow-hidden">
+                <div className="inline-flex rounded-lg border border-line-control overflow-hidden">
                   <button
                     onClick={() => setActiveTab('preview')}
-                    className={`px-3 py-1.5 text-xs font-medium inline-flex items-center gap-1.5 ${activeTab === 'preview' ? 'bg-zinc-900 text-white dark:bg-white dark:text-black' : 'text-zinc-500'}`}
+                    className={`px-3 py-1.5 text-xs font-medium inline-flex items-center gap-1.5 ${activeTab === 'preview' ? 'bg-surface-inverse text-fg-inverse' : 'text-fg-muted'}`}
                   >
                     <Eye size={14} /> Preview
                   </button>
                   <button
                     onClick={() => setActiveTab('code')}
-                    className={`px-3 py-1.5 text-xs font-medium inline-flex items-center gap-1.5 ${activeTab === 'code' ? 'bg-zinc-900 text-white dark:bg-white dark:text-black' : 'text-zinc-500'}`}
+                    className={`px-3 py-1.5 text-xs font-medium inline-flex items-center gap-1.5 ${activeTab === 'code' ? 'bg-surface-inverse text-fg-inverse' : 'text-fg-muted'}`}
                   >
                     <Code size={14} /> HTML
                   </button>
@@ -502,10 +499,10 @@ export const EmailTemplateGenerator: React.FC = () => {
                   title="Email preview"
                   srcDoc={generatedHtml}
                   sandbox=""
-                  className="w-full h-[640px] rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white"
+                  className="w-full h-[640px] rounded-lg border border-line-control bg-white"
                 />
               ) : (
-                <pre className="text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg p-3 overflow-auto max-h-[640px] text-zinc-700 dark:text-zinc-300 whitespace-pre-wrap break-all">
+                <pre className="text-xs bg-surface-muted border border-line rounded-lg p-3 overflow-auto max-h-[640px] text-fg-secondary whitespace-pre-wrap break-all">
                   {generatedHtml}
                 </pre>
               )}

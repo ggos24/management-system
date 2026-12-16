@@ -17,8 +17,8 @@ import {
   Rocket,
 } from './icons';
 import { toast } from 'sonner';
-import { Modal } from './Modal';
-import { Avatar } from './Avatar';
+import { Modal } from './ui/Modal';
+import { Avatar } from './ui/Avatar';
 import { SimpleDatePicker } from './SimpleDatePicker';
 import { CustomSelect } from './CustomSelect';
 import { calculateAbsenceStats, formatDateEU } from '../lib/utils';
@@ -607,15 +607,15 @@ const Schedule: React.FC<ScheduleProps> = ({
   const showPendingTab = isAdmin(userRole);
 
   return (
-    <div className="p-2 md:p-6 h-full flex flex-col bg-white dark:bg-black relative">
+    <div className="p-2 md:p-6 h-full flex flex-col bg-canvas relative">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 md:gap-4 mb-4 md:mb-6 flex-shrink-0">
         <div>
-          <h1 className="text-xl md:text-2xl font-bold text-zinc-900 dark:text-white tracking-tight">Schedule</h1>
-          <p className="text-zinc-500 mt-0.5 md:mt-1 text-xs md:text-sm">
+          <h1 className="text-xl md:text-2xl font-bold text-fg tracking-tight">Schedule</h1>
+          <p className="text-fg-muted mt-0.5 md:mt-1 text-xs md:text-sm">
             Team availability & shifts for {monthName} {year}.
           </p>
           {/* Hold-to-edit is not discoverable on its own. */}
-          <p className="md:hidden text-[0.6875rem] text-zinc-400 mt-1">Hold a day to add a shift or absence.</p>
+          <p className="md:hidden text-caption text-fg-subtle mt-1">Hold a day to add a shift or absence.</p>
         </div>
 
         {/* Wraps on phones: [Me][People][Absence] on the first row, the month
@@ -635,7 +635,7 @@ const Schedule: React.FC<ScheduleProps> = ({
                 className={`flex items-center gap-1.5 md:gap-2 rounded-lg border min-h-[2rem] px-2 md:px-2.5 py-1 text-xs font-medium transition-colors flex-shrink-0 ${
                   isMe
                     ? 'bg-blue-600 border-blue-600 text-white hover:bg-blue-700 dark:bg-blue-500 dark:border-blue-500 dark:hover:bg-blue-600'
-                    : 'bg-white dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-700'
+                    : 'bg-surface-raised border-line-control text-fg-secondary hover:bg-zinc-50 dark:hover:bg-zinc-700'
                 }`}
               >
                 <Avatar src={me.avatar} alt={me.name} size="sm" />
@@ -674,23 +674,23 @@ const Schedule: React.FC<ScheduleProps> = ({
               className="min-w-0 md:w-[140px]"
             />
           </div>
-          <div className="w-full md:w-auto flex items-center justify-between gap-1 md:gap-2 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg min-h-[36px] md:min-h-[2rem] px-1 md:px-2 py-1 md:py-1.5 min-w-0">
+          <div className="w-full md:w-auto flex items-center justify-between gap-1 md:gap-2 bg-surface-raised border border-line-control rounded-lg min-h-[36px] md:min-h-[2rem] px-1 md:px-2 py-1 md:py-1.5 min-w-0">
             <button
               onClick={() => changeMonth(-1)}
-              className="p-2 md:p-1 hover:bg-zinc-100 dark:hover:bg-zinc-700 rounded text-zinc-600 dark:text-zinc-400 flex-shrink-0"
+              className="p-2 md:p-1 hover:bg-zinc-100 dark:hover:bg-zinc-700 rounded text-fg-muted flex-shrink-0"
               aria-label="Previous month"
             >
               <ChevronLeft size={16} />
             </button>
-            <span className="text-sm font-medium md:font-normal md:w-32 text-center text-zinc-900 dark:text-zinc-100 flex items-center justify-center gap-1.5 min-w-0">
-              <Calendar size={14} className="text-zinc-400 flex-shrink-0" />
+            <span className="text-sm font-medium md:font-normal md:w-32 text-center text-fg flex items-center justify-center gap-1.5 min-w-0">
+              <Calendar size={14} className="text-fg-subtle flex-shrink-0" />
               <span className="truncate">
                 {monthName} {year}
               </span>
             </span>
             <button
               onClick={() => changeMonth(1)}
-              className="p-2 md:p-1 hover:bg-zinc-100 dark:hover:bg-zinc-700 rounded text-zinc-600 dark:text-zinc-400 flex-shrink-0"
+              className="p-2 md:p-1 hover:bg-zinc-100 dark:hover:bg-zinc-700 rounded text-fg-muted flex-shrink-0"
               aria-label="Next month"
             >
               <ChevronRight size={16} />
@@ -700,20 +700,20 @@ const Schedule: React.FC<ScheduleProps> = ({
       </div>
 
       {showPendingTab && (
-        <div className="flex gap-1 mb-4 p-1 bg-zinc-100 dark:bg-zinc-800 rounded-lg w-fit">
+        <div className="flex gap-1 mb-4 p-1 bg-surface-strong rounded-lg w-fit">
           <button
             onClick={() => setActiveTab('calendar')}
-            className={`text-xs px-3 py-1.5 rounded font-medium transition-colors ${activeTab === 'calendar' ? 'bg-white dark:bg-zinc-700 shadow-sm text-black dark:text-white' : 'text-zinc-500'}`}
+            className={`text-xs px-3 py-1.5 rounded font-medium transition-colors ${activeTab === 'calendar' ? 'bg-white dark:bg-zinc-700 shadow-sm text-fg' : 'text-fg-muted'}`}
           >
             Calendar
           </button>
           <button
             onClick={() => setActiveTab('pending')}
-            className={`text-xs px-3 py-1.5 rounded font-medium transition-colors flex items-center gap-1.5 ${activeTab === 'pending' ? 'bg-white dark:bg-zinc-700 shadow-sm text-black dark:text-white' : 'text-zinc-500'}`}
+            className={`text-xs px-3 py-1.5 rounded font-medium transition-colors flex items-center gap-1.5 ${activeTab === 'pending' ? 'bg-white dark:bg-zinc-700 shadow-sm text-fg' : 'text-fg-muted'}`}
           >
             Pending Requests
             {pendingCount > 0 && (
-              <span className="min-w-[1.125rem] h-[1.125rem] flex items-center justify-center bg-amber-500 text-white text-[0.625rem] font-semibold rounded-full px-1">
+              <span className="min-w-[1.125rem] h-[1.125rem] flex items-center justify-center bg-amber-500 text-white text-micro font-semibold rounded-full px-1">
                 {pendingCount}
               </span>
             )}
@@ -733,7 +733,7 @@ const Schedule: React.FC<ScheduleProps> = ({
           />
         </div>
       ) : (
-        <div className="bg-white dark:bg-zinc-900 rounded border border-zinc-200 dark:border-zinc-800 flex-1 flex flex-col overflow-hidden shadow-sm relative">
+        <div className="bg-surface rounded border border-line flex-1 flex flex-col overflow-hidden shadow-sm relative">
           <div
             ref={gridScrollRef}
             onScroll={handleGridScroll}
@@ -742,8 +742,8 @@ const Schedule: React.FC<ScheduleProps> = ({
             }`}
           >
             <div style={{ width: 'max-content', minWidth: '100%' }}>
-              <div className="flex sticky top-0 z-30 bg-zinc-50 dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 h-14">
-                <div className="sticky left-0 z-40 w-32 md:w-64 bg-zinc-50 dark:bg-zinc-950 border-r border-zinc-200 dark:border-zinc-800 px-2 py-3 md:p-3 text-[0.625rem] font-semibold uppercase text-zinc-500 tracking-wider flex items-center shadow-[1px_0_0_0_rgba(228,228,231,1)] dark:shadow-[1px_0_0_0_rgba(39,39,42,1)]">
+              <div className="flex sticky top-0 z-30 bg-surface-muted border-b border-line h-14">
+                <div className="sticky left-0 z-40 w-32 md:w-64 bg-surface-muted border-r border-line px-2 py-3 md:p-3 text-micro font-semibold uppercase text-fg-muted tracking-wider flex items-center shadow-[1px_0_0_0_rgba(228,228,231,1)] dark:shadow-[1px_0_0_0_rgba(39,39,42,1)]">
                   <span className="md:hidden">Member</span>
                   <span className="hidden md:inline">Team Member</span>
                 </div>
@@ -755,16 +755,10 @@ const Schedule: React.FC<ScheduleProps> = ({
                   return (
                     <div
                       key={day}
-                      className={`w-8 md:w-10 flex-shrink-0 text-center flex flex-col items-center justify-center border-r border-zinc-100 dark:border-zinc-800 text-[0.625rem] text-zinc-400 font-medium last:border-r-0 select-none ${isToday ? 'bg-red-50/50 dark:bg-red-900/20' : isWeekend(day) ? 'bg-emerald-50/60 dark:bg-emerald-900/15' : ''}`}
+                      className={`w-8 md:w-10 flex-shrink-0 text-center flex flex-col items-center justify-center border-r border-line-subtle text-micro text-fg-subtle font-medium last:border-r-0 select-none ${isToday ? 'bg-red-50/50 dark:bg-red-900/20' : isWeekend(day) ? 'bg-emerald-50/60 dark:bg-emerald-900/15' : ''}`}
                     >
-                      <span
-                        className={`text-zinc-900 dark:text-white font-bold ${isToday ? 'text-red-600 dark:text-red-400' : ''}`}
-                      >
-                        {day}
-                      </span>
-                      <span
-                        className={`text-[0.5625rem] md:text-[0.625rem] uppercase ${isToday ? 'text-red-500 dark:text-red-400' : ''}`}
-                      >
+                      <span className={`text-fg font-bold ${isToday ? 'text-danger' : ''}`}>{day}</span>
+                      <span className={`text-[0.5625rem] md:text-micro uppercase ${isToday ? 'text-danger' : ''}`}>
                         {getDayShortName(day)}
                       </span>
                     </div>
@@ -786,30 +780,28 @@ const Schedule: React.FC<ScheduleProps> = ({
                 return (
                   <div key={group.team.id} onDragEnd={handleDragEnd}>
                     <div
-                      className={`flex border-b md:bg-transparent md:dark:bg-transparent ${isRapidResponse ? 'border-zinc-300 bg-zinc-200/95 dark:border-zinc-700 dark:bg-zinc-700/95' : 'border-zinc-200 bg-zinc-100/95 dark:border-zinc-800 dark:bg-zinc-800/95'} ${teamDropClass}`}
+                      className={`flex border-b md:bg-transparent md:dark:bg-transparent ${isRapidResponse ? 'border-line-strong bg-zinc-200/95 dark:bg-zinc-700/95' : 'border-line bg-zinc-100/95 dark:bg-zinc-800/95'} ${teamDropClass}`}
                       draggable={isAdminUser}
                       onDragStart={(e) => handleTeamDragStart(e, group.team.id)}
                       onDragOver={(e) => handleTeamDragOver(e, group.team.id)}
                       onDrop={(e) => handleTeamDrop(e, group.team.id)}
                     >
                       <div
-                        className={`group sticky left-0 z-20 w-auto md:w-64 md:backdrop-blur-sm md:border-r px-2 md:px-3 py-1.5 flex items-center gap-1.5 cursor-pointer transition-colors md:shadow-[1px_0_0_0_rgba(228,228,231,1)] md:dark:shadow-[1px_0_0_0_rgba(39,39,42,1)] ${isRapidResponse ? 'border-zinc-300 dark:border-zinc-700 md:bg-zinc-200/95 md:dark:bg-zinc-700/95 md:hover:bg-zinc-300/95 md:dark:hover:bg-zinc-600/95' : 'border-zinc-200 dark:border-zinc-800 md:bg-zinc-100/95 md:dark:bg-zinc-800/95 md:hover:bg-zinc-200/95 md:dark:hover:bg-zinc-700/95'} ${isCurrentUserTeam ? 'border-l-2 border-l-blue-400 dark:border-l-blue-500' : ''}`}
+                        className={`group sticky left-0 z-20 w-auto md:w-64 md:backdrop-blur-sm md:border-r px-2 md:px-3 py-1.5 flex items-center gap-1.5 cursor-pointer transition-colors md:shadow-[1px_0_0_0_rgba(228,228,231,1)] md:dark:shadow-[1px_0_0_0_rgba(39,39,42,1)] ${isRapidResponse ? 'border-line-strong md:bg-zinc-200/95 md:dark:bg-zinc-700/95 md:hover:bg-zinc-300/95 md:dark:hover:bg-zinc-600/95' : 'border-line md:bg-zinc-100/95 md:dark:bg-zinc-800/95 md:hover:bg-zinc-200/95 md:dark:hover:bg-zinc-700/95'} ${isCurrentUserTeam ? 'border-l-2 border-l-blue-400 dark:border-l-blue-500' : ''}`}
                         onClick={ifGridIsStill(() => toggleTeamCollapse(group.team.id))}
                       >
                         <ChevronDown
                           size={14}
-                          className={`text-zinc-500 transition-transform duration-200 ${collapsedTeams[group.team.id] ? '-rotate-90' : ''}`}
+                          className={`text-fg-muted transition-transform duration-200 ${collapsedTeams[group.team.id] ? '-rotate-90' : ''}`}
                         />
-                        {isRapidResponse && (
-                          <Rocket size={11} aria-hidden className="flex-shrink-0 text-zinc-500 dark:text-zinc-400" />
-                        )}
+                        {isRapidResponse && <Rocket size={11} aria-hidden className="flex-shrink-0 text-fg-muted" />}
                         <span
-                          className={`whitespace-nowrap text-[0.625rem] font-semibold uppercase tracking-wider ${isRapidResponse ? 'text-zinc-800 dark:text-zinc-100' : 'text-zinc-600 dark:text-zinc-300'}`}
+                          className={`whitespace-nowrap text-micro font-semibold uppercase tracking-wider ${isRapidResponse ? 'text-fg' : 'text-fg-secondary'}`}
                         >
                           {group.team.name}
                         </span>
                         {isAdminUser && (
-                          <div className="ml-auto opacity-100 md:opacity-0 md:group-hover:opacity-100 text-zinc-300 hover:text-zinc-500 dark:hover:text-zinc-200 cursor-grab active:cursor-grabbing flex-shrink-0 transition-opacity">
+                          <div className="ml-auto opacity-100 md:opacity-0 md:group-hover:opacity-100 text-zinc-300 hover:text-fg-secondary cursor-grab active:cursor-grabbing flex-shrink-0 transition-opacity">
                             <GripVertical size={12} />
                           </div>
                         )}
@@ -838,32 +830,32 @@ const Schedule: React.FC<ScheduleProps> = ({
                           <div
                             // Composite key — a multi-team member appears in multiple rows
                             key={`${group.team.id}-${member.id}`}
-                            className={`flex border-b transition-colors h-10 ${isRapidResponse ? `border-zinc-200 hover:bg-zinc-200/60 dark:border-zinc-700/60 dark:hover:bg-zinc-700/60 ${isStriped ? 'bg-zinc-200/60 dark:bg-zinc-700/50' : 'bg-zinc-100 dark:bg-zinc-800'}` : `border-zinc-100 hover:bg-zinc-100/70 dark:border-zinc-800 dark:hover:bg-zinc-800/40 ${isCurrentUser ? 'bg-blue-50/40 dark:bg-blue-950/20' : isStriped ? 'bg-zinc-50 dark:bg-zinc-900/60' : ''}`} ${memberDropClass}`}
+                            className={`flex border-b transition-colors h-10 ${isRapidResponse ? `border-zinc-200 hover:bg-zinc-200/60 dark:border-zinc-700/60 dark:hover:bg-zinc-700/60 ${isStriped ? 'bg-zinc-200/60 dark:bg-zinc-700/50' : 'bg-surface-strong'}` : `border-line-subtle hover:bg-zinc-100/70 dark:hover:bg-zinc-800/40 ${isCurrentUser ? 'bg-blue-50/40 dark:bg-blue-950/20' : isStriped ? 'bg-zinc-50 dark:bg-zinc-900/60' : ''}`} ${memberDropClass}`}
                             onDragOver={(e) => handleMemberDragOver(e, member.id)}
                             onDrop={(e) => handleMemberDrop(e, member.id)}
                             onDragEnd={handleDragEnd}
                           >
                             <div
-                              className={`group sticky left-0 z-10 w-32 md:w-64 border-r border-zinc-200 dark:border-zinc-800 py-1 px-1.5 md:px-2 flex items-center gap-1.5 md:gap-2 shadow-[1px_0_0_0_rgba(228,228,231,1)] dark:shadow-[1px_0_0_0_rgba(39,39,42,1)] cursor-pointer ${isCurrentUser ? 'bg-blue-50 hover:bg-zinc-50 dark:bg-blue-950 dark:hover:bg-zinc-800' : isRapidResponse ? (isStriped ? 'bg-zinc-200 hover:bg-zinc-300/70 dark:bg-zinc-700 dark:hover:bg-zinc-600' : 'bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700') : isStriped ? 'bg-zinc-50 hover:bg-zinc-100 dark:bg-[#1f1f23] dark:hover:bg-zinc-800' : 'bg-white hover:bg-zinc-50 dark:bg-zinc-900 dark:hover:bg-zinc-800'}`}
+                              className={`group sticky left-0 z-10 w-32 md:w-64 border-r border-line py-1 px-1.5 md:px-2 flex items-center gap-1.5 md:gap-2 shadow-[1px_0_0_0_rgba(228,228,231,1)] dark:shadow-[1px_0_0_0_rgba(39,39,42,1)] cursor-pointer ${isCurrentUser ? 'bg-blue-50 hover:bg-surface-hover dark:bg-blue-950' : isRapidResponse ? (isStriped ? 'bg-surface-stronger hover:bg-zinc-300/70 dark:hover:bg-zinc-600' : 'bg-surface-strong hover:bg-surface-stronger') : isStriped ? 'bg-zinc-50 hover:bg-surface-strong dark:bg-[#1f1f23]' : 'bg-surface hover:bg-surface-hover'}`}
                               onClick={ifGridIsStill(() => setSelectedMemberStats(member))}
                             >
                               <Avatar src={member.avatar} alt={member.name} size="sm" />
                               <div className="min-w-0 flex-1">
                                 <p
-                                  className="text-[0.6875rem] md:text-xs font-medium text-zinc-900 dark:text-zinc-200 truncate"
+                                  className="text-caption md:text-xs font-medium text-zinc-900 dark:text-zinc-200 truncate"
                                   title={member.name}
                                 >
                                   <span className="md:hidden">{shortenName(member.name)}</span>
                                   <span className="hidden md:inline">{member.name}</span>
                                 </p>
                                 {/* The job title has no room beside seven day columns. */}
-                                <p className="hidden md:block text-[0.6875rem] text-zinc-400 truncate">
+                                <p className="hidden md:block text-caption text-fg-subtle truncate">
                                   {member.jobTitle}
                                 </p>
                               </div>
                               {isAdminUser && (
                                 <div
-                                  className="opacity-100 md:opacity-0 md:group-hover:opacity-100 text-zinc-300 hover:text-zinc-500 dark:hover:text-zinc-200 cursor-grab active:cursor-grabbing flex-shrink-0 ml-auto transition-opacity"
+                                  className="opacity-100 md:opacity-0 md:group-hover:opacity-100 text-zinc-300 hover:text-fg-secondary cursor-grab active:cursor-grabbing flex-shrink-0 ml-auto transition-opacity"
                                   draggable
                                   onDragStart={(e) => {
                                     e.stopPropagation();
@@ -892,9 +884,7 @@ const Schedule: React.FC<ScheduleProps> = ({
                               const birthdayLabel = isBirthday ? `${member.name}'s birthday` : '';
 
                               let content = null;
-                              let cellClass = isRapidResponse
-                                ? 'hover:bg-zinc-200 dark:hover:bg-zinc-700'
-                                : 'hover:bg-zinc-100 dark:hover:bg-zinc-800';
+                              let cellClass = isRapidResponse ? 'hover:bg-surface-stronger' : 'hover:bg-surface-strong';
 
                               const inSelection =
                                 dragStart &&
@@ -908,24 +898,23 @@ const Schedule: React.FC<ScheduleProps> = ({
                                 let text = '';
                                 switch (absence.type) {
                                   case 'holiday':
-                                    bgClass =
-                                      'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300';
+                                    bgClass = 'bg-success-soft text-success-strong';
                                     text = 'HOLS';
                                     break;
                                   case 'sick':
-                                    bgClass = 'bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400';
+                                    bgClass = 'bg-danger-soft text-danger';
                                     text = 'SICK';
                                     break;
                                   case 'business_trip':
-                                    bgClass = 'bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400';
+                                    bgClass = 'bg-info-soft text-info';
                                     text = 'TRIP';
                                     break;
                                   case 'day_off':
-                                    bgClass = 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300';
+                                    bgClass = 'bg-surface-stronger text-fg-secondary';
                                     text = 'OFF';
                                     break;
                                   case 'free':
-                                    bgClass = 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300';
+                                    bgClass = 'bg-warning-soft text-warning-strong';
                                     text = 'FREE';
                                     break;
                                   case 'busy':
@@ -948,7 +937,7 @@ const Schedule: React.FC<ScheduleProps> = ({
 
                                 content = (
                                   <div
-                                    className={`w-full h-full flex items-center justify-center ${bgClass} ${statusClass} text-[0.625rem] font-semibold tracking-tight select-none relative`}
+                                    className={`w-full h-full flex items-center justify-center ${bgClass} ${statusClass} text-micro font-semibold tracking-tight select-none relative`}
                                     title={[
                                       shift ? `${text} — shift ${describeShift(shift)} underneath` : text,
                                       birthdayLabel,
@@ -979,7 +968,7 @@ const Schedule: React.FC<ScheduleProps> = ({
                                     }`}
                                   >
                                     <span
-                                      className={`text-[0.625rem] font-semibold leading-none ${
+                                      className={`text-micro font-semibold leading-none ${
                                         shift.shiftType === 'on_duty'
                                           ? 'text-indigo-700 dark:text-indigo-400'
                                           : 'text-pink-700 dark:text-pink-400'
@@ -990,19 +979,17 @@ const Schedule: React.FC<ScheduleProps> = ({
                                   </div>
                                 ) : (
                                   <div
-                                    className={`flex flex-col items-center justify-center h-full w-full select-none ${isToday ? 'bg-red-50/20 dark:bg-red-900/10' : 'bg-zinc-100 dark:bg-zinc-800'}`}
+                                    className={`flex flex-col items-center justify-center h-full w-full select-none ${isToday ? 'bg-red-50/20 dark:bg-red-900/10' : 'bg-surface-strong'}`}
                                   >
                                     {shiftAllDay ? (
-                                      <span className="text-[0.625rem] font-medium text-zinc-900 dark:text-zinc-100 leading-none">
-                                        All day
-                                      </span>
+                                      <span className="text-micro font-medium text-fg leading-none">All day</span>
                                     ) : (
                                       <>
-                                        <span className="text-[0.625rem] font-medium text-zinc-900 dark:text-zinc-100 leading-none">
+                                        <span className="text-micro font-medium text-fg leading-none">
                                           {shift.startTime.slice(0, 5)}
                                         </span>
                                         <div className="w-full h-px bg-zinc-200 dark:bg-zinc-800 my-0.5"></div>
-                                        <span className="text-[0.625rem] text-zinc-500 leading-none">
+                                        <span className="text-micro text-fg-muted leading-none">
                                           {shift.endTime.slice(0, 5)}
                                         </span>
                                       </>
@@ -1023,7 +1010,7 @@ const Schedule: React.FC<ScheduleProps> = ({
                                   onTouchEnd={(e) => handleTouchEnd(e, member, group.team.id, day)}
                                   onTouchCancel={abandonTouch}
                                   title={birthdayLabel || undefined}
-                                  className={`w-8 md:w-10 flex-shrink-0 border-r relative cursor-pointer last:border-r-0 transition-colors ${shift || isRapidResponse ? 'border-zinc-200 dark:border-zinc-700' : 'border-zinc-100 dark:border-zinc-800'} ${cellClass} ${inSelection ? 'ring-2 ring-inset ring-blue-500 z-20 bg-blue-50 dark:bg-blue-900/20' : ''} ${isToday && !content ? 'bg-red-50/10 dark:bg-red-900/5' : !content && isWeekend(day) ? 'bg-emerald-50/40 dark:bg-emerald-900/10' : ''}`}
+                                  className={`w-8 md:w-10 flex-shrink-0 border-r relative cursor-pointer last:border-r-0 transition-colors ${shift || isRapidResponse ? 'border-line-control' : 'border-line-subtle'} ${cellClass} ${inSelection ? 'ring-2 ring-inset ring-focus z-20 bg-info-soft' : ''} ${isToday && !content ? 'bg-red-50/10 dark:bg-red-900/5' : !content && isWeekend(day) ? 'bg-emerald-50/40 dark:bg-emerald-900/10' : ''}`}
                                 >
                                   {content}
                                   {/* Absence and shift blocks fill the cell with an
@@ -1084,8 +1071,8 @@ const Schedule: React.FC<ScheduleProps> = ({
                 className="!w-12 !h-12"
               />
               <div>
-                <h3 className="font-semibold text-lg text-zinc-900 dark:text-white">{selectedMemberStats.name}</h3>
-                <p className="text-xs text-zinc-500">{selectedMemberStats.jobTitle}</p>
+                <h3 className="font-semibold text-lg text-fg">{selectedMemberStats.name}</h3>
+                <p className="text-xs text-fg-muted">{selectedMemberStats.jobTitle}</p>
                 {selectedMemberStats.birthday && (
                   <p className="mt-0.5 flex items-center gap-1 text-xs text-fuchsia-600 dark:text-fuchsia-300">
                     <Cake size={12} className="flex-shrink-0" />
@@ -1102,36 +1089,34 @@ const Schedule: React.FC<ScheduleProps> = ({
               const stats = calculateAbsenceStats(selectedMemberStats.id, absences);
               return (
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="p-3 bg-emerald-50 dark:bg-emerald-900/20 rounded border border-emerald-100 dark:border-emerald-900/40">
+                  <div className="p-3 bg-success-soft rounded border border-emerald-100 dark:border-emerald-900/40">
                     <p className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 uppercase">Holidays</p>
                     <div className="flex justify-between items-end mt-1">
                       <span className="text-xl font-bold text-emerald-900 dark:text-emerald-100">
                         {stats.holidayDays}/24
                       </span>
-                      <span className="text-xs text-emerald-600 dark:text-emerald-400">
-                        {24 - stats.holidayDays} left
-                      </span>
+                      <span className="text-xs text-success">{24 - stats.holidayDays} left</span>
                     </div>
                   </div>
-                  <div className="p-3 bg-red-50 dark:bg-red-900/20 rounded border border-red-100 dark:border-red-900/40">
+                  <div className="p-3 bg-danger-soft rounded border border-red-100 dark:border-red-900/40">
                     <p className="text-xs font-semibold text-red-800 dark:text-red-300 uppercase">Sick Leave</p>
                     <p className="text-xl font-bold text-red-900 dark:text-red-100 mt-1">
                       {stats.sickDays} <span className="text-xs font-normal opacity-70">days</span>
                     </p>
                   </div>
-                  <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded border border-blue-100 dark:border-blue-900/40">
+                  <div className="p-3 bg-info-soft rounded border border-blue-100 dark:border-blue-900/40">
                     <p className="text-xs font-semibold text-blue-800 dark:text-blue-300 uppercase">Business Trip</p>
                     <p className="text-xl font-bold text-blue-900 dark:text-blue-100 mt-1">
                       {stats.businessDays} <span className="text-xs font-normal opacity-70">days</span>
                     </p>
                   </div>
-                  <div className="p-3 bg-zinc-100 dark:bg-zinc-800 rounded border border-zinc-200 dark:border-zinc-700">
-                    <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 uppercase">Day Off</p>
-                    <p className="text-xl font-bold text-zinc-900 dark:text-zinc-100 mt-1">
+                  <div className="p-3 bg-surface-strong rounded border border-line-control">
+                    <p className="text-xs font-semibold text-fg-muted uppercase">Day Off</p>
+                    <p className="text-xl font-bold text-fg mt-1">
                       {stats.daysOff} <span className="text-xs font-normal opacity-70">days</span>
                     </p>
                   </div>
-                  <div className="p-3 bg-amber-50 dark:bg-amber-900/20 rounded border border-amber-100 dark:border-amber-900/40">
+                  <div className="p-3 bg-warning-soft rounded border border-amber-100 dark:border-amber-900/40">
                     <p className="text-xs font-semibold text-amber-800 dark:text-amber-300 uppercase">Free</p>
                     <p className="text-xl font-bold text-amber-900 dark:text-amber-100 mt-1">
                       {stats.freeDays} <span className="text-xs font-normal opacity-70">days</span>
@@ -1184,7 +1169,7 @@ const Schedule: React.FC<ScheduleProps> = ({
                       <button
                         onClick={handleDelete}
                         aria-label="Delete"
-                        className="flex h-11 items-center justify-center gap-1.5 rounded-lg border border-zinc-200 px-3 text-sm font-medium text-red-600 transition-colors hover:border-red-200 hover:bg-red-50 dark:border-zinc-700 dark:hover:bg-red-900/20 md:h-auto md:py-2"
+                        className="flex h-11 items-center justify-center gap-1.5 rounded-lg border border-line-control px-3 text-sm font-medium text-red-600 transition-colors hover:border-red-200 hover:bg-danger-soft md:h-auto md:py-2"
                       >
                         <Trash2 size={18} />
                         <span className="md:hidden">Delete</span>
@@ -1195,7 +1180,7 @@ const Schedule: React.FC<ScheduleProps> = ({
                     </>
                   )}
                   {isReadOnly && (
-                    <p className="text-xs text-zinc-400 flex-1 text-center">
+                    <p className="text-xs text-fg-subtle flex-1 text-center">
                       This absence has been {existingAbsence.status} and cannot be edited.
                     </p>
                   )}
@@ -1224,7 +1209,7 @@ const Schedule: React.FC<ScheduleProps> = ({
                 {/* Who and when, up front. The old header was a 12px grey line,
                     which is not enough to confirm a press landed on the right
                     row of a 32px grid. */}
-                <div className="mb-4 flex items-center gap-3 border-b border-zinc-100 pb-4 dark:border-zinc-800">
+                <div className="mb-4 flex items-center gap-3 border-b border-line-subtle pb-4">
                   <Avatar
                     src={selectedCell.member.avatar}
                     alt={selectedCell.member.name}
@@ -1232,16 +1217,12 @@ const Schedule: React.FC<ScheduleProps> = ({
                     className="!h-10 !w-10 flex-shrink-0"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-zinc-900 dark:text-white">
-                      {selectedCell.member.name}
-                    </p>
+                    <p className="truncate text-sm font-semibold text-fg">{selectedCell.member.name}</p>
                     <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-1">
-                      <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                        {formatRangeLabel(rangeStartDate, rangeEndDate)}
-                      </span>
+                      <span className="text-xs text-fg-muted">{formatRangeLabel(rangeStartDate, rangeEndDate)}</span>
                       {cellTeam && (
                         <span
-                          className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[0.625rem] font-semibold ${cellIsRapidResponse ? 'bg-zinc-200 text-zinc-800 dark:bg-zinc-700 dark:text-zinc-100' : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300'}`}
+                          className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-micro font-semibold ${cellIsRapidResponse ? 'bg-surface-stronger text-fg' : 'bg-surface-strong text-fg-secondary'}`}
                         >
                           {cellIsRapidResponse && <Rocket size={10} aria-hidden />}
                           {cellTeam.name}
@@ -1253,16 +1234,14 @@ const Schedule: React.FC<ScheduleProps> = ({
 
                 {/* Status banner for existing absences */}
                 {existingAbsence && existingAbsence.status === 'pending' && (
-                  <div className="mb-4 p-3 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40">
+                  <div className="mb-4 p-3 rounded-lg bg-warning-soft border border-amber-200 dark:border-amber-800/40">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <Clock size={14} className="text-amber-500" />
-                        <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">
-                          Pending Approval
-                        </span>
+                        <span className="text-xs font-semibold text-warning-strong">Pending Approval</span>
                       </div>
                       {holidayStats && (
-                        <span className="text-[0.625rem] text-amber-600 dark:text-amber-400 font-medium">
+                        <span className="text-micro text-warning font-medium">
                           {24 - holidayStats.holidayDays} / 24 holiday days left
                         </span>
                       )}
@@ -1274,13 +1253,13 @@ const Schedule: React.FC<ScheduleProps> = ({
                             onApproveAbsence(existingAbsence.id);
                             setSelectedCell(null);
                           }}
-                          className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 md:py-1.5 text-sm md:text-xs font-medium text-emerald-700 bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:hover:bg-emerald-900/50 rounded-md transition-colors"
+                          className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 md:py-1.5 text-sm md:text-xs font-medium text-success-strong bg-success-soft hover:bg-emerald-200 dark:hover:bg-emerald-900/50 rounded-md transition-colors"
                         >
                           <Check size={14} /> Approve
                         </button>
                         <button
                           onClick={() => setModalDeclineMode(true)}
-                          className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 md:py-1.5 text-sm md:text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/30 rounded-md transition-colors"
+                          className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 md:py-1.5 text-sm md:text-xs font-medium text-danger bg-danger-soft hover:bg-danger-soft rounded-md transition-colors"
                         >
                           <X size={14} /> Decline
                         </button>
@@ -1317,7 +1296,7 @@ const Schedule: React.FC<ScheduleProps> = ({
                               setModalDeclineMode(false);
                               setModalDeclineReason('');
                             }}
-                            className="px-3 py-2.5 md:py-1.5 text-sm md:text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors"
+                            className="px-3 py-2.5 md:py-1.5 text-sm md:text-xs font-medium text-fg-muted hover:text-fg transition-colors"
                           >
                             Back
                           </button>
@@ -1328,14 +1307,14 @@ const Schedule: React.FC<ScheduleProps> = ({
                 )}
 
                 {existingAbsence && existingAbsence.status === 'approved' && (
-                  <div className="mb-4 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800/40">
+                  <div className="mb-4 p-3 rounded-lg bg-success-soft border border-emerald-200 dark:border-emerald-800/40">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <Check size={14} className="text-emerald-500" />
-                        <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Approved</span>
+                        <span className="text-xs font-semibold text-success-strong">Approved</span>
                       </div>
                       {decider && (
-                        <span className="text-[0.625rem] text-emerald-600 dark:text-emerald-400">
+                        <span className="text-micro text-success">
                           by {decider.name}
                           {existingAbsence.decidedAt ? ` on ${formatDateEU(existingAbsence.decidedAt)}` : ''}
                         </span>
@@ -1345,23 +1324,21 @@ const Schedule: React.FC<ScheduleProps> = ({
                 )}
 
                 {existingAbsence && existingAbsence.status === 'declined' && (
-                  <div className="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/40">
+                  <div className="mb-4 p-3 rounded-lg bg-danger-soft border border-red-200 dark:border-red-800/40">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <AlertCircle size={14} className="text-red-500" />
-                        <span className="text-xs font-semibold text-red-700 dark:text-red-300">Declined</span>
+                        <span className="text-xs font-semibold text-danger-strong">Declined</span>
                       </div>
                       {decider && (
-                        <span className="text-[0.625rem] text-red-600 dark:text-red-400">
+                        <span className="text-micro text-danger">
                           by {decider.name}
                           {existingAbsence.decidedAt ? ` on ${formatDateEU(existingAbsence.decidedAt)}` : ''}
                         </span>
                       )}
                     </div>
                     {existingAbsence.declineReason && (
-                      <p className="text-xs text-red-600 dark:text-red-400 mt-1.5 italic">
-                        &ldquo;{existingAbsence.declineReason}&rdquo;
-                      </p>
+                      <p className="text-xs text-danger mt-1.5 italic">&ldquo;{existingAbsence.declineReason}&rdquo;</p>
                     )}
                   </div>
                 )}
@@ -1370,32 +1347,32 @@ const Schedule: React.FC<ScheduleProps> = ({
                   {/* Rapid Response takes DUTY/CALL only — the picker below is the
                       whole form, so there is no Shift/Absence switch to show. */}
                   {cellIsRapidResponse ? null : isAdmin(userRole) ? (
-                    <div className="mb-4 flex gap-2 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-800">
+                    <div className="mb-4 flex gap-2 rounded-lg bg-surface-strong p-1">
                       <button
                         onClick={() => setEditType('shift')}
                         aria-pressed={editType === 'shift'}
-                        className={`flex-1 rounded-md py-2.5 text-sm font-medium transition-colors md:py-1.5 md:text-xs ${editType === 'shift' ? 'bg-white text-black shadow-sm dark:bg-zinc-700 dark:text-white' : 'text-zinc-500'}`}
+                        className={`flex-1 rounded-md py-2.5 text-sm font-medium transition-colors md:py-1.5 md:text-xs ${editType === 'shift' ? 'bg-white text-fg shadow-sm dark:bg-zinc-700' : 'text-fg-muted'}`}
                       >
                         Shift
                       </button>
                       <button
                         onClick={() => setEditType('absence')}
                         aria-pressed={editType === 'absence'}
-                        className={`flex-1 rounded-md py-2.5 text-sm font-medium transition-colors md:py-1.5 md:text-xs ${editType === 'absence' ? 'bg-white text-black shadow-sm dark:bg-zinc-700 dark:text-white' : 'text-zinc-500'}`}
+                        className={`flex-1 rounded-md py-2.5 text-sm font-medium transition-colors md:py-1.5 md:text-xs ${editType === 'absence' ? 'bg-white text-fg shadow-sm dark:bg-zinc-700' : 'text-fg-muted'}`}
                       >
                         Absence
                       </button>
                     </div>
                   ) : (
                     <div className="mb-4">
-                      <span className="text-xs font-medium text-zinc-500">Absence Request</span>
+                      <span className="text-xs font-medium text-fg-muted">Absence Request</span>
                     </div>
                   )}
 
                   {editType === 'absence' && coveredShift && (
-                    <div className="mb-4 flex items-start gap-2 rounded-lg border border-zinc-200 bg-zinc-50 p-2.5 dark:border-zinc-700 dark:bg-zinc-800/50">
-                      <Clock size={14} className="mt-px flex-shrink-0 text-zinc-400" />
-                      <p className="text-[0.6875rem] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    <div className="mb-4 flex items-start gap-2 rounded-lg border border-line-control bg-surface-hover p-2.5">
+                      <Clock size={14} className="mt-px flex-shrink-0 text-fg-subtle" />
+                      <p className="text-caption leading-relaxed text-fg-muted">
                         A shift of{' '}
                         <span className="font-medium text-zinc-900 dark:text-zinc-200">
                           {describeShift(coveredShift)}
@@ -1435,18 +1412,18 @@ const Schedule: React.FC<ScheduleProps> = ({
                       />
                     </div>
                   ) : cellIsRapidResponse ? (
-                    <div className="flex gap-2 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-800">
+                    <div className="flex gap-2 rounded-lg bg-surface-strong p-1">
                       <button
                         onClick={() => setShiftType('on_duty')}
                         aria-pressed={shiftType === 'on_duty'}
-                        className={`flex-1 rounded-md py-2.5 text-sm font-medium transition-colors md:py-1.5 md:text-xs ${shiftType === 'on_duty' ? 'bg-indigo-600 text-white shadow-sm' : 'text-zinc-500'}`}
+                        className={`flex-1 rounded-md py-2.5 text-sm font-medium transition-colors md:py-1.5 md:text-xs ${shiftType === 'on_duty' ? 'bg-indigo-600 text-white shadow-sm' : 'text-fg-muted'}`}
                       >
                         DUTY
                       </button>
                       <button
                         onClick={() => setShiftType('on_call')}
                         aria-pressed={shiftType === 'on_call'}
-                        className={`flex-1 rounded-md py-2.5 text-sm font-medium transition-colors md:py-1.5 md:text-xs ${shiftType === 'on_call' ? 'bg-pink-600 text-white shadow-sm' : 'text-zinc-500'}`}
+                        className={`flex-1 rounded-md py-2.5 text-sm font-medium transition-colors md:py-1.5 md:text-xs ${shiftType === 'on_call' ? 'bg-pink-600 text-white shadow-sm' : 'text-fg-muted'}`}
                       >
                         CALL
                       </button>
@@ -1458,7 +1435,7 @@ const Schedule: React.FC<ScheduleProps> = ({
                         role="switch"
                         aria-checked={isAllDay}
                         onClick={() => setIsAllDay(!isAllDay)}
-                        className="flex w-full select-none items-center gap-3 rounded-lg border border-zinc-200 px-3 py-2.5 text-left transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800/50 md:border-0 md:px-0 md:py-0 md:hover:bg-transparent md:dark:hover:bg-transparent"
+                        className="flex w-full select-none items-center gap-3 rounded-lg border border-line-control px-3 py-2.5 text-left transition-colors hover:bg-surface-hover md:border-0 md:px-0 md:py-0 md:hover:bg-transparent md:dark:hover:bg-transparent"
                       >
                         <span
                           aria-hidden
@@ -1468,7 +1445,7 @@ const Schedule: React.FC<ScheduleProps> = ({
                             className={`pointer-events-none inline-block h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${isAllDay ? 'translate-x-4' : 'translate-x-0'}`}
                           />
                         </span>
-                        <span className="text-sm text-zinc-700 dark:text-zinc-300">All day</span>
+                        <span className="text-sm text-fg-secondary">All day</span>
                       </button>
                       {!isAllDay && (
                         /* One per row below sm: a native time control has a fixed

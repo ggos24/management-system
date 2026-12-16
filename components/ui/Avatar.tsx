@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { User } from './icons';
+import { User } from '../icons';
 
 interface AvatarProps {
   src?: string;
@@ -25,7 +25,7 @@ const iconSizes = {
 const initialsTextClasses = {
   xs: 'text-[0.4375rem]',
   sm: 'text-[0.5625rem]',
-  md: 'text-[0.6875rem]',
+  md: 'text-caption',
   lg: 'text-sm',
 };
 
@@ -89,14 +89,12 @@ const Fallback: React.FC<{ size: 'xs' | 'sm' | 'md' | 'lg'; className: string; n
   return (
     <div
       title={name || undefined}
-      className={`${sizeClasses[size]} rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0 select-none ${className}`}
+      className={`${sizeClasses[size]} rounded-full border border-line-control bg-surface-strong flex items-center justify-center flex-shrink-0 select-none ${className}`}
     >
       {initials ? (
-        <span className={`${initialsTextClasses[size]} font-semibold text-zinc-500 dark:text-zinc-300 leading-none`}>
-          {initials}
-        </span>
+        <span className={`${initialsTextClasses[size]} font-semibold text-fg-muted leading-none`}>{initials}</span>
       ) : (
-        <User size={iconSizes[size]} className="text-zinc-400" />
+        <User size={iconSizes[size]} className="text-fg-subtle" />
       )}
     </div>
   );
@@ -130,7 +128,7 @@ const AvatarImage: React.FC<{ src: string; alt: string; size: 'xs' | 'sm' | 'md'
           setFailed(true);
         }
       }}
-      className={`${sizeClasses[size]} rounded-full object-cover border border-zinc-200 dark:border-zinc-700 ${className}`}
+      className={`${sizeClasses[size]} rounded-full object-cover border border-line-control ${className}`}
     />
   );
 };

@@ -65,20 +65,20 @@ type Tone = 'overdue' | 'due' | 'upcoming' | 'past';
 
 const TONE: Record<Tone, { className: string; label: string }> = {
   overdue: {
-    className: 'border-red-500 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300',
+    className: 'border-red-500 bg-danger-soft text-danger-strong',
     label: 'overdue',
   },
   due: {
-    className: 'border-amber-500 bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300',
+    className: 'border-amber-500 bg-warning-soft text-warning-strong',
     label: 'due soon',
   },
   upcoming: {
-    className: 'border-zinc-300 dark:border-zinc-600 bg-zinc-50 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-300',
+    className: 'border-line-strong bg-zinc-50 dark:bg-zinc-900/60 text-fg-secondary',
     label: 'scheduled',
   },
   past: {
     // Recedes, but stays above the 4.5:1 contrast floor — zinc-400 on white does not.
-    className: 'border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400',
+    className: 'border-line text-fg-muted',
     label: 'already charged',
   },
 };
@@ -165,17 +165,17 @@ export const SubscriptionsCalendar: React.FC<SubscriptionsCalendarProps> = ({ su
             disabled={viewingThisMonth}
             aria-label="Previous month"
             title={viewingThisMonth ? 'The calendar only looks forward' : 'Previous month'}
-            className="p-1.5 rounded-md text-zinc-500 enabled:hover:text-zinc-900 dark:enabled:hover:text-white enabled:hover:bg-zinc-100 dark:enabled:hover:bg-zinc-800 disabled:opacity-30 disabled:cursor-not-allowed"
+            className="p-1.5 rounded-md text-fg-muted enabled:hover:text-fg enabled:hover:bg-surface-strong disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <ChevronLeft size={16} />
           </button>
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-white w-32 md:w-36 text-center">
+          <h2 className="text-sm font-semibold text-fg w-32 md:w-36 text-center">
             {MONTH_NAMES[cursor.month]} {cursor.year}
           </h2>
           <button
             onClick={() => changeMonth(1)}
             aria-label="Next month"
-            className="p-1.5 rounded-md text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800"
+            className="p-1.5 rounded-md text-fg-muted hover:text-fg hover:bg-surface-strong"
           >
             <ChevronRight size={16} />
           </button>
@@ -186,20 +186,18 @@ export const SubscriptionsCalendar: React.FC<SubscriptionsCalendarProps> = ({ su
           )}
         </div>
         <div className="ml-auto text-right">
-          <p className="text-[0.625rem] font-semibold uppercase tracking-wider text-zinc-400 whitespace-nowrap">
+          <p className="text-micro font-semibold uppercase tracking-wider text-fg-subtle whitespace-nowrap">
             Charged this month
           </p>
-          <p className="text-sm font-semibold text-zinc-900 dark:text-white">
-            {totals.length > 0 ? totals.join(' · ') : '—'}
-          </p>
+          <p className="text-sm font-semibold text-fg">{totals.length > 0 ? totals.join(' · ') : '—'}</p>
         </div>
       </div>
 
-      <div className="hidden md:grid grid-cols-7 border-y border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex-shrink-0">
+      <div className="hidden md:grid grid-cols-7 border-y border-line bg-surface-muted flex-shrink-0">
         {WEEKDAYS_MON_SHORT.map((weekday) => (
           <div
             key={weekday}
-            className="p-2 text-center text-[0.625rem] font-semibold text-zinc-400 uppercase tracking-wider border-r border-zinc-200 dark:border-zinc-800 last:border-r-0"
+            className="p-2 text-center text-micro font-semibold text-fg-subtle uppercase tracking-wider border-r border-line last:border-r-0"
           >
             {weekday}
           </div>
@@ -207,7 +205,7 @@ export const SubscriptionsCalendar: React.FC<SubscriptionsCalendarProps> = ({ su
       </div>
 
       {/* Phone: the seven-column grid is unreadable, so the month becomes an agenda. */}
-      <div className="md:hidden flex-1 min-h-0 overflow-y-auto custom-scrollbar divide-y divide-zinc-100 dark:divide-zinc-800 border-t border-zinc-200 dark:border-zinc-800">
+      <div className="md:hidden flex-1 min-h-0 overflow-y-auto custom-scrollbar divide-y divide-line-subtle border-t border-line">
         {daysWithCharges.length === 0 ? (
           <EmptyMonth />
         ) : (
@@ -215,7 +213,7 @@ export const SubscriptionsCalendar: React.FC<SubscriptionsCalendarProps> = ({ su
             <div key={cell.date} className="px-4 py-3">
               <p
                 className={`text-xs font-semibold uppercase tracking-wider mb-2 ${
-                  cell.date === today ? 'text-blue-600 dark:text-blue-400' : 'text-zinc-500 dark:text-zinc-400'
+                  cell.date === today ? 'text-info' : 'text-fg-muted'
                 }`}
               >
                 {new Date(`${cell.date}T00:00:00`).toLocaleDateString('en-GB', {
@@ -245,21 +243,17 @@ export const SubscriptionsCalendar: React.FC<SubscriptionsCalendarProps> = ({ su
           {cells.map((cell) => (
             <div
               key={cell.date}
-              className={`flex flex-col min-h-[104px] border-b border-r border-zinc-200 dark:border-zinc-800 last:border-r-0 ${
+              className={`flex flex-col min-h-[104px] border-b border-r border-line last:border-r-0 ${
                 cell.date === today
                   ? 'bg-blue-50/50 dark:bg-blue-900/20'
                   : cell.inMonth
-                    ? 'bg-white dark:bg-black'
-                    : 'bg-zinc-50 dark:bg-zinc-900/50'
+                    ? 'bg-canvas'
+                    : 'bg-surface-hover'
               }`}
             >
               <div
-                className={`px-1.5 pt-1 text-[0.625rem] font-medium text-right ${
-                  cell.date === today
-                    ? 'text-blue-600 dark:text-blue-400 font-bold'
-                    : cell.inMonth
-                      ? 'text-zinc-400'
-                      : 'text-zinc-300 dark:text-zinc-600'
+                className={`px-1.5 pt-1 text-micro font-medium text-right ${
+                  cell.date === today ? 'text-info font-bold' : cell.inMonth ? 'text-fg-subtle' : 'text-fg-faint'
                 }`}
               >
                 {cell.day}
@@ -294,8 +288,8 @@ const ChargeChip: React.FC<{ charge: Charge; tone: Tone; onOpen: (id: string) =>
     title={`${charge.subscription.serviceName} — ${formatMoney(charge.subscription.amount, charge.subscription.currency)} · ${TONE[tone].label}`}
     className={`w-full text-left px-1.5 py-1 rounded border border-l-[3px] leading-tight transition-colors hover:brightness-95 dark:hover:brightness-125 ${TONE[tone].className}`}
   >
-    <span className="block text-[0.6875rem] font-medium truncate">{charge.subscription.serviceName}</span>
-    <span className="block text-[0.625rem] opacity-80 truncate">
+    <span className="block text-caption font-medium truncate">{charge.subscription.serviceName}</span>
+    <span className="block text-micro opacity-80 truncate">
       {formatMoney(charge.subscription.amount, charge.subscription.currency)}
     </span>
   </button>
@@ -303,7 +297,7 @@ const ChargeChip: React.FC<{ charge: Charge; tone: Tone; onOpen: (id: string) =>
 
 const EmptyMonth: React.FC = () => (
   <div className="flex flex-col items-center justify-center text-center px-6 py-12">
-    <CalendarDays size={28} className="text-zinc-300 dark:text-zinc-700 mb-3" />
-    <p className="text-sm text-zinc-500">Nothing is charged this month.</p>
+    <CalendarDays size={28} className="text-fg-faint mb-3" />
+    <p className="text-sm text-fg-muted">Nothing is charged this month.</p>
   </div>
 );

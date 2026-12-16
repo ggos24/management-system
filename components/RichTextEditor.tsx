@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Bold, Italic, List, ListOrdered, CheckSquare, Link as LinkIcon, Strikethrough } from './icons';
-import { Avatar } from './Avatar';
+import { Avatar } from './ui/Avatar';
 import { useViewportPortalPosition } from '../hooks/useViewportPortalPosition';
 import { DESCRIPTION_MENTION_ATTR, getDescriptionMentionLabel, withMentionLabels } from '../lib/mentions';
 import { CHECKED_ATTR, CHECKLIST_ATTR, subtaskKey } from '../lib/subtasks';
@@ -134,7 +134,7 @@ const ToolbarButton: React.FC<{
       e.preventDefault();
       onClick();
     }}
-    className={`p-1.5 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-md ${active ? 'bg-zinc-200 dark:bg-zinc-700 text-zinc-900 dark:text-white' : 'text-zinc-600 dark:text-zinc-400'}`}
+    className={`p-1.5 hover:bg-surface-stronger rounded-md ${active ? 'bg-surface-stronger text-fg' : 'text-fg-muted'}`}
     title={title}
     aria-label={title}
     aria-pressed={active}
@@ -733,8 +733,8 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
     !value || (!value.replace(/<[^>]*>/g, '').trim() && !new RegExp(`${CHECKLIST_ATTR}|<input\\b`, 'i').test(value));
 
   return (
-    <div className="border border-zinc-200 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800/50 overflow-hidden focus-within:ring-1 focus-within:ring-zinc-400">
-      <div className="flex items-center gap-1 border-b border-zinc-200 dark:border-zinc-700 p-2 bg-zinc-50 dark:bg-zinc-800/50 rounded-t-lg">
+    <div className="border border-line-control rounded-lg bg-white dark:bg-zinc-800/50 overflow-hidden focus-within:ring-1 focus-within:ring-focus">
+      <div className="flex items-center gap-1 border-b border-line-control p-2 bg-surface-hover rounded-t-lg">
         <ToolbarButton onClick={() => toggleBlock('h2')} active={toolbarState.block === 'h2'} title="Heading 2">
           <span className="text-xs font-bold">H2</span>
         </ToolbarButton>
@@ -783,7 +783,7 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
           completed row. sanitizeHtml already strips colour/font declarations from pasted markup. */}
       <div className="relative">
         {isEmpty && (
-          <div className="absolute top-3 left-3 text-zinc-400 text-sm pointer-events-none">{placeholder}</div>
+          <div className="absolute top-3 left-3 text-fg-subtle text-sm pointer-events-none">{placeholder}</div>
         )}
         <div
           ref={editorRef}
@@ -797,7 +797,7 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
           onMouseUp={readToolbarState}
           onFocus={readToolbarState}
           onClick={handleEditorClick}
-          className="rte-content w-full p-3 bg-transparent outline-none text-sm text-zinc-900 dark:text-white resize-y [&_h2]:text-xl [&_h2]:font-bold [&_h2]:my-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:my-1 [&_a]:text-blue-500 [&_a]:underline [&_ul]:list-disc [&_ul]:ml-4 [&_ol]:list-decimal [&_ol]:ml-4"
+          className="rte-content w-full p-3 bg-transparent outline-none text-sm text-fg resize-y [&_h2]:text-xl [&_h2]:font-bold [&_h2]:my-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:my-1 [&_a]:text-blue-500 [&_a]:underline [&_ul]:list-disc [&_ul]:ml-4 [&_ol]:list-decimal [&_ol]:ml-4"
           style={{ minHeight }}
         />
         {/* A zero-width stand-in for the caret: the portal positioning hook measures a real
@@ -830,7 +830,7 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
               maxHeight: mentionPosition.maxHeight,
               transform: mentionPosition.flipUp ? 'translateY(-100%)' : undefined,
             }}
-            className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-xl z-[10000] overflow-y-auto py-1"
+            className="bg-surface border border-line rounded-lg shadow-xl z-popover overflow-y-auto py-1"
           >
             {mentionMatches.map((member, i) => (
               <button
@@ -842,11 +842,11 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
                 onMouseEnter={() => setMentionIndex(i)}
                 onClick={() => insertMention(member)}
                 className={`w-full text-left px-3 py-1.5 flex items-center gap-2 text-xs ${
-                  i === mentionIndex ? 'bg-zinc-100 dark:bg-zinc-800' : ''
+                  i === mentionIndex ? 'bg-surface-strong' : ''
                 }`}
               >
                 <Avatar src={member.avatar} alt={member.name} size="sm" />
-                <span className="truncate text-zinc-900 dark:text-white">{member.name}</span>
+                <span className="truncate text-fg">{member.name}</span>
               </button>
             ))}
           </div>,
