@@ -19,6 +19,7 @@ import {
 } from './icons';
 import { toast } from 'sonner';
 import { Modal } from './Modal';
+import { AppearanceSettings } from './AppearanceSettings';
 import { Avatar } from './Avatar';
 import { AbsenceStatsCard } from './AbsenceStatsCard';
 import { CustomSelect } from './CustomSelect';
@@ -53,9 +54,10 @@ type NotificationCategoryRow = {
 };
 
 export function getSettingsTabs(accessScope: AccessScope | undefined, role: UserRole | undefined): string[] {
-  if (accessScope === 'related_only') return ['My Profile', 'Notifications'];
+  if (accessScope === 'related_only') return ['My Profile', 'Appearance', 'Notifications'];
   return [
     'My Profile',
+    'Appearance',
     'Notifications',
     'Team Members',
     ...(role && isEditorOrAbove(role) ? ['Content'] : []),
@@ -421,7 +423,9 @@ export const SettingsModal: React.FC = () => {
   const renderSettingsContent = () => {
     if (!currentUser) return null;
     const effectiveTab =
-      isRelatedOnly && !['My Profile', 'Notifications'].includes(activeSettingsTab) ? 'My Profile' : activeSettingsTab;
+      isRelatedOnly && !['My Profile', 'Appearance', 'Notifications'].includes(activeSettingsTab)
+        ? 'My Profile'
+        : activeSettingsTab;
     switch (effectiveTab) {
       case 'My Profile': {
         const myAbsenceStats = calculateAbsenceStats(currentUser.id, absences);
@@ -1385,6 +1389,8 @@ export const SettingsModal: React.FC = () => {
           </div>
         );
       }
+      case 'Appearance':
+        return <AppearanceSettings />;
       default:
         return null;
     }

@@ -185,8 +185,20 @@ body {
   input,
   select,
   textarea {
-    font-size: 16px;
+    /* max(): never below 16px, but grows with a larger interface size */
+    font-size: max(16px, 1rem);
   }
+}
+
+/*
+ * Interface size: a per-account multiplier on the root font size (Settings → Appearance,
+ * lib/uiScale.ts sets --ui-scale on <html>). Everything sized in rem follows it.
+ */
+:root {
+  --ui-scale: 1;
+}
+html {
+  font-size: calc(100% * var(--ui-scale));
 }
 
 /*
@@ -194,10 +206,11 @@ body {
  * text, spacing, widths, and the icons in components/icons.tsx — renders as it would at
  * 80% browser zoom. Media-query breakpoints are unaffected (they always use the browser's
  * default 16px). Phones keep 100% so text stays readable and tap targets stay large.
+ * Both are multiplied by the interface size above.
  */
 @media screen and (min-width: 768px) {
   html {
-    font-size: 80%;
+    font-size: calc(80% * var(--ui-scale));
   }
 }
 

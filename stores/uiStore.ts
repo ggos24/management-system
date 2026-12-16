@@ -3,9 +3,13 @@ import { Task, Notification, AccessScope } from '../types';
 
 export type TaskModalData = Partial<Task> & { viewingTeamId?: string };
 import * as db from '../lib/database';
+import { toast } from 'sonner';
+import { applyUiScale, DEFAULT_UI_SCALE, isUiScale, readCachedUiScale, UiScale } from '../lib/uiScale';
 
 interface UiState {
   isDarkMode: boolean;
+  /** Interface size in percent (per account; see lib/uiScale.ts). */
+  uiScale: UiScale;
   sidebarCollapsed: boolean;
   mobileSidebarOpen: boolean;
   searchQuery: string;
@@ -56,6 +60,8 @@ interface UiState {
 
   // Actions
   toggleTheme: () => void;
+  setUiScale: (scale: UiScale, userId: string | undefined) => Promise<void>;
+  loadUiScale: (userId: string, shouldCommit?: () => boolean) => Promise<void>;
   setSidebarCollapsed: (collapsed: boolean) => void;
   setMobileSidebarOpen: (open: boolean) => void;
   setSearchQuery: (query: string) => void;
@@ -107,8 +113,14 @@ if (getInitialDarkMode()) {
   document.documentElement.classList.add('dark');
 }
 
+// Same for the interface size: paint at the last size used on this device; the account's
+// saved value is loaded after sign-in (loadUiScale).
+const initialUiScale = readCachedUiScale();
+applyUiScale(initialUiScale);
+
 export const useUiStore = create<UiState>((set, get) => ({
   isDarkMode: getInitialDarkMode(),
+  uiScale: initialUiScale,
   sidebarCollapsed: false,
   mobileSidebarOpen: false,
   searchQuery: '',
@@ -145,6 +157,36 @@ export const useUiStore = create<UiState>((set, get) => ({
     set({ isDarkMode: newMode });
     document.documentElement.classList.toggle('dark');
     localStorage.setItem('theme', newMode ? 'dark' : 'light');
+  },
+  setUiScale: async (scale, userId) => {
+    const previous = get().uiScale;
+    if (scale === previous) return;
+    set({ uiScale: scale });
+    applyUiScale(scale);
+    if (!userId) return;
+    try {
+      const saved = await db.upsertUiScale(userId, scale);
+      if (!saved) console.warn('user_ui_preferences is not deployed yet; interface size kept on this device only');
+    } catch (e) {
+      console.error(e);
+      // Only roll back if nothing newer was picked while the save was in flight.
+      if (get().uiScale === scale) {
+        set({ uiScale: previous });
+        applyUiScale(previous);
+      }
+      toast.error('Could not save interface size');
+    }
+  },
+  loadUiScale: async (userId, shouldCommit = () => true) => {
+    try {
+      const saved = await db.fetchUiScale(userId);
+      if (saved === undefined || !shouldCommit()) return; // table not deployed: keep device value
+      const scale = isUiScale(saved) ? saved : DEFAULT_UI_SCALE;
+      set({ uiScale: scale });
+      applyUiScale(scale);
+    } catch (e) {
+      console.error(e); // keep the device-local value
+    }
   },
   setSidebarCollapsed: (collapsed) => set({ sidebarCollapsed: collapsed }),
   setMobileSidebarOpen: (open) => set({ mobileSidebarOpen: open }),

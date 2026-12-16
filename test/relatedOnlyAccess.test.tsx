@@ -196,7 +196,7 @@ describe('related-only access UI', () => {
   it('limits settings tabs and notification categories', async () => {
     const { getNotificationCategoryRows, getSettingsTabs } = await import('../components/SettingsModal');
 
-    expect(getSettingsTabs('related_only', 'user')).toEqual(['My Profile', 'Notifications']);
+    expect(getSettingsTabs('related_only', 'user')).toEqual(['My Profile', 'Appearance', 'Notifications']);
     expect(getNotificationCategoryRows('related_only', false).map((row) => row.category)).toEqual([
       'tasks',
       'deadlines',
@@ -204,6 +204,7 @@ describe('related-only access UI', () => {
     ]);
     expect(getSettingsTabs('full', 'admin')).toEqual([
       'My Profile',
+      'Appearance',
       'Notifications',
       'Team Members',
       'Content',

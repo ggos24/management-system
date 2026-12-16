@@ -4,6 +4,7 @@ import { Send } from './icons';
 import LoginPage from './LoginPage';
 import { useAuth } from '../hooks/useAuth';
 import { useRealtimeSync } from '../hooks/useRealtimeSync';
+import { useUiPreferences } from '../hooks/useUiPreferences';
 import { NO_PROFILE_ERROR, useAuthStore } from '../stores/authStore';
 import { AccountErrorScreen, AuthLoadingScreen } from './AuthScreens';
 import { isTelegramWebview } from '../lib/telegram';
@@ -29,6 +30,7 @@ export const AuthGuard: React.FC = () => {
   const { session } = useAuth();
   const location = useLocation();
   useRealtimeSync();
+  useUiPreferences();
 
   const {
     currentUser,
