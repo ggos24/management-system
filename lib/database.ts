@@ -986,6 +986,38 @@ export async function upsertUserTeamOrders(
   if (error) throw error;
 }
 
+// === Per-account interface preferences ===
+
+/** Postgres "relation does not exist" / PostgREST "table not in schema cache". */
+function isMissingTableError(error: { code?: string } | null): boolean {
+  return error?.code === '42P01' || error?.code === 'PGRST205';
+}
+
+/**
+ * The saved interface size for this account. `undefined` = the preferences table is not
+ * deployed yet (keep the device-local value); `null` = nothing saved (use the default).
+ */
+export async function fetchUiScale(userId: string): Promise<number | null | undefined> {
+  const { data, error } = await supabase
+    .from('user_ui_preferences')
+    .select('ui_scale')
+    .eq('user_id', userId)
+    .maybeSingle();
+  if (isMissingTableError(error)) return undefined;
+  if (error) throw error;
+  return data?.ui_scale ?? null;
+}
+
+/** Returns false when the preferences table is not deployed yet. */
+export async function upsertUiScale(userId: string, uiScale: number): Promise<boolean> {
+  const { error } = await supabase
+    .from('user_ui_preferences')
+    .upsert({ user_id: userId, ui_scale: uiScale, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+  if (isMissingTableError(error)) return false;
+  if (error) throw error;
+  return true;
+}
+
 // === Team hidden columns (table view) ===
 
 export async function fetchTeamHiddenColumns(): Promise<TeamHiddenColumn[]> {
